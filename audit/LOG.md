@@ -8,3 +8,6 @@
 - Observation: Sernau pins Lean v4.35.0 / Mathlib 56a00585…, community repo pins Lean v4.33.1 / Mathlib 0df444a3…. Must be reported in A4.
 - 2026-12-05T03:12Z Statement agent done: check_a.md/json; added 24 source files (issue #7560, PR #8358, Clay page, Schoenfeld repo @0e52d7b1). Secondary-only items flagged. Did not run setup.sh from the Schoenfeld tarball.
 - 2026-12-05T03:13Z Approach agent done: check_b.md/json + raw outputs + blind evidence index. Counts AVOIDED 11 / HIT 0 / NOT ADDRESSED 4. compare.py diagnose gave no usable signal (German keyword heuristic) → B1 is a reading [EVIDENCE].
+- 2026-12-05T03:23Z Refactor agent done (worktree branch, 4 commits); merged. Orchestrator fixed kb/lean/RH/Statement.lean (still had sorry disjunction).
+- Reviewer done: 20/23 agreement. Flagged docs/59 "GRH not covered by the Lean FRO certification": the joint statement only names RH; the wording came from the orchestrator's own brief (taken from a web-search summary). Corrected in README.md, README_RAG.md, docs/59, docs/62. Check B citation errors recorded as errata in check_b.md.
+- REPORT.md and results.json written. Removed one memory-sourced detail (journal issue number) from the Schoenfeld reference; replaced Sernau title with the README title. All 71 SHA-256 entries in SOURCES.md re-verified OK.

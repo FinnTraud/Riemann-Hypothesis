@@ -1,0 +1,926 @@
+{
+  "audit": "Alpöge Lean proof of the Riemann Hypothesis — criteria audit (does not verify or refute the proof)",
+  "date": "2026-12-05",
+  "repository": "FinnTraud/Riemann-Hypothesis",
+  "status_labels": {
+    "EXTERNAL": "checked by a named third party, primary source cited",
+    "VERIFIED": "checked mechanically by this audit, only what was checked",
+    "EVIDENCE": "supported but not mechanically checked",
+    "UNCLEAR": "could not decide",
+    "NOT_RUN": "check impossible here, with reason"
+  },
+  "check_a": {
+    "generated": "2026-12-05",
+    "agent": "Statement agent",
+    "verdicts": [
+      {
+        "id": "A1",
+        "criterion": "Proved theorem is Mathlib's RiemannHypothesis",
+        "verdict": "pass",
+        "status": "EXTERNAL",
+        "who": "Sutherland (original + Sernau); Sonoda (Sernau); Rubinstein (Sernau compact, unsandboxed; original by hand); Toledo (original, con-leche only; Comparator no verdict); Lean FRO/Mathlib Initiative (claim)",
+        "tool": "con-leche --compare 5dc36dc1; con-ron --compare 3f22699b; Comparator v4.33.0; lake comparator v4.36.0 (original); lake comparator --paranoid v4.35.0, Comparator v4.35.0 (Sernau)",
+        "date": "2026-11-20..2026-11-26",
+        "notes": "Joint statement (21 Nov 13:55) cites a Comparator confirmation; earliest Comparator pass on the original in our sources is Sutherland 23 Nov -> that specific claim UNCLEAR. Our spot check: theorem type literally RiemannHypothesis (VERIFIED, text).",
+        "sources": [
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "112-134,146-169"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "83-103,134-163"
+          },
+          {
+            "url": "https://shosonoda.github.io/lean-rh-alpoge/grh.html",
+            "file": "audit/sources/external/sonoda_grh.txt",
+            "lines": "102-120,199-215"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-compact-check/",
+            "file": "audit/sources/external/rubinstein_compact_check.txt",
+            "lines": "76-97,146-149"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "27-32,169-198"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "13-19,124,254"
+          },
+          {
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "file": "audit/sources/external/leanfro_joint_statement.txt",
+            "lines": "11,29-34"
+          }
+        ]
+      },
+      {
+        "id": "A2",
+        "criterion": "No local redefinition; challenge imports only Mathlib; Comparator enforces statement identity",
+        "verdict": "pass",
+        "status": "EXTERNAL",
+        "who": "community repo / Sernau (files); Buzzard, Toledo (Comparator semantics); Sutherland (Statements.lean identity); Sonoda, Rubinstein (Statements.lean SHA-256)",
+        "tool": "Comparator config (comparator.json); reading; SHA-256",
+        "date": "2026-11-20..2026-11-26",
+        "notes": "Open detail UNCLEAR: comparator.json has definition_names: []; Toledo found his own judge compared types but not bodies of four definitions until fixed; no source explains the repo config's behaviour. Mitigated by shared Statements.lean import and con-leche/con-ron --compare. Our spot check: imports=[Mathlib], RiemannHypothesis not redefined, Statements.lean sha256 79ef7ca7... equals published hashes (VERIFIED, text).",
+        "sources": [
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_Challenge_main.lean",
+            "lines": "1-5"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_Statements_40e56bab.lean",
+            "lines": "1"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_comparator_main.json",
+            "lines": "2-16"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_README.md",
+            "lines": "42-47"
+          },
+          {
+            "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+            "file": "audit/sources/external/buzzard_xena_2026-11-12.txt",
+            "lines": "98-111"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "124,306"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "320-331"
+          },
+          {
+            "url": "https://shosonoda.github.io/lean-rh-alpoge/grh.html",
+            "file": "audit/sources/external/sonoda_grh.txt",
+            "lines": "318,367"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "186-188"
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "criterion": "No extra axioms / sorry",
+        "verdict": "pass",
+        "status": "EXTERNAL",
+        "who": "Sutherland, Rubinstein, Toledo (original); Sutherland, Rubinstein, Sonoda (Sernau)",
+        "tool": "#print axioms; environment axiom scan; source text scan; dependency closure (sorryAx absent); comparator permitted_axioms",
+        "date": "2026-11-20..2026-11-26",
+        "notes": "Only propext, Classical.choice, Quot.sound. Our gap scan of Sernau trees: 0 axiom/admit/native_decide/implemented_by/opaque; 5 sorry per edition, all in Challenge.lean (by design) (VERIFIED, text scan). Rubinstein compact says 'no sorry in project source' - presumably excludes Challenge.lean, not stated.",
+        "sources": [
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "25-40"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "43-66,76-98,126-145,168"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "214,443,447"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "59-82,405-432"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-compact-check/",
+            "file": "audit/sources/external/rubinstein_compact_check.txt",
+            "lines": "28-50,98-103"
+          },
+          {
+            "url": "https://shosonoda.github.io/lean-rh-alpoge/grh.html",
+            "file": "audit/sources/external/sonoda_grh.txt",
+            "lines": "121-124"
+          }
+        ]
+      },
+      {
+        "id": "A4",
+        "criterion": "Vetted pinned definition (Mathlib commit + file, vetting, versions)",
+        "verdict": "pass with caveats",
+        "status": "EXTERNAL",
+        "who": "Lean FRO/Mathlib Initiative (vetting claim, EVIDENCE); Sutherland (cross-pin export comparison, EXTERNAL); Toledo (Lean equivalence to textbook RH, EXTERNAL); Sonoda (did not compare)",
+        "tool": "Mathlib source; declaration-by-declaration challenge-export comparison; Lean equivalence proof",
+        "date": "2026-11-21..2026-11-27",
+        "notes": "def RiemannHypothesis at Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185-186 @0df444a3 (VERIFIED). Original: Lean v4.33.1/Mathlib 0df444a3; Sernau: v4.35.0/56a00585. Sutherland: RiemannHypothesis, riemannZeta, DirichletCharacter(.LFunction), etc. are the same terms at both pins; 10,750/50,232 lower declarations differ; not formally proven equivalent. Community main now v4.37.0-rc1: no comparison in sources (UNCLEAR). Vetting: no reviewer names/record (EVIDENCE).",
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+            "file": "audit/sources/external/mathlib_RiemannZeta_0df444a.lean",
+            "lines": "1-4,182-186"
+          },
+          {
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "file": "audit/sources/external/leanfro_joint_statement.txt",
+            "lines": "24-26"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "332-360,377-404"
+          },
+          {
+            "url": "https://shosonoda.github.io/lean-rh-alpoge/grh.html",
+            "file": "audit/sources/external/sonoda_grh.txt",
+            "lines": "318-324"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "65-67,262-266"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_lean-toolchain_40e56bab",
+            "lines": "1"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_lake-manifest_40e56bab.json",
+            "lines": "10"
+          },
+          {
+            "url": "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207",
+            "file": "audit/sources/sernau_72fead10/grh_lean-toolchain",
+            "lines": "1"
+          },
+          {
+            "url": "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207",
+            "file": "audit/sources/sernau_72fead10/grh_lake-manifest.json",
+            "lines": "10"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis",
+            "file": "audit/sources/external/community_lean-toolchain_main_2026-12-05",
+            "lines": "1"
+          }
+        ]
+      },
+      {
+        "id": "A5",
+        "criterion": "Build and kernel replay",
+        "verdict": "pass",
+        "status": "EXTERNAL",
+        "who": "Sutherland, Rubinstein, Toledo (original); Sutherland, Rubinstein, Sonoda (Sernau); Molnar (secondary only)",
+        "tool": "lake build / per-module lean; leanchecker replay; nanoda; Lean default + paranoid kernel from export; lean4lean; con-leche; con-ron; Comparator; lake comparator (--paranoid)",
+        "date": "2026-11-20..2026-11-27",
+        "notes": "Original: 175,187 modules compile + replay; nanoda 27m42s; default kernel 48h3m (9h8m with allocator setting); paranoid 72h20m (10h0m); Comparator v4.33.0 64h8m; lake comparator v4.36.0 122h45m (20 Nov 19:03 -> 25 Nov 21:49); con-leche 1,468,418 decls; lean4lean 175,187 modules; bundled con-leche/con-ron declined (exit 2). Sandboxed rebuild export byte-identical (61,570,595,788 B, sha256 5ea74b91...244e). Sernau: 803/794 modules, paranoid comparator pass both editions. Unexplained: Rubinstein/Toledo export size 61,571,290,481 B vs Sutherland's; con-leche 1,468,414 (Toledo) vs 1,468,418 (Sutherland). Joint statement 'dozens' reproducing export: EVIDENCE.",
+        "sources": [
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "22-24,46-111,112-194,586-630"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "10-13,68-75,100-110,147-168"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "437-451"
+          },
+          {
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "file": "audit/sources/external/leanfro_joint_statement.txt",
+            "lines": "27-46"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "14-18,49-211"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-compact-check/",
+            "file": "audit/sources/external/rubinstein_compact_check.txt",
+            "lines": "10-12,76-136"
+          },
+          {
+            "url": "https://shosonoda.github.io/lean-rh-alpoge/grh.html",
+            "file": "audit/sources/external/sonoda_grh.txt",
+            "lines": "69-120"
+          },
+          {
+            "url": "https://riemannhypothesissolved.com/status/",
+            "file": "audit/sources/external/status_overview.txt",
+            "lines": "209-212"
+          }
+        ]
+      },
+      {
+        "id": "A-extra",
+        "criterion": "Buzzard's four criteria",
+        "verdict": "all four confirmed by primary sources",
+        "status": "EXTERNAL",
+        "who": "Lean FRO/Mathlib Initiative (assertion); Sutherland, Rubinstein, Toledo (primary)",
+        "tool": "see A1-A5",
+        "date": "2026-11-12 (criteria); 2026-11-21 (joint statement)",
+        "criteria": [
+          {
+            "q": "Q1",
+            "verbatim": "Question 1. Does the Lean statement match the informal statement?",
+            "buzzard_line": 28,
+            "confirmed_by": [
+              "external/leanfro_joint_statement.txt:23-26",
+              "external/rubinstein_verification.txt:27-32,177-198",
+              "external/sutherland_grh.txt:195-239",
+              "external/toledo_audit.txt:65-67"
+            ]
+          },
+          {
+            "q": "Q2",
+            "verbatim": "Question 2: does the code compile?",
+            "buzzard_line": 73,
+            "confirmed_by": [
+              "external/sutherland_grh.txt:22-24,46-59",
+              "external/rubinstein_verification.txt:68-75",
+              "external/toledo_audit.txt:451",
+              "external/leanfro_joint_statement.txt:27-28"
+            ]
+          },
+          {
+            "q": "Q3",
+            "verbatim": "Question 3: does the code prove the theorem as stated?",
+            "buzzard_line": 80,
+            "confirmed_by": [
+              "external/sutherland_grh.txt:112-134,146-169",
+              "external/leanfro_joint_statement.txt:29-34"
+            ]
+          },
+          {
+            "q": "Q4",
+            "verbatim": "Question 4: does the code exploit a bug in Lean’s official kernel?",
+            "buzzard_line": 112,
+            "confirmed_by": [
+              "external/sutherland_grh.txt:79-111,127-145,157-189",
+              "external/leanfro_joint_statement.txt:35-46"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+            "file": "audit/sources/external/buzzard_xena_2026-11-12.txt",
+            "lines": "28,73,80,107-111,112,116-118"
+          },
+          {
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "file": "audit/sources/external/leanfro_joint_statement.txt",
+            "lines": "20-22"
+          }
+        ]
+      }
+    ],
+    "spot_checks": {
+      "status": "VERIFIED",
+      "scope": "text-level only; no elaboration, no build",
+      "statement_check": {
+        "mathlib_RiemannHypothesis": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
+        "main_theorem": "theorem riemannHypothesis : RiemannHypothesis := rhOfAll",
+        "main_theorem_type": "RiemannHypothesis",
+        "statements_imports": [
+          "Mathlib"
+        ],
+        "statements_local_defs": [
+          "RiemannZetaZerosOnLine",
+          "DirichletLNonvanishingRightOfHalf",
+          "DirichletLZerosOnLine",
+          "PrimitiveDirichletLZerosOnLine"
+        ],
+        "RiemannHypothesis_redefined_locally": false,
+        "literal_match": true
+      },
+      "statement_check_inputs": [
+        "audit/sources/external/mathlib_RiemannZeta_0df444a.lean",
+        "audit/sources/external/challenge_Main.lean (community 40e56bab = original mirror)",
+        "audit/sources/external/community_Statements_40e56bab.lean"
+      ],
+      "gap_scan": {
+        "grh-compact": {
+          "lean_files": 796,
+          "counts": {
+            "sorry": 5,
+            "admit": 0,
+            "axiom": 0,
+            "native_decide": 0,
+            "implemented_by": 0,
+            "opaque": 0
+          },
+          "sorry_locations": [
+            "grh-compact/Challenge.lean:8",
+            "grh-compact/Challenge.lean:11",
+            "grh-compact/Challenge.lean:14",
+            "grh-compact/Challenge.lean:17",
+            "grh-compact/Challenge.lean:20"
+          ]
+        },
+        "grh": {
+          "lean_files": 805,
+          "counts": {
+            "sorry": 5,
+            "admit": 0,
+            "axiom": 0,
+            "native_decide": 0,
+            "implemented_by": 0,
+            "opaque": 0
+          },
+          "sorry_locations": [
+            "grh/Challenge.lean:8",
+            "grh/Challenge.lean:11",
+            "grh/Challenge.lean:14",
+            "grh/Challenge.lean:17",
+            "grh/Challenge.lean:20"
+          ]
+        }
+      },
+      "gap_scan_note": "All sorry hits are in Challenge.lean lines 8,11,14,17,20: the five theorem bodies of a sorry-stubbed comparator challenge (docstring lines 3-5: 'with sorry in place of their proofs, for the tool Comparator ... Nothing imports this file'). Scan covered Sernau 72fead10 only, not the original archive; extern/unsafe/#eval not scanned.",
+      "extra": "sha256(community_Statements_40e56bab.lean)=79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf equals Sonoda (sonoda_grh.txt:367) and Rubinstein (rubinstein_verification.txt:188, abbreviated)"
+    },
+    "not_covered": [
+      {
+        "item": "Dependence on Mathlib's definitions",
+        "status": "EVIDENCE",
+        "summary": "Residual trust assumption stated by Sutherland and Rubinstein; Toledo's Lean equivalence to textbook forms covers RH and DirichletLZerosOnLine only",
+        "sources": [
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "240-249,376-380,631"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "668-676"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "294-295"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "65-67"
+          }
+        ]
+      },
+      {
+        "item": "'Generalized' = Dirichlet L-functions only",
+        "status": "EXTERNAL",
+        "summary": "Not Dedekind, Hecke or automorphic L-functions",
+        "sources": [
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "238-239"
+          },
+          {
+            "url": "https://mrubinst.github.io/grh-lean-verification/",
+            "file": "audit/sources/external/rubinstein_verification.txt",
+            "lines": "196-198"
+          },
+          {
+            "url": "https://alpo.ge/remark.pdf",
+            "file": "audit/sources/primary/alpoge_remark.txt",
+            "lines": "5-9"
+          }
+        ]
+      },
+      {
+        "item": "No human-readable / refereed proof",
+        "status": "EXTERNAL",
+        "summary": "Machine checks only; no paper; Polymath aims at human-readable proof. 'No peer-reviewed paper announced (4 Dec)' secondary only",
+        "sources": [
+          {
+            "url": "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207",
+            "file": "audit/sources/sernau_72fead10/README.md",
+            "lines": "31-34"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "667"
+          },
+          {
+            "url": "https://carlostoledo.co/reports/alpoge-grh.html",
+            "file": "audit/sources/external/toledo_audit.txt",
+            "lines": "25"
+          },
+          {
+            "url": "https://alpo.ge/remark.pdf",
+            "file": "audit/sources/primary/alpoge_remark.txt",
+            "lines": "41-45,68-72"
+          },
+          {
+            "url": "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/",
+            "file": "audit/sources/external/tao_polymath_2026-11-24.txt",
+            "lines": "36-43"
+          },
+          {
+            "url": "https://riemannhypothesissolved.com/status/",
+            "file": "audit/sources/external/status_overview.txt",
+            "lines": "37,55-56"
+          }
+        ]
+      },
+      {
+        "item": "Community issue #7560 fixed by PR #8358",
+        "status": "EXTERNAL (issue/fix); EVIDENCE (no effect on original/72fead10)",
+        "summary": "Regression on community main since PR #5768 (grind over R checks only inside module; kernel replay 'deep recursion'); 362 declarations rejected; PR #8358 merged 2026-11-28T13:53:30Z, statements unchanged; post-fix acceptance reported by Grativy6, tarasdanty-glitch. No primary source names the original archive or 72fead10; explicit 'never affected' claim is secondary only; their own exports were accepted by all kernels in Sutherland's primary records.",
+        "sources": [
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/7560",
+            "file": "audit/sources/external/gh_community_issue_7560.json",
+            "lines": ".body"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis/issues/7560",
+            "file": "audit/sources/external/gh_community_issue_7560_comments.json",
+            "lines": "comments by Grativy6 2026-11-28T00:40:30Z, tarasdanty-glitch 2026-11-28T10:59:33Z/12:51:42Z/19:59:48Z"
+          },
+          {
+            "url": "https://github.com/leanprover-community/riemann-hypothesis/pull/8358",
+            "file": "audit/sources/external/gh_community_pr_8358.json",
+            "lines": ".body,.merged_at"
+          },
+          {
+            "url": "https://riemannhypothesissolved.com/status/",
+            "file": "audit/sources/external/status_overview.txt",
+            "lines": "79-86"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/grh/",
+            "file": "audit/sources/external/sutherland_grh.txt",
+            "lines": "79-169"
+          },
+          {
+            "url": "https://math.mit.edu/~drew/shortgrh/",
+            "file": "audit/sources/external/sutherland_shortgrh.txt",
+            "lines": "83-211"
+          }
+        ]
+      },
+      {
+        "item": "Clay Mathematics Institute status",
+        "status": "EVIDENCE",
+        "summary": "Clay RH page label 'Active' (fetched 2026-12-05); no statement on the proof. 30 Nov Bridson remarks: secondary only",
+        "sources": [
+          {
+            "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+            "file": "audit/sources/external/clay_riemann_hypothesis.txt",
+            "lines": "55"
+          },
+          {
+            "url": "https://riemannhypothesissolved.com/status/",
+            "file": "audit/sources/external/status_overview.txt",
+            "lines": "37,57-60,75-77"
+          }
+        ]
+      }
+    ],
+    "schoenfeld": {
+      "status": "EXTERNAL",
+      "who": "Andrew Sutherland (MIT)",
+      "what": "Lean proof that Schoenfeld's strict bound |psi(x)-x| < sqrt(x) log^2 x/(8 pi) for x>=73.2 is equivalent to Mathlib's RiemannHypothesis (schoenfeld-rh-lean), and, combined with riemannHypothesis from Sernau's compact edition, the unconditional bound. Repo written by AI agents, machine checks only.",
+      "statement_equivalence": "theorem schoenfeld_strict_bound_iff_riemannHypothesis :\n    (∀ x : ℝ, 73.2 ≤ x → |Chebyshev.psi x - x| < Real.sqrt x * Real.log x ^ 2 / (8 * Real.pi)) ↔\n      RiemannHypothesis",
+      "statement_bound": "theorem schoenfeld_strict_bound :\n    ∀ x : ℝ, 73.2 ≤ x → |Chebyshev.psi x - x| < Real.sqrt x * Real.log x ^ 2 / (8 * Real.pi)",
+      "repo": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+      "commit": "0e52d7b1a83fb548f6395546828a923a2e3d9627",
+      "commit_date": "2026-11-26T17:06:44Z",
+      "files": [
+        "Challenge.lean:13-16",
+        "Solution.lean:10-13",
+        "SchoenfeldRH/Main.lean:39-40 (schoenfeldBoundStrict_iff_riemannHypothesis)",
+        "schoenfeld-bound.tar.gz: BoundChallenge.lean:11-13, BoundSolution.lean:11-13, setup.sh:14-15 (grh-lean 72fead10, schoenfeld-rh-lean 0e52d7b1)"
+      ],
+      "pins": "Lean v4.35.0, Mathlib 56a00585",
+      "checks": [
+        {
+          "what": "equivalence",
+          "tool": "lake comparator --paranoid v4.35.0",
+          "result": "Your solution is okay!; all six kernels accept; 64,053 declarations; axioms: 3 standard",
+          "date": "2026-11-26T17:23:34Z"
+        },
+        {
+          "what": "bound (end to end, compiles grh-compact + schoenfeld-rh-lean)",
+          "tool": "lake comparator --paranoid v4.35.0",
+          "result": "Your solution is okay!; 206,292 declarations",
+          "date": "2026-11-26T19:51:20Z"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://math.mit.edu/~drew/shortgrh/#schoenfeld",
+          "file": "audit/sources/external/sutherland_shortgrh.txt",
+          "lines": "38-42,248-319"
+        },
+        {
+          "url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+          "file": "audit/sources/external/schoenfeld_0e52d7b1_Challenge.lean",
+          "lines": "13-16"
+        },
+        {
+          "url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+          "file": "audit/sources/external/schoenfeld_0e52d7b1_Solution.lean",
+          "lines": "10-13"
+        },
+        {
+          "url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+          "file": "audit/sources/external/schoenfeld_0e52d7b1_SchoenfeldRH_Main.lean",
+          "lines": "39-40"
+        },
+        {
+          "url": "https://math.mit.edu/~drew/shortgrh/schoenfeld-bound.tar.gz",
+          "file": "audit/sources/external/schoenfeld_bound_tar/schoenfeld-bound/BoundChallenge.lean",
+          "lines": "11-13"
+        },
+        {
+          "url": "https://math.mit.edu/~drew/shortgrh/schoenfeld-bound.tar.gz",
+          "file": "audit/sources/external/schoenfeld_bound_tar/schoenfeld-bound/BoundSolution.lean",
+          "lines": "11-13"
+        }
+      ]
+    }
+  },
+  "check_b": {
+    "check": "B (approach audit)",
+    "script": "python3 audit/approach_audit.py",
+    "abbrev": {
+      "R": "audit/sources/primary/alpoge_remark.txt",
+      "S": "grh/src/<path> @72fead10 (Sernau readable edition, read only)",
+      "TI": "audit/sources/sernau_72fead10/grh_theorem_index.txt",
+      "G": "audit/sources/sernau_72fead10/grh_GUIDE.md",
+      "I": "audit/sources/sernau_72fead10/grh_INDEX.md",
+      "RM": "audit/sources/sernau_72fead10/grh_README.md"
+    },
+    "proxy_caveat": {
+      "status": "[UNCLEAR]",
+      "text": "Lean-structural evidence is from Sernau's edition, which follows Alpöge's method with many steps proved by other arguments (RM:10)."
+    },
+    "B1": {
+      "closest_by_output": "app-zero-free (doc-12)",
+      "closest_by_engine": [
+        "app-weil-deligne (doc-18, Stepanov variant)",
+        "app-arakelov (doc-72)",
+        "app-langlands (doc-70)"
+      ],
+      "answer": "Output form is a zero-free half-plane from an Euler-product prime sum (app-zero-free); the engine is a Stepanov-type size-vs-divisibility argument from the function-field RH (app-weil-deligne) using Arakelov heights and theta lifts; the KB has no entry for this method.",
+      "evidence": [
+        "check_b_profiles.txt:4-16",
+        "check_b_profiles.txt:210-233",
+        "check_b_kb_grep.txt",
+        "check_b_diagnose.txt",
+        "R:24-27",
+        "R:166",
+        "S:New/Reduction/MainInequality.lean:71-75",
+        "I:33-34"
+      ],
+      "kb_gap": {
+        "status": "[VERIFIED]",
+        "text": "grep for stepanov|gelfond|schnirelman|theta lift in docs and kb/graph: no match"
+      },
+      "status": "[EVIDENCE]"
+    },
+    "B2": [
+      {
+        "id": "F1",
+        "name": "Euler-Blindheit",
+        "verdict": "AVOIDED",
+        "reason": "The reduction rests on -L'/L = sum chi(n)Lambda(n)n^-s (Euler product), which DH provably lacks.",
+        "evidence": [
+          "S:New/Reduction/Zeros/PrimeError.lean:263",
+          "S:New/Reduction/Zeros/PrimeError.lean:281-282",
+          "S:Lib/Analytic/EntireLFunction.lean:152",
+          "R:121-122",
+          "check_b_logderiv_support.txt:14-17",
+          "check_b_counterexample.txt:117-135"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F2",
+        "name": "Zirkuläre Positivität",
+        "verdict": "AVOIDED",
+        "reason": "Signs come from lambda(n)=Lambda(n)(1-(n/d))>=0 and the product formula for heights, not from an assumed Weil/Li positivity.",
+        "evidence": [
+          "S:New/Reduction/Zeros/PrimeError.lean:70-77",
+          "S:New/Reduction/Zeros/Criterion.lean:65-74",
+          "G:42",
+          "I:17",
+          "RM:8"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F3",
+        "name": "Nicht-kanonischer Operator",
+        "verdict": "NOT ADDRESSED",
+        "reason": "No Hilbert-Polya operator for the zeros is constructed; Hecke operators are only tools.",
+        "evidence": [
+          "G:21-27",
+          "I:41"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F4",
+        "name": "Fehlende selbstadjungierte Realisierung",
+        "verdict": "NOT ADDRESSED",
+        "reason": "No spectral realization of the zeros is on the route.",
+        "evidence": [
+          "G:21-27"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F5",
+        "name": "Unerlaubte Vertauschung",
+        "verdict": "AVOIDED",
+        "reason": "No sum over zeros; residues of a Laplace transform plus Landau's lemma, all exchanges in kernel-checked Lean.",
+        "evidence": [
+          "S:New/Reduction/Zeros/Criterion.lean:43-46",
+          "S:New/Reduction/Zeros/Criterion.lean:78",
+          "S:Lib/Analytic/Landau.lean:6-9",
+          "RM:27-28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F6",
+        "name": "Numerische Extrapolation",
+        "verdict": "AVOIDED",
+        "reason": "Asymptotic argument (x -> infinity), no numerical zero table.",
+        "evidence": [
+          "G:108",
+          "S:New/Reduction/OneSidedBound.lean:200-202"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F7",
+        "name": "Weichheitsbarriere (Voronin)",
+        "verdict": "AVOIDED",
+        "reason": "Uses global arithmetic rigidity (Euler product via Lambda, CM Hecke characters, inert primes).",
+        "evidence": [
+          "S:New/Reduction/Zeros/PrimeError.lean:281-282",
+          "S:New/Derivatives/Divisibility/Count.lean:39-44",
+          "docs/fehlermodi/F7_soft-function-theory.md:28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F8",
+        "name": "Paritätsbarriere",
+        "verdict": "AVOIDED",
+        "reason": "One-sided bound on a Lambda-weighted (not mu) sum via an automorphic/spectral input, the KB's named escape.",
+        "evidence": [
+          "S:New/Reduction/PrimeSums.lean:13-14",
+          "R:28-32",
+          "G:23",
+          "docs/fehlermodi/F8_parity-barrier.md:28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F9",
+        "name": "Konvergenz-/Grenzübergangslücke",
+        "verdict": "AVOIDED",
+        "reason": "Finite-scale inequality yields one eventual bound x^(-1/2+eps) for all large x with explicit error budget.",
+        "evidence": [
+          "S:New/Reduction/OneSidedBound.lean:200-235",
+          "S:New/Reduction/MainInequality.lean:57-67",
+          "docs/fehlermodi/F9_truncation-limit-gap.md:28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F10",
+        "name": "Fehlende Geometrie über Spec(Z)",
+        "verdict": "AVOIDED",
+        "reason": "Transfers Stepanov's multiplicity method (theta-lift chains, Arakelov heights) rather than Weil's surface, so no surface/Frobenius over Spec Z is needed; KB escape not met literally.",
+        "evidence": [
+          "R:24-27",
+          "R:101-106",
+          "S:New/Reduction/MainInequality.lean:71-75",
+          "I:33-34",
+          "docs/fehlermodi/F10_analogy-transfer-gap.md:24-28"
+        ],
+        "status": "[UNCLEAR]"
+      },
+      {
+        "id": "F11",
+        "name": "Äquivalenz-Falle",
+        "verdict": "AVOIDED",
+        "reason": "GRH-strength one-sided criterion, but its new side is attacked by size-vs-divisibility and theta lifts, methods not applicable to zeta directly.",
+        "evidence": [
+          "S:New/Reduction/Zeros/Criterion.lean:20-26",
+          "S:New/Reduction/MainInequality.lean:71-75",
+          "docs/fehlermodi/F11_criterion-restates.md:28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F12",
+        "name": "Ineffektive/nicht gleichmäßige Konstanten",
+        "verdict": "NOT ADDRESSED",
+        "reason": "Constants ineffective (filters, choose/epsilon, existential d), but the qualitative per-modulus claim does not need uniformity.",
+        "evidence": [
+          "G:108",
+          "G:136",
+          "S:Lib/Analytic/QuadraticTwist.lean:29-31",
+          "S:New/Reduction/OneSidedBound.lean:240-241"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F13",
+        "name": "Anteils-Decke (Mollifier)",
+        "verdict": "AVOIDED",
+        "reason": "Not a proportion method; excludes all zeros in Re s > 1/2.",
+        "evidence": [
+          "TI:3315",
+          "S:Main.lean:13",
+          "docs/fehlermodi/F13_error-term-ceiling.md:28"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F14",
+        "name": "Zirkularität der Modellannahme",
+        "verdict": "NOT ADDRESSED",
+        "reason": "No random-matrix or probabilistic model is used.",
+        "evidence": [
+          "G:21-28",
+          "R:111-181"
+        ],
+        "status": "[EVIDENCE]"
+      },
+      {
+        "id": "F15",
+        "name": "Nicht-Verifizierbarkeit",
+        "verdict": "AVOIDED",
+        "reason": "Complete public machine-checkable Lean artifact exists (KB escape); no human-readable proof text yet.",
+        "evidence": [
+          "RM:27-28",
+          "docs/fehlermodi/F15_verification-collapse.md:28",
+          "R:41-45",
+          "R:68-72",
+          "audit/sources/external/toledo_audit.txt:13"
+        ],
+        "status": "[EVIDENCE]"
+      }
+    ],
+    "B3": {
+      "proves_too_much_for_DH": false,
+      "answer": "No: the reduction lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean uses -L'/L = sum chi Lambda n^-s (Euler product); for DH the coefficients of -f'/f are not supported on prime powers, so the Landau criterion has no DH analogue.",
+      "step": "S:New/Reduction/Zeros/PrimeError.lean:263 (via :281-282 -> S:Lib/Analytic/EntireLFunction.lean:143-152, Mathlib LSeries_twist_vonMangoldt_eq); nonnegativity S:New/Reduction/Zeros/PrimeError.lean:76 used at S:New/Reduction/Zeros/Criterion.lean:66-78",
+      "verified": [
+        "check_b_logderiv_support.txt:14-17 (DH: 18 nonzero c(n) at non-prime-powers, n<=60; zeta, chi5: 0)",
+        "check_b_counterexample.txt:117-135 (DH not multiplicative)",
+        "check_b_counterexample.txt:140-176 (4 DH zeros off the line found by the tool, Im 85.7-176.7)"
+      ],
+      "other_overproof_tests": "Output is exactly GRH for Dirichlet L (RM:15-20); no stronger statement among the five theorems; test 11 triggered trivially (claim is GRH itself). check_b_invariants.txt:50-91",
+      "not_run": "Whether Theorems A-C alone would prove too much was not analysed.",
+      "status": "[EVIDENCE] (separating property [VERIFIED])"
+    },
+    "B4": {
+      "consistent": true,
+      "needed_properties": {
+        "euler_product": "S:New/Reduction/Zeros/PrimeError.lean:281-282; S:New/Reduction/OneSidedBound.lean:265-266",
+        "character_orthogonality": "S:New/Reduction/Zeros/PrimeError.lean:267",
+        "quadratic_twist_nonprincipal": "S:Lib/Analytic/EntireLFunction.lean:15-16; S:New/Reduction/Zeros/Criterion.lean:52-55",
+        "nonvanishing_Re_ge_1": "S:Lib/Analytic/EntireLFunction.lean:153; S:New/Reduction/OneSidedBound.lean:245",
+        "functional_equation": "S:New/Main.lean:36-37, 57-58; S:Lib/Analytic/ZeroSymmetry.lean:6-8 (last step only)"
+      },
+      "dirichlet_L_has_them": "check_b_invariants.txt:26-30; docs/59_invariants_test_vectors.md:46",
+      "zeta_as_special_case": "S:New/Main.lean:60-62",
+      "scope": "Dirichlet L-functions only, all moduli and characters (RM:8, RM:21-22); not Dedekind/automorphic (rubinstein_verification.txt:197-198; toledo_audit.txt:267); remark's GRH/ERH extension claim (R:6-8) not formalized.",
+      "status": "[EVIDENCE]"
+    },
+    "counts": {
+      "AVOIDED": 11,
+      "HIT": 0,
+      "NOT ADDRESSED": 4
+    },
+    "undecided": [
+      "F10 status [UNCLEAR]",
+      "proxy validity (Sernau vs Alpöge original) [UNCLEAR]",
+      "B3 for Theorems A-C [NOT RUN]",
+      "compare.py diagnose has no discriminating power (keyword heuristic)"
+    ]
+  },
+  "check_b_errata": "see audit/results/check_b.md, section 'Errata after review'; no verdict changed",
+  "review": {
+    "verdict_agreement": "20/23 (87%)",
+    "label_agreement": "20/23 (87%)",
+    "check_a_agreement": "5/5",
+    "check_b_agreement": "15/18",
+    "disagreements": [
+      {
+        "item": "F3",
+        "reviewer": "AVOIDED (n/a)",
+        "agent": "NOT ADDRESSED"
+      },
+      {
+        "item": "F4",
+        "reviewer": "AVOIDED (n/a)",
+        "agent": "NOT ADDRESSED"
+      },
+      {
+        "item": "F14",
+        "reviewer": "AVOIDED",
+        "agent": "NOT ADDRESSED"
+      },
+      {
+        "item": "F5 label",
+        "reviewer": "EXTERNAL",
+        "agent": "EVIDENCE"
+      },
+      {
+        "item": "F15 label",
+        "reviewer": "EXTERNAL",
+        "agent": "EVIDENCE"
+      },
+      {
+        "item": "F10 label",
+        "reviewer": "EVIDENCE",
+        "agent": "UNCLEAR"
+      }
+    ],
+    "files": [
+      "audit/review_blind.md",
+      "audit/review.md"
+    ]
+  },
+  "not_run": [
+    "lake build / Comparator / kernel replay (follow-up prompt; done by third parties)",
+    "download of the 17M-line original archive / 61 GB export",
+    "B3 for Theorems A–C (deep part)"
+  ]
+}
