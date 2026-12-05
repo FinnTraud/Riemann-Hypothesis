@@ -1,41 +1,41 @@
 ---
 id: blk-finite-evidence
 f_mode: F6
-title: "F6 — Numerische Extrapolation"
+title: "F6 — Numerical extrapolation"
 type: blocker
 tier: 3
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F6 — Numerische Extrapolation
+# F6 — Numerical extrapolation
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 3** · Blocker-ID `blk-finite-evidence`
+**Tier 3** · Blocker ID `blk-finite-evidence`
 
-> Aus endlicher Rechnung wird auf asymptotisches Verhalten geschlossen — die RH-Landschaft hat dafür berüchtigte Gegenbeispiele.
+> Asymptotic behaviour is inferred from finite computation — the RH landscape has notorious counterexamples for this.
 
-Kein Hindernis für einen Beweis, sondern eine Fehlerquelle bei der Bewertung von Evidenz. Die Mertens-Vermutung galt bis 10^14 und ist falsch. π(x) < Li(x) gilt für jedes berechenbare x und kehrt sich bei ~10^316 um. S(T) ist im Mittel klein, unter RH aber unbeschränkt. Numerik ist im RH-Kontext systematisch irreführend, weil die relevanten Effekte mit log log x skalieren. docs/65 vermisst diesen Blocker erstmals quantitativ: fuer vier Kriterien wird angegeben, bis zu welcher Hoehe numerische Evidenz ueberhaupt traegt -- bei dreien lautet die Antwort praktisch: gar nicht.
+Not an obstacle to a proof, but a source of error in the assessment of evidence. The Mertens conjecture held up to 10^14 and is false. π(x) < Li(x) holds for every computable x and reverses at ~10^316. S(T) is small on average, but unbounded under RH. Numerics is systematically misleading in the RH context, because the relevant effects scale with log log x. docs/65 measures this blocker quantitatively for the first time: for four criteria it states up to which height numerical evidence carries at all -- for three of them the answer is, practically: not at all.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Existiert ein Argument, das ohne die numerische Tabelle auskommt?**
+**Is there an argument that does without the numerical table?**
 
-## Fluchtbedingung
+## Escape condition
 
-Nicht überwindbar, nur vermeidbar: Numerik darf Hypothesen erzeugen und widerlegen, aber nie stützen. Ein rigoroses Intervall-Zertifikat (doc-54) ist etwas anderes als eine Stichprobe.
+Not surmountable, only avoidable: numerics may generate and refute hypotheses, but never support them. A rigorous interval certificate (doc-54) is something different from a sample.
 
-## Abweichende Einstufung
+## Divergent classification
 
-Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 1 ein, diese hier als Tier 3. Beide Lesarten sind vertretbar; siehe docs/55, Abschnitt 'Wie robust ist die Tier-Einstufung?'.
+The independent classification from PR#5 rates this mode as Tier 1, this one as Tier 3. Both readings are defensible; see docs/55, section 'Wie robust ist die Tier-Einstufung?'.
 
-## Maschinell prüfbar
+## Machine-checkable
 
-Dieser Blocker ist als einziger als Test implementiert: `kb/counterexample.py` → `T5_rechts_von_1` (siehe [[60_counterexample_oracle]]).
+This blocker is the only one implemented as a test: `kb/counterexample.py` → `T5_rechts_von_1` (see [[60_counterexample_oracle]]).
 
-## Betroffene Ansätze (8)
+## Affected approaches (8)
 
 - [[06_Montgomery_pair_correlation_RMT]]
 - [[16_Mertens_function_Riesz_criterion]]
@@ -46,8 +46,8 @@ Dieser Blocker ist als einziger als Test implementiert: `kb/counterexample.py` �
 - [[61_negative_space_if_rh_is_false]]
 - [[65_criterion_sensitivity]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

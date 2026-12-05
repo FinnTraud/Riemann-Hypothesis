@@ -1,33 +1,33 @@
 ---
 id: blk-no-selfadjoint-realization
 f_mode: F4
-title: "F4 — Fehlende selbstadjungierte Realisierung"
+title: "F4 — Missing self-adjoint realization"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F4 — Fehlende selbstadjungierte Realisierung
+# F4 — Missing self-adjoint realization
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-no-selfadjoint-realization`
+**Tier 2** · Blocker ID `blk-no-selfadjoint-realization`
 
-> Der Operator ist formal hingeschrieben, aber ohne Definitionsbereich, Randbedingungen und Nachweis eines diskreten Spektrums.
+> The operator is written down formally, but without domain, boundary conditions and proof of a discrete spectrum.
 
-Feiner als blk-noncanonical-operator und deshalb getrennt gefuehrt: dort ist der Operator zirkulaer KONSTRUIERT, hier ist er moeglicherweise kanonisch, aber schlicht nicht rigoros definiert. Berry-Keating (doc-08) ist der Musterfall: H = xp ist klassisch elegant und reproduziert die Zaehlfunktion, besitzt aber auf natuerlichen Definitionsbereichen keine wesentlich selbstadjungierte Realisierung mit diskretem Spektrum. Diesen Blocker hat erst die unabhaengige Klassifikation aus PR#5 (dort F4) sichtbar gemacht -- er war in blk-noncanonical-operator subsumiert und dadurch unsichtbar.
+Finer than blk-noncanonical-operator and therefore listed separately: there the operator is circularly CONSTRUCTED, here it may be canonical but is simply not rigorously defined. Berry-Keating (doc-08) is the model case: H = xp is classically elegant and reproduces the counting function, but on natural domains it has no essentially self-adjoint realization with discrete spectrum. This blocker was only made visible by the independent classification from PR#5 (there F4) -- it had been subsumed in blk-noncanonical-operator and was thereby invisible.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?**
+**On which Hilbert space, with which domain, is the operator essentially self-adjoint with discrete spectrum?**
 
-## Fluchtbedingung
+## Escape condition
 
-Hilbertraum, Definitionsbereich und Randbedingungen explizit angeben und wesentliche Selbstadjungiertheit sowie Diskretheit des Spektrums beweisen -- nicht behaupten.
+State the Hilbert space, domain and boundary conditions explicitly and prove essential self-adjointness and discreteness of the spectrum -- do not assert them.
 
-## Betroffene Ansätze (5)
+## Affected approaches (5)
 
 - [[05_Hilbert_Polya_conjecture]]
 - [[08_Berry_Keating_xp_model]]
@@ -35,8 +35,8 @@ Hilbertraum, Definitionsbereich und Randbedingungen explizit angeben und wesentl
 - [[11_Connes_Moscovici_prolate_spheroidal]]
 - [[47_physics_layer_primon_gas_quantum_graphs]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

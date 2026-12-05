@@ -1,33 +1,33 @@
 ---
 id: blk-model-circularity
 f_mode: F14
-title: "F14 — Zirkularität der Modellannahme"
+title: "F14 — Circularity of the model assumption"
 type: blocker
 tier: 3
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F14 — Zirkularität der Modellannahme
+# F14 — Circularity of the model assumption
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 3** · Blocker-ID `blk-model-circularity`
+**Tier 3** · Blocker ID `blk-model-circularity`
 
-> Zufallsmatrix- und probabilistische Modelle setzen die RH voraus, um überhaupt formuliert werden zu können.
+> Random-matrix and probabilistic models presuppose the RH in order to be formulated at all.
 
-Die GUE-Statistik der Nullstellen wird nach 'Entfaltung' (unfolding) formuliert — dazu braucht man die Nullstellen als reelle Folge, was die RH bereits benutzt. Montgomerys Paarkorrelationssatz ist unter RH bewiesen. Cramérs Modell ist eine Heuristik und wurde von Maier in einem wichtigen Regime widerlegt. Modelle liefern also Vorhersagen und Plausibilität, aber keine Implikationsrichtung zur RH hin. Ausnahme und deshalb bemerkenswert: doc-53 zeigt Paarkorrelationsresultate OHNE RH.
+The GUE statistics of the zeros is formulated after 'unfolding' — this requires the zeros as a real sequence, which already uses the RH. Montgomery's pair-correlation theorem is proved under RH. Cramér's model is a heuristic and was refuted by Maier in an important regime. Models thus supply predictions and plausibility, but no direction of implication towards the RH. An exception, and therefore noteworthy: doc-53 shows pair-correlation results WITHOUT RH.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.**
+**What in the model would break if a zero lay off the line? If nothing: no route to a proof.**
 
-## Fluchtbedingung
+## Escape condition
 
-Unbedingte Formulierung: Aussagen über Nullstellen ohne die Annahme, dass sie auf der Geraden liegen (doc-53 ist der Prototyp).
+Unconditional formulation: statements about zeros without assuming that they lie on the line (doc-53 is the prototype).
 
-## Betroffene Ansätze (8)
+## Affected approaches (8)
 
 - [[06_Montgomery_pair_correlation_RMT]]
 - [[07_Keating_Snaith_moments]]
@@ -38,8 +38,8 @@ Unbedingte Formulierung: Aussagen über Nullstellen ohne die Annahme, dass sie a
 - [[75_extreme_values_FHK_multiplicative_chaos]]
 - [[76_higher_correlations_Rudnick_Sarnak]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

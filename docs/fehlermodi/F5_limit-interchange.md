@@ -1,40 +1,40 @@
 ---
 id: blk-limit-exchange
 f_mode: F5
-title: "F5 — Unerlaubte Vertauschung"
+title: "F5 — Illegitimate interchange"
 type: blocker
 tier: 1
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F5 — Unerlaubte Vertauschung
+# F5 — Illegitimate interchange
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 1** · Blocker-ID `blk-limit-exchange`
+**Tier 1** · Blocker ID `blk-limit-exchange`
 
-> Bedingt konvergente Nullstellensummen, Konturen oder Doppelreihen werden frei umgeordnet.
+> Conditionally convergent zero sums, contours or double series are freely rearranged.
 
-Der haeufigste TECHNISCHE Fehler in fehlerhaften Beweisen; bislang nur als Fehlerform in docs/35 und docs/56 (Autopsie A6) gefuehrt, nicht als eigener Blocker. Sum_rho konvergiert nur bedingt und paarweise symmetrisch (rho <-> 1-conj(rho)); jede Umordnung aendert den Wert. Tier 1, weil der Fehler nachweisbar ist, sobald man ihn sucht -- er ist kein offenes Problem, sondern ein Rechenfehler.
+The most frequent TECHNICAL error in flawed proofs; so far listed only as an error form in docs/35 and docs/56 (autopsy A6), not as a blocker of its own. Sum_rho converges only conditionally and pairwise symmetrically (rho <-> 1-conj(rho)); every rearrangement changes the value. Tier 1, because the error is demonstrable as soon as one looks for it -- it is not an open problem but a computational mistake.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?**
+**Is every interchange justified by dominated convergence / uniform convergence?**
 
-## Fluchtbedingung
+## Escape condition
 
-Jede Vertauschung von Limes, Summe und Integral einzeln durch dominierte oder gleichmaessige Konvergenz rechtfertigen; die Paarung rho <-> 1-conj(rho) durchgaengig beibehalten.
+Justify every interchange of limit, sum and integral individually by dominated or uniform convergence; keep the pairing rho <-> 1-conj(rho) throughout.
 
-## Betroffene Ansätze (3)
+## Affected approaches (3)
 
 - [[02_Riemann_von_Mangoldt_formula_explicit_formula]]
 - [[26_Nash_failed_attempt]]
 - [[27_other_disputed_claimed_proofs]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

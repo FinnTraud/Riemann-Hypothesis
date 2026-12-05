@@ -1,37 +1,37 @@
 ---
 id: blk-euler-blindness
 f_mode: F1
-title: "F1 — Euler-Blindheit"
+title: "F1 — Euler blindness"
 type: blocker
 tier: 1
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F1 — Euler-Blindheit
+# F1 — Euler blindness
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 1** · Blocker-ID `blk-euler-blindness`
+**Tier 1** · Blocker ID `blk-euler-blindness`
 
-> Das Argument benutzt nur Funktionalgleichung, Fortsetzung und Wachstum — es würde für Davenport–Heilbronn genauso gelten und ist damit falsch.
+> The argument uses only the functional equation, continuation and growth — it would hold equally for Davenport–Heilbronn and is therefore wrong.
 
-Die härteste bekannte Obstruktion, weil sie ein explizites GEGENBEISPIEL hat. Die Davenport–Heilbronn-Funktion hat Funktionalgleichung vom ζ-Typ, analytische Fortsetzung, reelle Dirichlet-Koeffizienten und ζ-artiges Wachstum — und Nullstellen abseits der kritischen Geraden. Jeder Beweis, der nur diese Eigenschaften nutzt, ist damit widerlegt, bevor man ihn liest. Dieser Blocker ist als einziger MASCHINELL PRÜFBAR: kb/counterexample.py lässt das Argument gegen DH laufen.
+The hardest known obstruction, because it has an explicit COUNTEREXAMPLE. The Davenport–Heilbronn function has a functional equation of ζ type, analytic continuation, real Dirichlet coefficients and ζ-like growth — and zeros off the critical line. Any proof that uses only these properties is therefore refuted before one reads it. This blocker is the only one that is MACHINE-CHECKABLE: kb/counterexample.py runs the argument against DH.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?**
+**Would the same proof go through for the Davenport–Heilbronn function?**
 
-## Fluchtbedingung
+## Escape condition
 
-Mindestens ein Beweisschritt muss eine Eigenschaft benutzen, die für Davenport–Heilbronn NACHWEISLICH FALSCH ist — praktisch immer: Multiplikativität der Koeffizienten / Euler-Produkt.
+At least one proof step must use a property that is PROVABLY FALSE for Davenport–Heilbronn — in practice always: multiplicativity of the coefficients / Euler product.
 
-## Maschinell prüfbar
+## Machine-checkable
 
-Dieser Blocker ist als einziger als Test implementiert: `kb/counterexample.py` → `T2_euler_produkt` (siehe [[60_counterexample_oracle]]).
+This blocker is the only one implemented as a test: `kb/counterexample.py` → `T2_euler_produkt` (see [[60_counterexample_oracle]]).
 
-## Betroffene Ansätze (7)
+## Affected approaches (7)
 
 - [[25_Atiyah_2018_failed_proof]]
 - [[27_other_disputed_claimed_proofs]]
@@ -41,8 +41,8 @@ Dieser Blocker ist als einziger als Test implementiert: `kb/counterexample.py` �
 - [[67_Turan_power_sums_partial_sums]]
 - [[73_Tate_thesis_adelic_analysis]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

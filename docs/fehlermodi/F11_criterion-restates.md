@@ -1,37 +1,37 @@
 ---
 id: blk-equivalence-trap
 f_mode: F11
-title: "F11 — Äquivalenz-Falle"
+title: "F11 — Equivalence trap"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F11 — Äquivalenz-Falle
+# F11 — Equivalence trap
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-equivalence-trap`
+**Tier 2** · Blocker ID `blk-equivalence-trap`
 
-> Ein Kriterium ist zur RH äquivalent und damit exakt gleich schwer — die Umformulierung erzeugt den Anschein von Fortschritt, ohne die Beweislast zu senken.
+> A criterion is equivalent to the RH and hence exactly as hard — the reformulation creates the appearance of progress without lowering the burden of proof.
 
-Der logisch elementarste und zugleich am häufigsten übersehene Blocker. 'RH ⟺ X' heißt: X ist genau so schwer wie die RH. Eine Sammlung äquivalenter Kriterien wächst deshalb, ohne dass sich die Distanz zum Beweis verringert. Der Wert solcher Kriterien liegt woanders — sie machen die RH in verschiedenen Sprachen (Arithmetik, Kombinatorik, Funktionalanalysis) angreifbar und erhöhen so die Chance, dass EINE dieser Sprachen eine unabhängige Struktur mitbringt. Aber ein neues Äquivalent ist per se kein Fortschritt. blk-positivity-circular ist der wichtigste Spezialfall; dieser Blocker ist die allgemeine Form.
+The logically most elementary and at the same time most frequently overlooked blocker. 'RH ⟺ X' means: X is exactly as hard as the RH. A collection of equivalent criteria therefore grows without the distance to a proof shrinking. The value of such criteria lies elsewhere — they make the RH attackable in different languages (arithmetic, combinatorics, functional analysis) and thus raise the chance that ONE of these languages brings an independent structure. But a new equivalent is not progress per se. blk-positivity-circular is the most important special case; this blocker is the general form.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?**
+**Can the new side of the equivalence be attacked with methods that would not be applicable to ζ?**
 
-## Fluchtbedingung
+## Escape condition
 
-Eine der beiden Richtungen muss in STRIKT SCHWÄCHERER Form unbedingt bewiesen werden, oder es muss eine quantitative Größe geben, die sich unabhängig von der RH bewegen lässt (Λ ≤ 0.22, Anteil > 41 %, d_N-Raten). Nur solche Bewegungen zählen als Fortschritt — siehe docs/58.
+One of the two directions must be proved unconditionally in a STRICTLY WEAKER form, or there must be a quantitative quantity that can be moved independently of the RH (Λ ≤ 0.22, proportion > 41 %, d_N rates). Only such movements count as progress — see docs/58.
 
-## Abweichende Einstufung
+## Divergent classification
 
-Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 3 ein, diese hier als Tier 2. Beide Lesarten sind vertretbar; siehe docs/55, Abschnitt 'Wie robust ist die Tier-Einstufung?'.
+The independent classification from PR#5 rates this mode as Tier 3, this one as Tier 2. Both readings are defensible; see docs/55, section 'Wie robust ist die Tier-Einstufung?'.
 
-## Betroffene Ansätze (9)
+## Affected approaches (9)
 
 - [[13_Nyman_Beurling_Baez_Duarte]]
 - [[14_Li_criterion_Bombieri_Lagarias_Weil_positivity]]
@@ -43,8 +43,8 @@ Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 3 ein, dies
 - [[45_further_equivalent_criteria]]
 - [[65_criterion_sensitivity]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

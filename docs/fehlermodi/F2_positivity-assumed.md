@@ -1,33 +1,33 @@
 ---
 id: blk-positivity-circular
 f_mode: F2
-title: "F2 — Zirkuläre Positivität"
+title: "F2 — Circular positivity"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F2 — Zirkuläre Positivität
+# F2 — Circular positivity
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-positivity-circular`
+**Tier 2** · Blocker ID `blk-positivity-circular`
 
-> Die RH wird auf eine Positivitätsaussage reduziert, die selbst nur als äquivalent, nie unabhängig bewiesen ist.
+> The RH is reduced to a positivity statement that is itself only shown to be equivalent, never proved independently.
 
-Der mit Abstand häufigste Blocker. Ein Ansatz zeigt: RH ⟺ (quadratische Form ≥ 0) bzw. (Funktion hat nur reelle Nullstellen). Das ist ein echter Erkenntnisgewinn über die STRUKTUR der Aussage, aber kein Fortschritt in der Beweisstärke: die Positivität ist genau so schwer wie die RH. Ein Beweis entsteht erst, wenn die Positivität aus einer unabhängigen Quelle folgt (Schnitttheorie, Spektralsatz, Darstellungstheorie) — nicht aus der Nullstellenlage, die man beweisen will.
+By far the most frequent blocker. An approach shows: RH ⟺ (quadratic form ≥ 0) or (function has only real zeros). This is a real gain of insight into the STRUCTURE of the statement, but no progress in proof strength: the positivity is exactly as hard as the RH. A proof only arises when the positivity follows from an independent source (intersection theory, spectral theorem, representation theory) — not from the location of the zeros, which is what one wants to prove.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?**
+**Where exactly does the sign come from? Is there a polarized geometry that enforces it?**
 
-## Fluchtbedingung
+## Escape condition
 
-Die Positivität muss aus einer Struktur folgen, die unabhängig von der Nullstellenlage definiert ist. Im bewiesenen Fall 𝔽_q (doc-18) leistet das die Schnittform auf der Fläche C×C — dort ist Positivität ein Satz der Geometrie, nicht eine Umformulierung des Ziels.
+The positivity must follow from a structure defined independently of the location of the zeros. In the proved case 𝔽_q (doc-18) the intersection form on the surface C×C does this — there positivity is a theorem of geometry, not a reformulation of the goal.
 
-## Betroffene Ansätze (11)
+## Affected approaches (11)
 
 - [[10_Connes_noncommutative_geometry]]
 - [[13_Nyman_Beurling_Baez_Duarte]]
@@ -41,8 +41,8 @@ Die Positivität muss aus einer Struktur folgen, die unabhängig von der Nullste
 - [[52_Connes_truncated_Weil_spectral_realization]]
 - [[71_standard_conjectures_motives_positivity]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

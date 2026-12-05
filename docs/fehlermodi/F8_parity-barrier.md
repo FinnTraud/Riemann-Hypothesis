@@ -1,37 +1,37 @@
 ---
 id: blk-parity
 f_mode: F8
-title: "F8 — Paritätsbarriere"
+title: "F8 — Parity barrier"
 type: blocker
 tier: 1
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F8 — Paritätsbarriere
+# F8 — Parity barrier
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 1** · Blocker-ID `blk-parity`
+**Tier 1** · Blocker ID `blk-parity`
 
-> Siebmethoden können gerade und ungerade Primfaktorzahl prinzipiell nicht trennen — genau das misst μ(n).
+> Sieve methods cannot in principle separate an even from an odd number of prime factors — which is exactly what μ(n) measures.
 
-Selbergs Paritätsproblem ist ein bewiesenes Negativresultat über die Reichweite von Siebmethoden. Da 1/ζ(s) = Σ μ(n) n^{-s} und μ(n) = (−1)^{Ω(n)} genau die Parität misst, kann kein reines Siebargument die für M(x) nötige Kontrolle liefern. Tier 1, weil es dazu explizite Konstruktionen gibt (Siebgrenzen-Beispiele), nicht nur Erfahrungswerte.
+Selberg's parity problem is a proved negative result on the reach of sieve methods. Since 1/ζ(s) = Σ μ(n) n^{-s} and μ(n) = (−1)^{Ω(n)} measures exactly the parity, no pure sieve argument can supply the control needed for M(x). Tier 1, because there are explicit constructions for this (sieve-limit examples), not just empirical values.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.**
+**Does the argument rest on sieves or on averaged correlations? Then it cannot reach the individual sum.**
 
-## Fluchtbedingung
+## Escape condition
 
-Ein bilinearer Input (Typ-II-Summen), ein Spektralinput (automorphe Formen) oder eine andere Quelle von Kancellation, die nicht aus dem Sieb selbst kommt.
+A bilinear input (type II sums), a spectral input (automorphic forms) or another source of cancellation that does not come from the sieve itself.
 
-## Abweichende Einstufung
+## Divergent classification
 
-Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 3 ein, diese hier als Tier 1. Beide Lesarten sind vertretbar; siehe docs/55, Abschnitt 'Wie robust ist die Tier-Einstufung?'.
+The independent classification from PR#5 rates this mode as Tier 3, this one as Tier 1. Both readings are defensible; see docs/55, section 'Wie robust ist die Tier-Einstufung?'.
 
-## Betroffene Ansätze (5)
+## Affected approaches (5)
 
 - [[12_zero_free_regions]]
 - [[16_Mertens_function_Riesz_criterion]]
@@ -39,8 +39,8 @@ Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 3 ein, dies
 - [[35_obstructions_barriers]]
 - [[69_Mobius_randomness_Chowla_Sarnak]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

@@ -1,33 +1,33 @@
 ---
 id: blk-limit-interchange
 f_mode: F9
-title: "F9 — Konvergenz- / Grenzübergangslücke"
+title: "F9 — Convergence / limit-passage gap"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F9 — Konvergenz- / Grenzübergangslücke
+# F9 — Convergence / limit-passage gap
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-limit-interchange`
+**Tier 2** · Blocker ID `blk-limit-interchange`
 
-> Für jede endliche Abschneidung bewiesen — der Grenzübergang ist offen.
+> Proved for every finite truncation — the passage to the limit was open.
 
-Ein technisch eigener Blocker, der oft mit blk-positivity-circular verwechselt wird. Hier ist die Aussage für jeden Cutoff Λ (bzw. jedes N, jedes d) ein Satz; was fehlt, ist gleichmäßige Kontrolle beim Grenzübergang. Das ist qualitativ anders als eine bloße Äquivalenz: es gibt eine Folge bewiesener Aussagen, die auf das Ziel zuläuft, und die verbleibende Lücke ist eine Kompaktheits- bzw. Gleichmäßigkeitsaussage. Deshalb liefern Ansätze mit diesem Blocker die ehrlichsten Near-Miss-Kandidaten (siehe docs/58).
+A technically distinct blocker, often confused with blk-positivity-circular. Here the statement is a theorem for every cutoff Λ (or every N, every d); what is missing is uniform control in the passage to the limit. This is qualitatively different from a mere equivalence: there is a sequence of proved statements converging on the goal, and the remaining gap is a compactness or uniformity statement. Approaches with this blocker therefore provide the most honest near-miss candidates (see docs/58).
 
-## Diagnosefrage
+## Diagnostic question
 
-**Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?**
+**Is there a uniform bound independent of N — or only pointwise results per N?**
 
-## Fluchtbedingung
+## Escape condition
 
-Eine von Λ (bzw. N, d) UNABHÄNGIGE Schranke — Kompaktheit, gleichgradige Stetigkeit oder eine explizite Fehlerabschätzung, die den Grenzübergang erlaubt.
+A bound INDEPENDENT of Λ (or N, d) — compactness, equicontinuity or an explicit error estimate that permits the passage to the limit.
 
-## Betroffene Ansätze (6)
+## Affected approaches (6)
 
 - [[11_Connes_Moscovici_prolate_spheroidal]]
 - [[13_Nyman_Beurling_Baez_Duarte]]
@@ -36,8 +36,8 @@ Eine von Λ (bzw. N, d) UNABHÄNGIGE Schranke — Kompaktheit, gleichgradige Ste
 - [[52_Connes_truncated_Weil_spectral_realization]]
 - [[67_Turan_power_sums_partial_sums]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]
