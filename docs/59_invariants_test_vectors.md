@@ -19,7 +19,7 @@ lang: en
 > 20 Nov 2026, https://alpo.ge/remark.pdf, which also covers GRH for Dirichlet L-functions;
 > Lean FRO / Mathlib Initiative statement, 21 Nov 2026,
 > https://leanprover-community.github.io/blog/posts/riemann-hypothesis/, certifying the RH
-> statement and proof but not general GRH; Sernau's shorter editions, 25 Nov 2026,
+> statement and proof; the Dirichlet-GRH theorems were checked independently, https://math.mit.edu/~drew/grh/; Sernau's shorter editions, 25 Nov 2026,
 > https://github.com/lsernau/grh-lean). The proof is machine-checked; there is no refereed
 > human-readable proof yet. The overshoot tests below are statements about known
 > mathematical facts and remain valid; they also serve to audit what any proof must *not*
@@ -53,7 +53,7 @@ argument must classify each one correctly.
 | ζ (`doc-01`) | was open at the time of writing, conjectured true; since Nov 2026 proved (Lean, machine-checked) | yes | the goal |
 | **Davenport–Heilbronn** (`doc-35`) | **FALSE (proved)** | **no** | sharpest negative test |
 | **Epstein zeta, h > 1** (`doc-43`) | **FALSE (proved)** | **no** | negative test, *natural* |
-| Dirichlet L (`doc-21`) | was open (GRH) at the time of writing; proved per Alpöge (2026), not covered by the Lean FRO certification | yes | diagnosis |
+| Dirichlet L (`doc-21`) | was open (GRH) at the time of writing; proved per Alpöge (2026), machine-checked independently (https://math.mit.edu/~drew/grh/); the Lean FRO statement names only the RH | yes | diagnosis |
 | ζ over 𝔽_q (`doc-18`) | **TRUE (proved)** | yes | blueprint |
 | Selberg zeta (`doc-19`) | **TRUE (proved)** | yes | spectral blueprint |
 

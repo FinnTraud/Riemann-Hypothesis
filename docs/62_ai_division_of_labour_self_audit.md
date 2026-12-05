@@ -19,7 +19,7 @@ lang: en
 > and released on 20 Nov 2026 (https://alpo.ge/remark.pdf; it also covers GRH for Dirichlet
 > L-functions). The Lean FRO and the Mathlib Initiative certified the RH statement and proof
 > on 21 Nov 2026 (https://leanprover-community.github.io/blog/posts/riemann-hypothesis/;
-> general GRH is not in scope), and Sernau published shorter editions on 25 Nov 2026
+> the Dirichlet-GRH theorems were checked independently, https://math.mit.edu/~drew/grh/), and Sernau published shorter editions on 25 Nov 2026
 > (https://github.com/lsernau/grh-lean). The proof is machine-checked; there is no refereed
 > human-readable proof yet. The claims below about what an AI "definitively cannot do"
 > (e.g. inventing the missing object) are the assessment at the time of writing and are

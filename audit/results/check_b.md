@@ -102,3 +102,13 @@ Scope [EVIDENCE]: the claim covers Dirichlet L-functions only (all moduli, all c
 - Proxy validity [UNCLEAR]: all Lean-structural evidence is from Sernau's edition, not Alpöge's original.
 - B3 for the deep part (Theorems A–C) [NOT RUN].
 - `compare.py diagnose` gave no usable classification (keyword heuristic). B1 is therefore a reading [EVIDENCE].
+
+## Errata after review (orchestrator, 2026-12-05)
+
+Added after the blind review (`audit/review.md`). Verdicts unchanged; these correct evidence citations only.
+
+1. The intro sentence "Every `S:` line cited here was re-found by `check_b_lean_greps.txt` or appears in `grh_theorem_index.txt`" is **not true** for several docstring/comment ranges (e.g. `Criterion.lean:20-26`, `:43-46`, `PrimeError.lean:267`, `MainInequality.lean:71-75`, `OneSidedBound.lean:240-241`, `:265-266`). The reviewer confirmed their content by reading the source at 72fead10, but their provenance is a manual read, not a grep record.
+2. F12: `OneSidedBound.lean:240-241` is a comment about the choice of modulus and β; it is not evidence of ineffective constants. The remaining F12 evidence (G:108, G:136, `QuadraticTwist.lean:29-31`) stands.
+3. F2: `RM:8` (the axiom list) says nothing about where the sign comes from; disregard it as F2 evidence.
+4. Citations into `docs/59` and `docs/78` refer to the German versions at commit `3fffcbd`. Those files were translated afterwards; read them with `git show 3fffcbd:docs/<file>`.
+5. Reviewer disagreement on F14 (reviewer: AVOIDED, since F14's escape condition is met): see `audit/review.md`. Not changed here; reported as a disagreement.

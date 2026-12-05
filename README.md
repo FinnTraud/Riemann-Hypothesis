@@ -21,7 +21,8 @@ Four parts:
 > The Lean FRO and the Mathlib Initiative certified the RH statement and its proof in a
 > joint statement on 21 Nov 2026
 > ([blog post](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/));
-> that certification does **not** cover general GRH. Sernau published shorter editions on
+> the joint statement names only the RH. The GRH theorems for Dirichlet L-functions were
+> machine-checked independently ([Sutherland](https://math.mit.edu/~drew/grh/)); GRH beyond Dirichlet L-functions is not claimed. Sernau published shorter editions on
 > 25 Nov 2026 ([grh-lean](https://github.com/lsernau/grh-lean): a ≈112k-line compact and
 > a ≈477k-line readable Lean edition at commit `72fead10`).
 > **Caveat:** the proof is machine-checked; there is no refereed, human-readable proof yet.

@@ -2,7 +2,7 @@
 
 This knowledge base is a curated, source-backed collection on **all serious approaches, criteria, failed proofs and obstructions** around the Riemann Hypothesis (RH). It is optimized for embedding into a vector / MCP server.
 
-> **Status note (December 2026):** The RH is proven: Lean 4 proof by Alpöge (20 Nov 2026, https://alpo.ge/remark.pdf), certified for the RH statement by the Lean FRO and Mathlib Initiative (21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; the scope does not include general GRH), shorter editions by Sernau (25 Nov 2026, https://github.com/lsernau/grh-lean, commit `72fead10`). The proof is machine-checked; there is no refereed human-readable proof yet. The documents were written before the proof; frontmatter `status` values (e.g. `open`) record the state of knowledge at the time of writing.
+> **Status note (December 2026):** The RH is proven: Lean 4 proof by Alpöge (20 Nov 2026, https://alpo.ge/remark.pdf), certified for the RH statement by the Lean FRO and Mathlib Initiative (21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; the statement names only the RH; the Dirichlet-GRH theorems were checked independently, https://math.mit.edu/~drew/grh/; GRH beyond Dirichlet L-functions is not claimed), shorter editions by Sernau (25 Nov 2026, https://github.com/lsernau/grh-lean, commit `72fead10`). The proof is machine-checked; there is no refereed human-readable proof yet. The documents were written before the proof; frontmatter `status` values (e.g. `open`) record the state of knowledge at the time of writing.
 
 ## Structure
 
