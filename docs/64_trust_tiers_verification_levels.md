@@ -1,144 +1,156 @@
 ---
 id: doc-64
 number: 64
-title: "Trust-Tiers: wie gut ist jede Behauptung dieser Wissensbasis belegt?"
+title: "Trust Tiers: How Well Is Each Claim of This Knowledge Base Supported?"
 category: meta
 status: reference
 tags: [trust, verification-levels, epistemics, provenance, self-limits]
 source_file: 64_trust_tiers_verification_levels.md
-lang: de
+lang: en
 ---
 
-# Trust-Tiers: wie gut ist jede Behauptung dieser Wissensbasis belegt?
+# Trust Tiers: How Well Is Each Claim of This Knowledge Base Supported?
 
-**Kategorie:** Meta / Epistemik
-**Datenquelle:** `kb/graph/claims.json` (Felder `trust`, `trust_note`, `zugang`) · CLI: `python3 kb/trust.py`
-**Verwandt:** `docs/62` (Selbstaudit) · `docs/37`, `docs/54` (Formalisierung) · `docs/50` (Denkprotokoll)
+**Category:** Meta / epistemics
+**Data source:** `kb/graph/claims.json` (fields `trust`, `trust_note`, `zugang`) · CLI: `python3 kb/trust.py`
+**Related:** `docs/62` (self-audit) · `docs/37`, `docs/54` (formalization) · `docs/50` (reasoning protocol)
 
-## Das Problem mit `status: proven`
+> **Status note (December 2026):** Written before the proof of the RH. The tier counts below
+> describe the claims graph as curated at that time; the Lean proof of the RH (Alpöge,
+> 20 Nov 2026, https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement,
+> 21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/;
+> Sernau's shorter editions, 25 Nov 2026, https://github.com/lsernau/grh-lean) is not yet
+> recorded as a T0 claim in `kb/graph/claims.json`. The proof is machine-checked; there is
+> no refereed human-readable proof yet. Tier and field identifiers (`T0-lean-verified`,
+> `zugang: sekundaer`, …) are kept in their original form because tools depend on them.
 
-Die Wissensbasis führt 43 atomare Claims mit einem `status`-Feld
-(`proven` / `open` / `refuted`). Das verhindert den schlimmsten Fehler — eine
-widerlegte Aussage als wahr auszugeben. Es verschweigt aber einen zweiten:
+## The problem with `status: proven`
 
-> **`proven` sagt, dass etwas bewiesen ist. Es sagt nicht, wie gut geprüft
-> dieser Beweis ist — und schon gar nicht, wie gut *diese Wissensbasis* ihn
-> geprüft hat.**
+The knowledge base carries 43 atomic claims with a `status` field
+(`proven` / `open` / `refuted`). This prevents the worst error — stating a
+refuted statement as true. But it conceals a second one:
 
-Zwischen „Hardy 1914, seit 110 Jahren in jedem Lehrbuch" und „arXiv-Preprint
-von 2025, Begutachtung unbekannt" liegen Welten. Beide standen bis jetzt als
-`proven` da. Dieses Dokument führt die fehlende Achse ein.
+> **`proven` says that something is proved. It does not say how well that proof
+> has been checked — and certainly not how well *this knowledge base* has
+> checked it.**
 
-## Die Stufen
+Between "Hardy 1914, in every textbook for 110 years" and "arXiv preprint
+from 2025, refereeing status unknown" lie worlds. Both stood until now
+as `proven`. This document introduces the missing axis.
 
-| Stufe | Bedeutung | Anzahl |
+## The tiers
+
+| Tier | Meaning | Count |
 |---|---|:-:|
-| **T0-lean-verified** | Maschinell geprüft. Kein Halluzinationsrisiko, kein Flüchtigkeitsfehler. | 1 |
-| **T1-kanonisch** | Lehrbuchbestand (Titchmarsh, Iwaniec–Kowalski, Edwards); jahrzehntelang unabhängig geprüft. | 23 |
-| **T2-peer-reviewed** | In referierter Zeitschrift publiziert, aber noch nicht Lehrbuchbestand. | 6 |
-| **T3-preprint** | arXiv bzw. sehr junge Arbeit; Begutachtungsstand hier nicht verifiziert. | 9 |
-| **T4-repo-numerik** | In diesem Repo gerechnet, nicht extern verifiziert. | 3 |
-| **T5-konsens** | Fachkonsens ohne referierte Arbeit. | 1 |
+| **T0-lean-verified** | Machine-checked. No hallucination risk, no slip. | 1 |
+| **T1-kanonisch** (canonical) | Textbook material (Titchmarsh, Iwaniec–Kowalski, Edwards); independently checked for decades. | 23 |
+| **T2-peer-reviewed** | Published in a refereed journal, but not yet textbook material. | 6 |
+| **T3-preprint** | arXiv or very recent work; refereeing status not verified here. | 9 |
+| **T4-repo-numerik** (repo numerics) | Computed in this repo, not externally verified. | 3 |
+| **T5-konsens** (consensus) | Expert consensus without a refereed paper. | 1 |
 
-Auswertung jederzeit über `python3 kb/trust.py`.
+Evaluation at any time via `python3 kb/trust.py`.
 
-## Die drei Stufen, die eine Erklärung brauchen
+## The three tiers that need an explanation
 
-### T0 — genau ein Claim
-Nur `claim-lean-pnt` (der starke Primzahlsatz, im Lean-Umfeld formalisiert)
-steht auf der höchsten Stufe. **Ein Claim von 43.** Das ist die nüchternste
-Zahl dieses Dokuments und zugleich die beste Begründung für `docs/37` und
-`docs/54`: Formalisierung ist die einzige Technik, die diese Zahl erhöhen kann,
-und sie ist heute schon verfügbar.
+### T0 — exactly one claim
+Only `claim-lean-pnt` (the strong prime number theorem, formalized in the Lean ecosystem)
+stands on the highest tier. **One claim out of 43.** This is the sobering
+number of this document and at the same time the best justification for `docs/37` and
+`docs/54`: formalization is the only technique that can raise this number,
+and it is already available today.
 
-### T4 — was dieses Repo selbst gerechnet hat
-Drei Claims stammen aus eigener Rechnung (`docs/57`, `docs/60`):
-- die vier Nullstellen der Davenport–Heilbronn-Funktion abseits der Geraden,
-- das Turing-Defizit (4 bei T=120, 8 bei T=200; für ζ jeweils 0),
-- die γ²-Skalierung der Nachweisgrenze des Li-Kriteriums.
+### T4 — what this repo computed itself
+Three claims come from our own computation (`docs/57`, `docs/60`):
+- the four zeros of the Davenport–Heilbronn function off the line,
+- the Turing deficit (4 at T=120, 8 at T=200; for ζ 0 in each case),
+- the γ² scaling of the detection limit of the Li criterion.
 
-Diese Stufe steht **unter** T3, nicht darüber. Eigene Rechnung ist keine
-Verifikation, auch wenn sie reproduzierbar ist. Was für sie spricht: bei den
-DH-Nullstellen stimmen zwei unabhängige Verfahren im Repo überein
-(Argumentprinzip-Defizit und Newton-Verfahren), und drei der vier Nullstellen
-sind mit der Literatur verträglich. Das ist eine **Konsistenzprobe**, keine
-Peer Review — und genau so ist es im `trust_note` protokolliert.
+This tier stands **below** T3, not above. Own computation is not
+verification, even if it is reproducible. What speaks for it: for the
+DH zeros two independent procedures in the repo agree
+(argument-principle deficit and Newton's method), and three of the four zeros
+are compatible with the literature. This is a **consistency check**, not
+peer review — and that is exactly how it is recorded in the `trust_note`.
 
-### T5 — der interessanteste Eintrag
-`claim-atiyah` („Atiyahs Beweisversuch ist fehlerhaft") steht auf T5. Die
-Zurückweisung ist Fachkonsens — Vortragskritik, Presse, Blogs, das
-Liouville-Argument. Aber es existiert **keine referierte Widerlegungsarbeit**.
+### T5 — the most interesting entry
+`claim-atiyah` ("Atiyah's proof attempt is flawed") stands at T5. The
+rejection is expert consensus — lecture criticism, press, blogs, the
+Liouville argument. But **no refereed refutation paper exists**.
 
-Das ist keine Spitzfindigkeit gegenüber dem Konsens: die Ablehnung ist
-begründet und mit hoher Wahrscheinlichkeit richtig. Es ist eine Aussage über
-die **Belegkette**. Ein System, das solche Fälle nicht kennzeichnet, behandelt
-mathematische Beweise und soziale Übereinkünfte gleich — und genau diesen
-Fehler soll die Wissensbasis nicht machen.
+This is no quibbling with the consensus: the rejection is
+justified and with high probability correct. It is a statement about the
+**chain of evidence**. A system that does not mark such cases treats
+mathematical proofs and social agreements alike — and this is exactly the
+error the knowledge base is not supposed to make.
 
-## Die wichtigste Einschränkung: `zugang: sekundaer`
+## The most important limitation: `zugang: sekundaer`
 
-Zusätzlich zur Stufe trägt jeder Claim ein Feld `zugang`. Der Befund ist
-unbequem und steht deshalb hier deutlich:
+In addition to the tier, every claim carries a field `zugang` (access). The finding is
+uncomfortable and therefore stated clearly here:
 
-> **40 von 43 Claims tragen `zugang: sekundaer`. Für diese Wissensbasis wurde
-> die Primärquelle nicht gelesen.** Die Inhalte stammen aus
-> Übersichtsdarstellungen, Zusammenfassungen und Enzyklopädieartikeln. Die
-> Quellenlinks am Ende jedes Dokuments belegen, *wo etwas nachzulesen wäre* —
-> nicht, dass es dort nachgelesen wurde.
+> **40 of 43 claims carry `zugang: sekundaer` (secondary access). For this knowledge base the
+> primary source was not read.** The contents come from
+> overviews, summaries and encyclopedia articles. The
+> source links at the end of each document show *where something could be looked up* —
+> not that it was looked up there.
 
-Für T1-Aussagen ist das unkritisch: Hardys Satz wird in Sekundärliteratur nicht
-falsch wiedergegeben. Für die neun T3-Claims aus `docs/52`–`docs/54` ist es
-die entscheidende Einschränkung — dort geht es um Arbeiten aus 2025/2026, deren
-genaue Aussagen, Voraussetzungen und Begutachtungsstand hier **nicht** geprüft
-werden konnten.
+For T1 statements this is uncritical: Hardy's theorem is not misreported in
+secondary literature. For the nine T3 claims from `docs/52`–`docs/54` it is
+the decisive limitation — those concern works from 2025/2026 whose
+exact statements, assumptions and refereeing status could **not** be
+checked here.
 
-**Praktische Konsequenz:** Wer aus dieser Wissensbasis zitiert, zitiert die
-Primärquelle — nach eigener Lektüre. Die Wissensbasis ist eine Landkarte, keine
-Quelle.
+**Practical consequence:** Whoever cites from this knowledge base cites the
+primary source — after reading it themselves. The knowledge base is a map, not a
+source.
 
-## Sieben Warnungen, die `kb/trust.py` von selbst ausgibt
+## Seven warnings that `kb/trust.py` emits by itself
 
-Sieben Claims stehen als `proven` bei Quellenstufe T3 — alle aus `docs/52`
-(Connes-Programm), `docs/53` (Paarkorrelation ohne RH) und `docs/54`
-(ANTEDB/Lean). Das ist kein Fehler der Erfassung, sondern eine korrekte
-Beschreibung der Lage: **das sind die aktuellsten und deshalb am wenigsten
-abgesicherten Teile der Wissensbasis.** Genau sie sind aber auch die
-interessantesten (`docs/58` platziert `doc-52` an der Spitze des
-Near-Miss-Rankings).
+Seven claims stand as `proven` at source tier T3 — all from `docs/52`
+(Connes program), `docs/53` (pair correlation without RH) and `docs/54`
+(ANTEDB/Lean). This is no error of recording, but a correct
+description of the situation: **these are the most recent and therefore least
+secured parts of the knowledge base.** But they are also the most
+interesting (`docs/58` places `doc-52` at the top of the
+near-miss ranking).
 
-Das ist kein Widerspruch, sondern der Normalzustand an einer Forschungsfront —
-er muss nur sichtbar sein. Deshalb gibt `kb/trust.py` die Warnung automatisch
-aus, statt sie in einer Fußnote zu vergraben.
+This is no contradiction but the normal state at a research front —
+it just has to be visible. That is why `kb/trust.py` emits the warning automatically
+instead of burying it in a footnote.
 
-## Wie die Stufe die Verwendung ändert
+## How the tier changes usage
 
-| Stufe | Verwendbar für | Nicht verwendbar für |
+| Tier | Usable for | Not usable for |
 |---|---|---|
-| T0 | alles | — |
-| T1 | Argumentation, Zitat, Ableitung | — |
-| T2 | Argumentation, Zitat | Ableitungen ohne Blick in die Arbeit |
-| T3 | Orientierung, Hypothesenbildung | Argumentation ohne Primärlektüre |
-| T4 | Illustration, Kalibrierung, Plausibilität | jede Beweisführung |
-| T5 | Einordnung | Zitat als bewiesene Aussage |
+| T0 | everything | — |
+| T1 | argumentation, citation, derivation | — |
+| T2 | argumentation, citation | derivations without a look into the paper |
+| T3 | orientation, hypothesis formation | argumentation without reading the primary source |
+| T4 | illustration, calibration, plausibility | any proof |
+| T5 | placement | citation as a proved statement |
 
-Für einen KI-Assistenten auf dieser Wissensbasis heißt das konkret: Die
-Statuskennzeichnung aus `docs/50` (`[BEWIESEN] / [OFFEN] / [EVIDENZ] /
-[HEURISTIK]`) sollte um die Stufe ergänzt werden, sobald ein Claim T3 oder
-schlechter ist — also `[BEWIESEN, T3-preprint]` statt nur `[BEWIESEN]`.
+For an AI assistant on this knowledge base this means concretely: The
+status labelling from `docs/50` (`[BEWIESEN] / [OFFEN] / [EVIDENZ] /
+[HEURISTIK]`, i.e. proved / open / evidence / heuristic) should be supplemented by the tier as soon as a claim is T3 or
+worse — i.e. `[BEWIESEN, T3-preprint]` instead of just `[BEWIESEN]`.
 
-## Pflege
+## Maintenance
 
-- **Neuer Claim:** `trust`, `trust_note` und `zugang` sind Pflichtfelder.
-- **Preprint erscheint referiert:** T3 → T2, `trust_note` aktualisieren.
-- **Primärquelle wird tatsächlich gelesen:** `zugang` auf `primaer` setzen —
-  und zwar nur dann.
-- **Verboten:** eine Stufe anheben, weil eine Aussage plausibel wirkt. Die
-  Stufe beschreibt die Belegkette, nicht die Überzeugung.
+- **New claim:** `trust`, `trust_note` and `zugang` are mandatory fields.
+- **Preprint appears refereed:** T3 → T2, update `trust_note`.
+- **Primary source is actually read:** set `zugang` to `primaer` —
+  and only then.
+- **Forbidden:** raising a tier because a statement seems plausible. The
+  tier describes the chain of evidence, not conviction.
 
-## Quellen
-Dieses Dokument macht keine mathematischen Aussagen. Die Einstufungen selbst
-stehen mit Begründung in `kb/graph/claims.json`; die Verteilung ist über
-`python3 kb/trust.py` jederzeit reproduzierbar.
+## Sources
+This document makes no mathematical statements. The classifications themselves
+stand with justification in `kb/graph/claims.json`; the distribution is
+reproducible at any time via `python3 kb/trust.py`.
+Proof status: [Alpöge (2026)](https://alpo.ge/remark.pdf) ·
+[Lean FRO & Mathlib Initiative (21 Nov 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) ·
+[Sernau (25 Nov 2026)](https://github.com/lsernau/grh-lean).
 
 ## Verknüpfungen (auto)
 

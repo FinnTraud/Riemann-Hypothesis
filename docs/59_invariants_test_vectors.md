@@ -1,191 +1,203 @@
 ---
 id: doc-59
 number: 59
-title: "Invarianten & Testvektoren: beweist Ihr Argument zu viel?"
+title: "Invariants & Test Vectors: Does Your Argument Prove Too Much?"
 category: obstruction
 status: meta
 tags: [invariants, test-vectors, overshoot, verification, anti-crackpot, checklist]
 source_file: 59_invariants_test_vectors.md
-lang: de
+lang: en
 ---
 
-# Invarianten & Testvektoren: beweist Ihr Argument zu viel?
+# Invariants & Test Vectors: Does Your Argument Prove Too Much?
 
-**Kategorie:** Meta / Prüfwerkzeug
-**Datenquelle:** `kb/graph/invariants.json` · CLI: `python3 kb/invariants.py` · MCP-Tool: `invariant_checklist`
-**Verwandt:** `docs/35` (Obstruktionen) · `docs/55` (Blocker) · `docs/56` (Autopsien) · `docs/60` (Orakel)
+**Category:** Meta / checking tool
+**Data source:** `kb/graph/invariants.json` · CLI: `python3 kb/invariants.py` · MCP tool: `invariant_checklist`
+**Related:** `docs/35` (obstructions) · `docs/55` (blockers) · `docs/56` (autopsies) · `docs/60` (oracle)
 
-## Der Grundgedanke
+> **Status note (December 2026):** Written before the proof of the RH (Alpöge, Lean 4,
+> 20 Nov 2026, https://alpo.ge/remark.pdf, which also covers GRH for Dirichlet L-functions;
+> Lean FRO / Mathlib Initiative statement, 21 Nov 2026,
+> https://leanprover-community.github.io/blog/posts/riemann-hypothesis/, certifying the RH
+> statement and proof but not general GRH; Sernau's shorter editions, 25 Nov 2026,
+> https://github.com/lsernau/grh-lean). The proof is machine-checked; there is no refereed
+> human-readable proof yet. The overshoot tests below are statements about known
+> mathematical facts and remain valid; they also serve to audit what any proof must *not*
+> imply.
 
-Die Anti-Crackpot-Checkliste in `docs/35` prüft, ob ein Argument **etwas
-Notwendiges vergisst**. Dieses Dokument prüft das Gegenteil:
+## The basic idea
 
-> **Beweist das Argument zu viel?**
+The anti-crackpot checklist in `docs/35` checks whether an argument **forgets
+something necessary**. This document checks the opposite:
 
-Der Unterschied ist entscheidend. Um einen Fehler der ersten Art zu finden,
-muss man das Argument *lesen und verstehen*. Um einen Fehler der zweiten Art
-zu finden, genügt es, **eine bekannte Unwahrheit unter den Folgerungen zu
-finden** — die fehlerhafte Zeile muss man nie sehen.
+> **Does the argument prove too much?**
 
-Das ist die stärkste verfügbare Prüftechnik für eingereichte Beweise, und sie
-ist in der RH-Literatur ungewöhnlich gut bestückt: die Umgebung der RH ist
-voll von Aussagen, die *fast* wahr sind, aber nachweislich nicht — die
-Mertens-Vermutung, π(x) < Li(x), Λ < 0, beschränktes S(T). Jede davon ist eine
-scharfe Klinge.
+The difference is decisive. To find an error of the first kind,
+one has to *read and understand* the argument. To find an error of the second kind,
+it suffices to **find a known untruth among the consequences** —
+one never has to see the faulty line.
 
-## Teil 1 — Testvektoren
+This is the strongest available checking technique for submitted proofs, and it
+is unusually well stocked in the RH literature: the neighbourhood of the RH is
+full of statements that are *almost* true but demonstrably not — the
+Mertens conjecture, π(x) < Li(x), Λ < 0, bounded S(T). Each of them is a
+sharp blade.
 
-Konkrete Funktionen mit **bekanntem** Wahrheitswert des RH-Analogons. Ein
-Argument muss jeden korrekt klassifizieren.
+## Part 1 — Test vectors
 
-| Testvektor | RH-Analogon | Euler-Produkt | Rolle |
+Concrete functions with a **known** truth value of the RH analogue. An
+argument must classify each one correctly.
+
+| Test vector | RH analogue | Euler product | Role |
 |---|---|:-:|---|
-| ζ (`doc-01`) | offen, vermutet wahr | ja | das Ziel |
-| **Davenport–Heilbronn** (`doc-35`) | **FALSCH (bewiesen)** | **nein** | schärfster Negativtest |
-| **Epstein-Zeta, h > 1** (`doc-43`) | **FALSCH (bewiesen)** | **nein** | Negativtest, *natürlich* |
-| Dirichlet-L (`doc-21`) | offen (GRH) | ja | Diagnose |
-| ζ über 𝔽_q (`doc-18`) | **WAHR (bewiesen)** | ja | Blaupause |
-| Selberg-Zeta (`doc-19`) | **WAHR (bewiesen)** | ja | spektrale Blaupause |
+| ζ (`doc-01`) | was open at the time of writing, conjectured true; since Nov 2026 proved (Lean, machine-checked) | yes | the goal |
+| **Davenport–Heilbronn** (`doc-35`) | **FALSE (proved)** | **no** | sharpest negative test |
+| **Epstein zeta, h > 1** (`doc-43`) | **FALSE (proved)** | **no** | negative test, *natural* |
+| Dirichlet L (`doc-21`) | was open (GRH) at the time of writing; proved per Alpöge (2026), not covered by the Lean FRO certification | yes | diagnosis |
+| ζ over 𝔽_q (`doc-18`) | **TRUE (proved)** | yes | blueprint |
+| Selberg zeta (`doc-19`) | **TRUE (proved)** | yes | spectral blueprint |
 
-Drei Beobachtungen zu dieser Tabelle:
+Three observations on this table:
 
-**1. Die Euler-Spalte trennt perfekt.** Beide Gegenbeispiele haben kein
-Euler-Produkt; beide bewiesenen Analoga haben eins. Das ist die gesamte
-Obstruktion `blk-euler-blindness` in einer Spalte.
+**1. The Euler column separates perfectly.** Both counterexamples have no
+Euler product; both proved analogues have one. This is the entire
+obstruction `blk-euler-blindness` in one column.
 
-**2. Epstein ist der wichtigere Negativtest.** Gegen Davenport–Heilbronn wird
-regelmäßig eingewandt, sie sei „künstlich" — eine von Hand gebaute
-Linearkombination. Die Epstein-Zetafunktion einer binären quadratischen Form
-mit Klassenzahl > 1 ist das nicht: sie ist ein natürliches arithmetisches
-Objekt (Gitter), hat eine Funktionalgleichung, kommt aus der Zahlentheorie —
-und hat Nullstellen abseits der Geraden (Potter–Titchmarsh 1935). **Der
-Einwand „künstlich" trägt nicht.**
+**2. Epstein is the more important negative test.** Against Davenport–Heilbronn it is
+regularly objected that it is "artificial" — a hand-built
+linear combination. The Epstein zeta function of a binary quadratic form
+with class number > 1 is not: it is a natural arithmetic
+object (lattice), has a functional equation, comes from number theory —
+and has zeros off the line (Potter–Titchmarsh 1935). **The
+objection "artificial" does not hold.**
 
-**3. Die beiden bewiesenen Analoga sind Positiv-, nicht Negativtests.** Sie
-prüfen nicht auf Widerlegung, sondern auf Erklärungskraft: Ist der
-vorgeschlagene Mechanismus im bewiesenen Fall wiederzuerkennen? Wenn nicht,
-erklärt das Argument nicht, warum es über ℤ funktionieren sollte — auch dann
-nicht, wenn es keinen sichtbaren Fehler hat.
+**3. The two proved analogues are positive tests, not negative tests.** They
+test not for refutation but for explanatory power: Is the
+proposed mechanism recognizable in the proved case? If not,
+the argument does not explain why it should work over ℤ — even if it has
+no visible error.
 
-## Teil 2 — Die Überschuss-Tests
+## Part 2 — The overshoot tests
 
-Bekannte Wahrheiten, die ein zu starkes Argument sofort widerlegen. Nach
-Schärfe sortiert.
+Known truths that immediately refute an argument that is too strong. Sorted by
+sharpness.
 
-### Ⓐ Λ < 0 — die Marginlosigkeit der RH
-**Bekannt:** Λ ≥ 0 (Rodgers–Tao 2018, bewiesen). Falls die RH gilt, ist
-**Λ = 0 exakt**.
-**Konsequenz:** Ein Argument, das Λ < 0 mitliefert, ist falsch.
+### Ⓐ Λ < 0 — the marginlessness of the RH
+**Known:** Λ ≥ 0 (Rodgers–Tao 2018, proved). If the RH holds, then
+**Λ = 0 exactly**.
+**Consequence:** An argument that also yields Λ < 0 is false.
 
-Das ist der tiefste Eintrag der Liste, weil er eine *strukturelle* Aussage
-über die Beweisbarkeit macht: **Die RH hat keine Marge.** Sie gilt — wenn sie
-gilt — gerade eben. Jedes Argument, das Spielraum erzeugt, hat sich verrechnet.
-Und da robuste, „weiche" Argumente typischerweise Spielraum erzeugen, erklärt
-Λ = 0 auf einen Schlag, warum alle weichen Ansätze scheitern müssen.
+This is the deepest entry of the list, because it makes a *structural* statement
+about provability: **The RH has no margin.** It holds — if it
+holds — only just barely. Any argument that creates slack has miscalculated.
+And since robust, "soft" arguments typically create slack, Λ = 0 explains
+at a stroke why all soft approaches must fail.
 
-### Ⓑ Argument gilt ohne Euler-Produkt
-**Bekannt:** Davenport–Heilbronn und Epstein erfüllen alles außer
-Multiplikativität und verletzen die RH.
-**Konsequenz:** falsch. **Maschinell prüfbar** über `kb/counterexample.py`
-(`docs/60`) — der einzige Eintrag der Liste, der ohne menschliches Urteil
-entschieden werden kann.
+### Ⓑ Argument holds without the Euler product
+**Known:** Davenport–Heilbronn and Epstein satisfy everything except
+multiplicativity and violate the RH.
+**Consequence:** false. **Machine-checkable** via `kb/counterexample.py`
+(`docs/60`) — the only entry of the list that can be
+decided without human judgment.
 
 ### Ⓒ |M(x)| < √x
-**Bekannt:** Die Mertens-Vermutung ist **widerlegt** (Odlyzko–te Riele 1985),
-obwohl sie bis 10¹⁴ zu gelten schien.
-**Konsequenz:** falsch. Die RH braucht nur M(x) = O(x^{1/2+ε}). Wer die
-stärkere Schranke mitbeweist, hat eine bewiesenermaßen falsche Aussage
-bewiesen.
+**Known:** The Mertens conjecture is **refuted** (Odlyzko–te Riele 1985),
+although it seemed to hold up to 10¹⁴.
+**Consequence:** false. The RH only needs M(x) = O(x^{1/2+ε}). Whoever also proves
+the stronger bound has proved a demonstrably false statement.
 
-### Ⓓ π(x) < Li(x) für alle x
-**Bekannt:** Littlewood — unendlich viele Vorzeichenwechsel, erste Umkehr bei
+### Ⓓ π(x) < Li(x) for all x
+**Known:** Littlewood — infinitely many sign changes, first reversal at
 ~10³¹⁶.
-**Konsequenz:** falsch, obwohl die Aussage für jedes je berechnete x gilt.
+**Consequence:** false, although the statement holds for every x ever computed.
 
-### Ⓔ Zirkuläre Positivität
-**Bekannt:** Weil-, Li- und de-Branges-Positivität sind **äquivalent** zur RH;
-Conrey–Li (2000) widerlegten de Branges' konkrete Annahme.
-**Konsequenz:** zirkulär.
+### Ⓔ Circular positivity
+**Known:** Weil, Li and de Branges positivity are **equivalent** to the RH;
+Conrey–Li (2000) refuted de Branges' concrete assumption.
+**Consequence:** circular.
 
-### Ⓕ Umordnung von Σ_ρ
-**Bekannt:** Die Summe konvergiert nur bedingt, gepaart ρ ↔ 1−ρ̄.
-**Konsequenz:** falsch. Zweithäufigster Fehler der arXiv-Klasse (`docs/56`, A6).
+### Ⓕ Rearrangement of Σ_ρ
+**Known:** The sum converges only conditionally, paired ρ ↔ 1−ρ̄.
+**Consequence:** false. Second most frequent error of the arXiv class (`docs/56`, A6).
 
-### Ⓖ Argument gilt für die ganze Selberg-Klasse
-**Bekannt:** Dort wird die RH nur mit Euler-Produkt-Axiom erwartet.
-**Konsequenz:** falsch, falls das Axiom nicht benutzt wird. Dies ist Ⓑ in
-axiomatischer Fassung — und deckt Argumente auf, die das Euler-Produkt
-*erwähnen*, aber nicht *benutzen*.
+### Ⓖ Argument holds for the whole Selberg class
+**Known:** There the RH is expected only with the Euler product axiom.
+**Consequence:** false, if the axiom is not used. This is Ⓑ in
+axiomatic form — and uncovers arguments that *mention* the Euler product
+but do not *use* it.
 
-### Ⓗ Endliche Numerik als Stütze
-**Bekannt:** Mertens und Skewes; und quantitativ die Sensitivitätsanalyse in
-`docs/65` für vier Kriterien. Auszug: das Li-Kriterium bis n = 1000 schließt
-Nullstellen abseits nur bis γ ≈ 3,6 aus (nicht einmal bis zur ersten
-ζ-Nullstelle bei 14,13); d_N < 0,01 verlangt eine Dimension von N ≈ 10²⁰¹;
-Robins Marge fällt nur wie 1/√(log n).
-**Konsequenz:** kein Beweis — und für diese drei Kriterien nicht einmal ein
-schwaches Indiz. Wer sich auf eine numerische Kriterienprüfung beruft, muss
-die Reichweite angeben.
+### Ⓗ Finite numerics as support
+**Known:** Mertens and Skewes; and quantitatively the sensitivity analysis in
+`docs/65` for four criteria. Excerpt: the Li criterion up to n = 1000 rules out
+off-line zeros only up to γ ≈ 3.6 (not even up to the first
+ζ zero at 14.13); d_N < 0.01 requires a dimension of N ≈ 10²⁰¹;
+Robin's margin only falls like 1/√(log n).
+**Consequence:** no proof — and for these three criteria not even a weak indication.
+Whoever invokes a numerical criterion check must state
+the reach.
 
-### Ⓘ Mindestabstand zwischen Nullstellen
-**Bekannt:** Lehmer-Paare — Nullstellen kommen einander beliebig nahe, es gibt
-keine gleichmäßige untere Schranke für den normierten Abstand.
-**Konsequenz:** falsch, falls das Argument implizit Trennung annimmt (häufig
-versteckt in Vertauschungen und Kontur-Verschiebungen).
+### Ⓘ Minimum spacing between zeros
+**Known:** Lehmer pairs — zeros come arbitrarily close to each other, there is
+no uniform lower bound for the normalized spacing.
+**Consequence:** false, if the argument implicitly assumes separation (frequently
+hidden in interchanges and contour shifts).
 
-### Ⓙ S(T) beschränkt
-**Bekannt:** Unter RH ist S(T) unbeschränkt (Selberg), obwohl im Mittel klein.
-**Konsequenz:** falsch.
+### Ⓙ S(T) bounded
+**Known:** Under RH, S(T) is unbounded (Selberg), although small on average.
+**Consequence:** false.
 
-### Ⓚ Bessere nullstellenfreie Region als Vinogradov–Korobov
-**Bekannt:** Seit 1958 im Wesentlichen unverbessert.
-**Konsequenz:** nicht automatisch falsch — aber wer nebenbei ein 65 Jahre
-offenes Problem löst, sollte das bemerken und gesondert begründen. Der einzige
-Eintrag der Liste, der eine Warnung statt einer Widerlegung ist.
+### Ⓚ Better zero-free region than Vinogradov–Korobov
+**Known:** Essentially unimproved since 1958.
+**Consequence:** not automatically false — but whoever incidentally solves a problem
+that was open for 65 years should notice it and justify it separately. The only
+entry of the list that is a warning instead of a refutation.
 
-## Warum diese Liste ungewöhnlich stark ist
+## Why this list is unusually strong
 
-Bei den meisten offenen Problemen gibt es keine solchen Klingen: man weiß
-schlicht nicht genug über die Umgebung der Vermutung. Bei der RH ist die
-Umgebung außergewöhnlich gut vermessen — und zwar überwiegend durch
-**Negativresultate**: eine widerlegte Vermutung (Mertens), eine bewiesene
-Vorzeichenumkehr (Littlewood), eine bewiesene Unbeschränktheit (Selbergs
-S(T)), eine bewiesene untere Schranke (Λ ≥ 0), zwei explizite Gegenbeispiele
+For most open problems there are no such blades: one simply does not know
+enough about the neighbourhood of the conjecture. For the RH the
+neighbourhood is exceptionally well surveyed — and predominantly through
+**negative results**: a refuted conjecture (Mertens), a proved
+sign reversal (Littlewood), a proved unboundedness (Selberg's
+S(T)), a proved lower bound (Λ ≥ 0), two explicit counterexamples
 (Davenport–Heilbronn, Epstein).
 
-> **Der Ertrag von 165 Jahren RH-Forschung besteht zu einem großen Teil aus
-> präzisen Aussagen darüber, was NICHT gilt. Genau das macht die
-> Überschuss-Prüfung hier so scharf — und es ist der Grund, warum diese
-> Wissensbasis die Negativresultate mindestens so sorgfältig führt wie die
-> positiven.**
+> **The yield of 165 years of RH research consists to a large part of
+> precise statements about what does NOT hold. This is exactly what makes the
+> overshoot check so sharp here — and it is the reason why this
+> knowledge base keeps the negative results at least as carefully as the
+> positive ones.**
 
-## Anwendung
+## Application
 
 ```bash
-python3 kb/invariants.py                 # ganze Prüfliste, nach Schärfe sortiert
-python3 kb/invariants.py --testvektoren  # nur die Testvektoren
-python3 kb/invariants.py --json          # maschinenlesbar
+python3 kb/invariants.py                 # whole checklist, sorted by sharpness
+python3 kb/invariants.py --testvektoren  # only the test vectors
+python3 kb/invariants.py --json          # machine-readable
 ```
 
-Im MCP-Server: `invariant_checklist`. **Reihenfolge in der Prüfung:**
+In the MCP server: `invariant_checklist`. **Order of checking:**
 
-1. `evaluate_proof_idea` — fehlt etwas Notwendiges? (`docs/35`)
-2. `invariant_checklist` — wird zu viel bewiesen? (dieses Dokument)
-3. `counterexample_oracle` — was sagt die Maschine? (`docs/60`)
-4. Autopsie-Protokoll (`docs/56`) — sitzt der Fehler an einer der bekannten Stellen?
+1. `evaluate_proof_idea` — is something necessary missing? (`docs/35`)
+2. `invariant_checklist` — is too much proved? (this document)
+3. `counterexample_oracle` — what does the machine say? (`docs/60`)
+4. Autopsy protocol (`docs/56`) — does the error sit at one of the known places?
 
-Schritt 2 ist derjenige, den man am ehesten überspringt und am wenigsten
-überspringen sollte: Er ist der einzige, der ein *auf den ersten Blick
-fehlerfreies* Argument widerlegen kann.
+Step 2 is the one most likely to be skipped and the one that should be skipped
+least: it is the only one that can refute an argument that is *flawless at
+first sight*.
 
-## Quellen
-Alle Sachaussagen sind in den Einzeldokumenten belegt: `docs/02`, `docs/12`,
+## Sources
+All factual statements are cited in the individual documents: `docs/02`, `docs/12`,
 `docs/14`, `docs/16`, `docs/18`, `docs/19`, `docs/21`, `docs/23`, `docs/24`,
-`docs/27`, `docs/35`, `docs/43`. Zentrale Primärbelege:
+`docs/27`, `docs/35`, `docs/43`. Central primary evidence:
 - [Rodgers & Tao, *The de Bruijn–Newman constant is non-negative* (arXiv 1801.05914)](https://arxiv.org/abs/1801.05914)
 - [Odlyzko & te Riele, *Disproof of the Mertens conjecture* (J. reine angew. Math. 357, 1985)](https://www.dtc.umn.edu/~odlyzko/doc/arch/mertens.disproof.pdf)
 - [On some reasons for doubting the Riemann hypothesis — A. Ivić (arXiv math/0311162)](https://arxiv.org/pdf/math/0311162)
 - [Zeros of the Davenport–Heilbronn Counterexample (AMS Math. Comp. 76, 2007)](https://www.ams.org/journals/mcom/2007-76-260/S0025-5718-07-01999-0/S0025-5718-07-01999-0.pdf)
+- [Alpöge, L. (2026), remark](https://alpo.ge/remark.pdf) ·
+  [Lean FRO & Mathlib Initiative (21 Nov 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) ·
+  [Sernau (25 Nov 2026)](https://github.com/lsernau/grh-lean)
 
 ## Verknüpfungen (auto)
 

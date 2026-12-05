@@ -1,40 +1,40 @@
 ---
 id: blk-ineffective-constants
 f_mode: F12
-title: "F12 — Ineffektive oder nicht gleichmaessige Konstanten"
+title: "F12 — Ineffective or non-uniform constants"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F12 — Ineffektive oder nicht gleichmaessige Konstanten
+# F12 — Ineffective or non-uniform constants
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-ineffective-constants`
+**Tier 2** · Blocker ID `blk-ineffective-constants`
 
-> Schranken sind nicht explizit oder nicht gleichmaessig in Hoehe und Fuehrer.
+> Bounds are not explicit or not uniform in height and conductor.
 
-Ein Resultat mit ineffektiver Konstante laesst sich nicht in eine Rechnung uebersetzen und nicht mit anderen Schranken kombinieren. Betrifft insbesondere das Umfeld der Landau-Siegel-Nullstellen (doc-32), wo Ineffektivitaet historisch die zentrale Huerde ist, und die explizite Front (doc-49, doc-54), deren gesamter Zweck darin besteht, Konstanten effektiv zu machen. Aus der unabhaengigen Klassifikation in PR#5 uebernommen (dort F12); in dieser Taxonomie fehlte er.
+A result with an ineffective constant cannot be translated into a computation and cannot be combined with other bounds. This concerns in particular the context of Landau-Siegel zeros (doc-32), where ineffectivity is historically the central hurdle, and the explicit front (doc-49, doc-54), whose entire purpose is to make constants effective. Taken over from the independent classification in PR#5 (there F12); it was missing in this taxonomy.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?**
+**Are all constants explicit and uniform in T and in the conductor q?**
 
-## Fluchtbedingung
+## Escape condition
 
-Alle Konstanten explizit angeben und Gleichmaessigkeit in T und im Fuehrer q nachweisen. Genau das leistet das ANTEDB-Programm (doc-54).
+State all constants explicitly and prove uniformity in T and in the conductor q. This is exactly what the ANTEDB program (doc-54) does.
 
-## Betroffene Ansätze (3)
+## Affected approaches (3)
 
 - [[32_Landau_Siegel_zeros_Zhang]]
 - [[49_live_analytic_frontier]]
 - [[54_machine_assisted_number_theory_ANTEDB_Lean]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

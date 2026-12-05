@@ -1,33 +1,33 @@
 ---
 id: blk-missing-base-geometry
 f_mode: F10
-title: "F10 — Fehlende Geometrie über Spec(ℤ)"
+title: "F10 — Missing geometry over Spec(ℤ)"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F10 — Fehlende Geometrie über Spec(ℤ)
+# F10 — Missing geometry over Spec(ℤ)
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-missing-base-geometry`
+**Tier 2** · Blocker ID `blk-missing-base-geometry`
 
-> Der bewiesene Funktionenkörperfall braucht eine Fläche C×_𝔽 C; das Analogon Spec(ℤ)×_{𝔽₁}Spec(ℤ) existiert nicht.
+> The proved function-field case needs a surface C×_𝔽 C; the analogue Spec(ℤ)×_{𝔽₁}Spec(ℤ) does not exist.
 
-Weil/Deligne beweisen die RH über 𝔽_q mit Geometrie: Kohomologie, Lefschetz-Fixpunktformel, Positivität der Schnittform auf einer Fläche über einer Basis. Über ℤ fehlt die Basis — es gibt kein Objekt, über dem Spec(ℤ) eine 'Kurve' wäre. Alle Transferprogramme (𝔽₁, Deninger, arithmetic site) arbeiten an genau diesem einen fehlenden Objekt.
+Weil/Deligne prove the RH over 𝔽_q with geometry: cohomology, the Lefschetz fixed-point formula, positivity of the intersection form on a surface over a base. Over ℤ the base is missing — there is no object over which Spec(ℤ) would be a 'curve'. All transfer programs (𝔽₁, Deninger, arithmetic site) work on exactly this one missing object.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.**
+**Which surface, which Frobenius, which polarization? If one is missing, the argument is empty.**
 
-## Fluchtbedingung
+## Escape condition
 
-Konstruktion einer Kohomologietheorie über Spec(ℤ) mit (a) Lefschetz-Formel, die die explizite Formel reproduziert, (b) Poincaré-Dualität, (c) einem Positivitäts-/Index-Satz (Hodge-Index-Analogon). Alle drei, nicht nur (a).
+Construction of a cohomology theory over Spec(ℤ) with (a) a Lefschetz formula that reproduces the explicit formula, (b) Poincaré duality, (c) a positivity / index theorem (Hodge-index analogue). All three, not just (a).
 
-## Betroffene Ansätze (8)
+## Affected approaches (8)
 
 - [[10_Connes_noncommutative_geometry]]
 - [[18_Weil_conjectures_function_fields_Deligne]]
@@ -38,8 +38,8 @@ Konstruktion einer Kohomologietheorie über Spec(ℤ) mit (a) Lefschetz-Formel, 
 - [[71_standard_conjectures_motives_positivity]]
 - [[72_Arakelov_geometry_SpecZ_compactification]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]
