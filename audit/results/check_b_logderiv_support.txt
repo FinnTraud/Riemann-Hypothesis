@@ -1,0 +1,17 @@
+Coefficients c(n) of -f'/f, n <= 60. Von Mangoldt type means c(n) = 0 unless n is a prime power (true when a(n) is completely multiplicative, i.e. Euler product).
+tau = 0.2840790438
+
+[zeta] nonzero c(n) at non-prime-powers: 0
+  first: 
+  c(2..12): 0.6931, 1.0986, 0.6931, 1.6094, -0.0000, 1.9459, 0.6931, 1.0986, 0.0000, 2.3979, 0.0000
+  VON_MANGOLDT_TYPE=yes
+
+[chi5 (Legendre mod 5)] nonzero c(n) at non-prime-powers: 0
+  first: 
+  c(2..12): -0.6931, -1.0986, 0.6931, 0.0000, -0.0000, -1.9459, -0.6931, 1.0986, 0.0000, 2.3979, -0.0000
+  VON_MANGOLDT_TYPE=yes
+
+[davenport_heilbronn] nonzero c(n) at non-prime-powers: 18
+  first: c(6)=1.936356, c(12)=-0.762877, c(14)=-2.852032, c(18)=0.887357, c(21)=3.290218, c(24)=0.277169, c(26)=3.521028, c(28)=1.023002
+  c(2..12): 0.1969, -0.3121, -1.4422, 0.0000, 1.9364, 0.5528, 0.0159, -2.2859, 0.0000, 2.3979, -0.7629
+  VON_MANGOLDT_TYPE=no

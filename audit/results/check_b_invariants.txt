@@ -1,0 +1,94 @@
+$ python3 kb/invariants.py
+[exit 0]
+==============================================================================
+TESTVEKTOREN — Funktionen mit bekanntem Wahrheitswert des RH-Analogons
+==============================================================================
+
+[?] Riemannsche ζ-Funktion   (doc-01)
+    RH-Analogon:     offen (vermutet wahr)
+    Euler-Produkt:   ja   Funktionalgleichung: ja
+    Muss gelten:     RH gilt (bzw. das Argument darf sie nicht widerlegen)
+    Prüfbar mit:     kb/counterexample.py --func zeta
+
+[✗] Davenport–Heilbronn-Funktion   (doc-35)
+    RH-Analogon:     FALSCH (bewiesen)
+    Euler-Produkt:   NEIN   Funktionalgleichung: ja
+    Muss gelten:     RH gilt NICHT — das Argument muss hier scheitern oder gar nicht anwendbar sein
+    Prüfbar mit:     kb/counterexample.py --func dh
+    → Der schärfste Testvektor: Funktionalgleichung, Fortsetzung, reelle Koeffizienten und ζ-artiges Wachstum sind alle vorhanden. Nur das Euler-Produkt fehlt. Numerisch bestätigt: vier Nullstellen abseits der Geraden bis T=200.
+
+[✗] Epstein-Zetafunktion (Klassenzahl > 1)   (doc-43)
+    RH-Analogon:     FALSCH (bewiesen, Potter–Titchmarsh 1935)
+    Euler-Produkt:   NEIN   Funktionalgleichung: ja
+    Muss gelten:     RH gilt NICHT
+    → Zweiter Gegenbeispiel-Typ und wichtiger als er aussieht: anders als Davenport–Heilbronn ist die Epstein-Zeta KEINE von Hand gebaute Linearkombination, sondern ein natürliches arithmetisches Objekt (Gitter/quadratische Form). Wer einwendet, DH sei 'künstlich', muss an Epstein trotzdem scheitern.
+
+[?] Dirichlet-L-Funktionen   (doc-21)
+    RH-Analogon:     offen (GRH, vermutet wahr)
+    Euler-Produkt:   ja   Funktionalgleichung: ja
+    Muss gelten:     GRH gilt
+    → Diagnostisch: ein Argument, das für ζ funktioniert, aber für Dirichlet-L nicht, benutzt eine Eigenschaft, die ζ von seinen nächsten Verwandten trennt. Es sollte gesagt werden, welche.
+
+[✓] Zetafunktion einer Kurve über 𝔽_q   (doc-18)
+    RH-Analogon:     WAHR (bewiesen: Weil 1948, Deligne 1974)
+    Euler-Produkt:   ja   Funktionalgleichung: ja
+    Muss gelten:     RH gilt — und der Mechanismus des Arguments sollte hier sichtbar sein
+    → Die Blaupause. Ein Argument, dessen Mechanismus im bewiesenen Fall NICHT wiederzuerkennen ist, erklärt nicht, warum es über ℤ funktionieren sollte.
+
+[✓] Selberg-Zetafunktion   (doc-19)
+    RH-Analogon:     WAHR (bewiesen)
+    Euler-Produkt:   ja   Funktionalgleichung: ja
+    Muss gelten:     RH gilt
+    → Das bewiesene SPEKTRALE Modell: hier liefert eine echte Spurformel die Nullstellenlage. Der Testvektor für Hilbert–Pólya-Vorschläge — wenn der vorgeschlagene Mechanismus hier nichts erklärt, erklärt er nichts.
+
+==============================================================================
+ÜBERSCHUSS-TESTS — beweist Ihr Argument zu viel?
+==============================================================================
+Jede hier mitbewiesene Aussage widerlegt das Argument, ohne dass man
+die fehlerhafte Zeile finden muss.
+
+ 1. [hoch  ] Liefert das Argument nebenbei Λ < 0 für die de-Bruijn–Newman-Konstante?   (doc-23)
+    Bekannte Wahrheit: Λ ≥ 0 (Rodgers–Tao 2018, bewiesen).
+    Konsequenz:        Ein Argument, das Λ < 0 impliziert, ist FALSCH. Falls die RH gilt, ist Λ = 0 exakt — es gibt keine Marge.
+
+ 2. [hoch  ] Liefert das Argument nebenbei |M(x)| < √x?   (doc-16)
+    Bekannte Wahrheit: Die Mertens-Vermutung ist WIDERLEGT (Odlyzko–te Riele 1985), obwohl sie bis 10^14 zu gelten schien.
+    Konsequenz:        Ein Argument, das diese Schranke mitliefert, ist FALSCH. Die RH braucht nur M(x) = O(x^{1/2+ε}) — die stärkere Aussage ist nachweislich unwahr.
+
+ 3. [hoch  ] Liefert das Argument nebenbei π(x) < Li(x) für alle x?   (doc-35)
+    Bekannte Wahrheit: Littlewood: die Differenz wechselt unendlich oft das Vorzeichen (erste Umkehr bei ~10^316).
+    Konsequenz:        Ein Argument mit dieser Konsequenz ist FALSCH — auch wenn die Aussage für jedes berechenbare x gilt.
+
+ 4. [hoch  ] Gilt das Argument wortgleich für eine Dirichlet-Reihe ohne Euler-Produkt?   (doc-35)
+    Bekannte Wahrheit: Davenport–Heilbronn und Epstein-Zeta erfüllen Funktionalgleichung und Fortsetzung, verletzen aber die RH.
+    Konsequenz:        FALSCH. Dies ist die schärfste und am leichtesten prüfbare Obstruktion — sie ist maschinell testbar (kb/counterexample.py).
+    Maschinell:        kb/counterexample.py → T2_euler_produkt
+
+ 5. [hoch  ] Gilt das Argument für die gesamte Selberg-Klasse, unabhängig vom Euler-Produkt-Axiom?   (doc-21)
+    Bekannte Wahrheit: In der Selberg-Klasse wird die RH nur für Funktionen MIT Euler-Produkt erwartet; Grad-1-Funktionen ohne Euler-Produkt sind Gegenbeispiele.
+    Konsequenz:        FALSCH, falls das Argument das Euler-Produkt-Axiom nicht benutzt.
+
+ 6. [hoch  ] Stützt sich das Argument auf Verifikation bis zu einer endlichen Höhe?   (doc-24)
+    Bekannte Wahrheit: Mertens und Skewes zeigen: im RH-Umfeld können Effekte erst bei astronomischen Größen einsetzen. Die Sensitivitätsanalyse in docs/57 quantifiziert das für das Li-Kriterium.
+    Konsequenz:        Kein Beweis. Numerik darf Hypothesen erzeugen und widerlegen, nie stützen.
+
+ 7. [hoch  ] Wird eine Positivität (Weil, Li, de Branges) angenommen statt bewiesen?   (doc-14)
+    Bekannte Wahrheit: Alle diese Positivitäten sind ÄQUIVALENT zur RH. Conrey–Li (2000) widerlegten de Branges' Annahme konkret.
+    Konsequenz:        Zirkulär. Der Beweis muss die Positivität aus einer nullstellen-unabhängigen Struktur beziehen.
+
+ 8. [hoch  ] Wird Σ_ρ umgeordnet oder mit einem Limes vertauscht?   (doc-27)
+    Bekannte Wahrheit: Σ_ρ konvergiert nur bedingt, gepaart nach ρ ↔ 1−ρ̄.
+    Konsequenz:        FALSCH. Zweithäufigster Fehler der arXiv-Klasse (docs/56, A6).
+
+ 9. [mittel] Impliziert das Argument, dass S(T) = (1/π)·arg ζ(1/2+iT) beschränkt ist?   (doc-02)
+    Bekannte Wahrheit: Unter RH ist S(T) unbeschränkt (Selberg); im Mittel klein, aber ohne Schranke.
+    Konsequenz:        Ein Argument, das S(T) = O(1) mitliefert, ist FALSCH.
+
+10. [mittel] Setzt das Argument einen Mindestabstand zwischen aufeinanderfolgenden Nullstellen voraus?   (doc-23)
+    Bekannte Wahrheit: Lehmer-Paare: Nullstellen kommen einander beliebig nahe. Es gibt keine gleichmäßige untere Schranke für den normierten Abstand.
+    Konsequenz:        Jedes Argument, das implizit eine Trennung annimmt (z. B. bei Vertauschungen oder Reihenumordnungen), ist FALSCH.
+
+11. [mittel] Liefert das Argument eine nullstellenfreie Region, die besser ist als Vinogradov–Korobov?   (doc-12)
+    Bekannte Wahrheit: Die beste bekannte Region ist seit 1958 im Wesentlichen unverändert. Eine substanzielle Verbesserung wäre selbst ein Durchbruch.
+    Konsequenz:        Nicht automatisch falsch, aber: wer nebenbei ein 65 Jahre offenes Problem löst, sollte das bemerken und gesondert begründen.
+

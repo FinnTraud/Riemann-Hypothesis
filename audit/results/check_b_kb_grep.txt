@@ -1,0 +1,2 @@
+$ grep -rniE stepanov|gelfond|schnirelman|theta lift|theta-lift docs kb/graph
+[exit 1]

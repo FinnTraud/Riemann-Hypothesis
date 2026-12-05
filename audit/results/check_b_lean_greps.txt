@@ -1,0 +1,60 @@
+Source tree: /private/tmp/claude-501/s/919317557904/scratchpad/ext/grh-lean/grh/src (Sernau grh @72fead10; read only, nothing executed)
+
+[criterion] pattern='theorem New.LFunction_ne_zero_of_primeRemainder_le'
+  grh/src/New/Reduction/Zeros/Criterion.lean:37: theorem New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ}
+
+[landau_use] pattern='h_polar.landau'
+  grh/src/New/Reduction/Zeros/Criterion.lean:78:   have h_landau : r ρ = 0 := h_polar.landau (by linarith) h_nonneg h_exp hρ_re
+
+[lambda_def] pattern='def lambdaKResidueClass'
+  grh/src/New/Reduction/Zeros/PrimeError.lean:45: def lambdaKResidueClass (n : ℕ) : ℝ := residueClass (1 : ZMod q) n * (1 - chiK d n)
+
+[lambda_nonneg] pattern='lemma lambdaKResidueClass_nonneg '
+  grh/src/New/Reduction/Zeros/PrimeError.lean:76: lemma lambdaKResidueClass_nonneg (n : ℕ) : 0 ≤ lambdaKResidueClass d q n :=
+
+[lseries_logderiv] pattern='lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean'
+  grh/src/New/Reduction/Zeros/PrimeError.lean:263: lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}
+
+[vonMangoldt_use] pattern='LSeriesHasSum_mul_vonMangoldt'
+  grh/src/New/Reduction/Zeros/PrimeError.lean:281:     convert (LSeriesHasSum_mul_vonMangoldt ψ hs).sub
+  grh/src/New/Reduction/Zeros/PrimeError.lean:282:       (LSeriesHasSum_mul_vonMangoldt (quadTwist ψ d) hs)
+
+[mathlib_vonMangoldt] pattern='LSeries_twist_vonMangoldt_eq'
+  grh/src/Lib/Analytic/EntireLFunction.lean:152:     exact χ.LSeries_twist_vonMangoldt_eq hs
+
+[mathlib_nonvanish_re1] pattern='LFunction_ne_zero_of_one_le_re'
+  grh/src/Lib/Analytic/EntireLFunction.lean:137:       exact mul_ne_zero (sub_ne_zero.2 hs_ne) (LFunction_ne_zero_of_one_le_re 1 (.inr hs_ne) hs)
+  grh/src/Lib/Analytic/EntireLFunction.lean:138:   · exact LFunction_ne_zero_of_one_le_re χ (.inl hχ) hs
+  grh/src/Lib/Analytic/EntireLFunction.lean:153:   have hL_ne : χ.LFunction s ≠ 0 := χ.LFunction_ne_zero_of_one_le_re (.inr hs_ne) hs.le
+
+[landau_lemma] pattern='New.IsPolar.landau'
+  grh/src/Lib/Analytic/Landau.lean:17: * `New.IsPolar.landau`: let `β > 0`. If `E v ≤ e^{(β-1)v}` for all large `v` and `re (r x) ≥ 0`
+
+[quadtwist_choice] pattern='exists_entireL_quadTwist_ne_zero'
+  grh/src/Lib/Analytic/QuadraticTwist.lean:31:    (`exists_entireL_quadTwist_ne_zero`).
+  grh/src/Lib/Analytic/QuadraticTwist.lean:796: lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}
+
+[onesided] pattern='theorem eventually_primeRemainder_le_rpow'
+  grh/src/New/Reduction/OneSidedBound.lean:200: theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}
+
+[grh] pattern='theorem grh'
+  grh/src/New/Reduction/OneSidedBound.lean:239: theorem grh : DirichletLNonvanishingRightOfHalf := by
+
+[star] pattern='star_inequality'
+  grh/src/New/Reduction/MainInequality.lean:43:   `star_inequality`.
+  grh/src/New/Reduction/MainInequality.lean:87: theorem star_inequality {P : Parameters} (D : Data P) :
+
+[fe_dirichlet] pattern='gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero'
+  grh/src/New/Main.lean:37:     (gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero χ s h_pos.ne' hs1 h_zero).resolve_left h_gamma
+
+[fe_zeta] pattern='completedRiemannZeta_one_sub'
+  grh/src/New/Main.lean:58:     simp [riemannZeta_def_of_ne_zero (sub_ne_zero.2 hs1.symm), completedRiemannZeta_one_sub,
+
+[main_rh] pattern='theorem riemannHypothesis'
+  grh/src/Main.lean:5: theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+
+[divisibility_count] pattern='Parameters.norm_jet_minorProd_le_of_hasNormalForm'
+  grh/src/New/Derivatives/Divisibility/Count.lean:11: * `New.Parameters.norm_jet_minorProd_le_of_hasNormalForm`: the count. The jet of a series with the
+
+[inert_primes] pattern='odd numbers if `p` is inert'
+  grh/src/New/Derivatives/Divisibility/Count.lean:42:   of the odd numbers if `p` is inert and of all numbers if `p = d`, and
