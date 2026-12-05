@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Has the Riemann hypothesis been solved? Proof status</title>
+<meta name="description" content="Status of Levent Alpöge’s Lean proof of the Riemann hypothesis as of 4 Dec 2026: what was checked, by whom, and what is still open (peer review, Clay).">
+<meta name="theme-color" content="#070b1a">
+<!--head--><script>
+if (location.hostname === "riemannhypothesissolved.com") {
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zj8viomivf");
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://riemannhypothesissolved.com/status/#article", "headline": "Has the Riemann hypothesis been solved?", "description": "Status of Levent Alpöge’s Lean proof of the Riemann hypothesis as of 4 Dec 2026: what was checked, by whom, and what is still open (peer review, Clay).", "url": "https://riemannhypothesissolved.com/status/", "mainEntityOfPage": "https://riemannhypothesissolved.com/status/", "inLanguage": "en", "datePublished": "2026-11-22T00:00:00Z", "dateModified": "2026-12-04T00:00:00Z", "author": {"@id": "https://riemannhypothesissolved.com/about/#author"}, "publisher": {"@id": "https://riemannhypothesissolved.com/#org"}, "about": {"@type": "Thing", "name": "Riemann hypothesis", "sameAs": "https://en.wikipedia.org/wiki/Riemann_hypothesis"}, "isPartOf": {"@id": "https://riemannhypothesissolved.com/#website"}, "image": "https://riemannhypothesissolved.com/og.png?v=2"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://riemannhypothesissolved.com/"}, {"@type": "ListItem", "position": 2, "name": "Status", "item": "https://riemannhypothesissolved.com/status/"}]}, {"@type": "Organization", "@id": "https://riemannhypothesissolved.com/#org", "name": "RH Lean Explorer", "url": "https://riemannhypothesissolved.com/", "logo": "https://riemannhypothesissolved.com/logo.png", "sameAs": ["https://x.com/RiemannMap"]}, {"@type": "Person", "@id": "https://riemannhypothesissolved.com/about/#author", "name": "Soumya Sharma", "url": "https://riemannhypothesissolved.com/about/#author", "image": "https://riemannhypothesissolved.com/about/soumya-sharma.webp", "jobTitle": "Founder, Livo Assistant", "alumniOf": [{"@type": "CollegeOrUniversity", "name": "IIT Delhi"}, {"@type": "CollegeOrUniversity", "name": "IIM Ahmedabad"}], "sameAs": ["https://x.com/SomTheBuilder", "https://www.linkedin.com/in/rithn", "https://github.com/rithn"]}]}</script>
+
+<link rel="canonical" href="https://riemannhypothesissolved.com/status/">
+<link rel="alternate" type="text/markdown" href="/status/index.md">
+<link rel="alternate" type="application/rss+xml" title="RH Lean Explorer changelog" href="/changelog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RH Lean Explorer">
+<meta property="og:title" content="Has the Riemann hypothesis been solved? Proof status">
+<meta property="og:description" content="Status of Levent Alpöge’s Lean proof of the Riemann hypothesis as of 4 Dec 2026: what was checked, by whom, and what is still open (peer review, Clay).">
+<meta property="og:url" content="https://riemannhypothesissolved.com/status/">
+<meta property="og:image" content="https://riemannhypothesissolved.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RiemannMap">
+<meta name="twitter:title" content="Has the Riemann hypothesis been solved? Proof status">
+<meta name="twitter:description" content="Status of Levent Alpöge’s Lean proof of the Riemann hypothesis as of 4 Dec 2026: what was checked, by whom, and what is still open (peer review, Clay).">
+<meta name="twitter:image" content="https://riemannhypothesissolved.com/og.png?v=2">
+<!--/head-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23070b1a' stroke='%23f5c46b' stroke-width='3'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23f5c46b' font-family='Georgia,serif' font-style='italic'>ζ</text></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.545764e796.css">
+<link rel="stylesheet" href="/phone-status.39a25f83c4.css" media="(max-width: 600px)">
+<script src="/explorer-shell.24e55d8230.js" defer></script>
+</head>
+<body data-route="page" data-edition="" data-engine="alpoge" data-view="page" class="paged">
+<a class="skiplink" href="#pagebody">Skip to content</a>
+<canvas id="sky" aria-label="Map of clusters"></canvas>
+<div id="tip" role="tooltip"></div>
+
+<header class="topbar">
+  <button id="site-menu-button" class="site-phone" type="button" aria-label="Open site menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="/" aria-label="Home: the map">
+    <span class="logo">ζ</span><span class="brand-text">RH Lean <b>Explorer</b></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="/status/" data-nav="status" class="on" aria-current="page">Status</a>
+    <a href="/guides/" data-nav="guides">Guides</a>
+    <a href="/timeline/" data-nav="timeline">Timeline</a>
+    <a href="/learn/" data-nav="learn">Learn</a>
+    <a href="/press/reactions/" data-nav="press">Reactions</a>
+  </nav>
+  <button id="sbtn" class="sbtn" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <div class="search">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search clusters, concepts, Lean files…" aria-label="Search clusters, concepts, Lean files…" data-clarity-mask="true" data-1p-ignore disabled autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+    <div id="results" hidden></div>
+  </div>
+  <a class="status-chip ok" href="/status/" title="On 21 Nov 2026 a joint statement by the Lean FRO and the Mathlib Initiative confirmed the Lean statement matches RH and that the proof passed independent checks. How it was checked." aria-label="Lean proof certified 21 Nov: status of the proof"><i></i><span>Lean proof · <b>certified 21 Nov</b></span><small class="cshort">Certified</small></a>
+</header>
+<dialog id="site-menu" class="site-phone" aria-labelledby="site-menu-heading">
+  <div class="site-menu-title"><span class="logo" aria-hidden="true">ζ</span><h2 id="site-menu-heading">Explore the proof</h2>
+    <button type="button" data-site-menu-close aria-label="Close site menu" autofocus>×</button></div>
+  <div class="site-menu-editions"></div>
+  
+  <nav class="site-menu-links" aria-label="Site navigation">
+    <a href="/route/" class="site-menu-route">✦ &nbsp;Proof route <span aria-hidden="true">›</span></a>
+    <a href="/list/" class="site-menu-list">List view</a>
+  </nav>
+  <div class="site-menu-actions">
+    <button type="button" data-share aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">↗ &nbsp;Share</button>
+    <button type="button" data-cite aria-haspopup="dialog" aria-controls="share-menu" aria-expanded="false">❞ &nbsp;Cite</button>
+  </div>
+</dialog>
+
+<aside id="panel" data-sheet="peek" inert>
+  <button id="grip" type="button" aria-label="Change the size of the panel" aria-controls="content"><span></span></button>
+  
+  <div id="content"><!--prerender--><!--/prerender--></div>
+
+</aside>
+
+<section id="page" aria-hidden="false">
+  <a id="close" href="/alpoge/" aria-label="Back to the map">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </a>
+  <div id="pagebody" tabindex="-1"><div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span>Status</div><div class="rp-head"><div class="eyebrow">Status of the proof<span class="rp-upd" hidden> · updated 4 Dec</span></div><h1>Has the Riemann hypothesis been solved?</h1><p class="rp-what" hidden>Where the 2026 Lean proof stands, checked against its sources.</p><p class="meta article-byline">By <a href="/about/#author">Soumya Sharma</a><span class="rp-bydate"> · Updated <time datetime="2026-12-04">4 Dec 2026</time></span></p><p class="rp-sum"><span class="rp-sa" hidden>Short answer · verified</span>As of 4 Dec 2026, Alpöge's Lean proof of the Riemann hypothesis has been <a href="/how-we-know/">machine-checked and independently re-checked</a> (assuming the Lean kernel and checkers are free of bugs); no peer-reviewed paper has been announced, and Clay still lists the problem as <a href="https://www.claymath.org/millennium/riemann-hypothesis/">&quot;Active&quot;</a>.</p><a class="rp-button rp-gold" href="#what-changed" hidden>What changed ›</a></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the theorem state the Riemann hypothesis?</td>
+<td>Matched to Mathlib's statement, 21 Nov</td>
+<td><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Joint statement</a></td>
+</tr>
+<tr>
+<td>Was the proof checked?</td>
+<td>Accepted by Lean's kernel and independent checkers (MIT, Waterloo)</td>
+<td><a href="https://math.mit.edu/~drew/grh/">MIT</a> · <a href="https://mrubinst.github.io/grh-lean-verification/">Waterloo</a></td>
+</tr>
+<tr>
+<td>Could a checker bug make it wrong?</td>
+<td>Not ruled out; independently written checkers agree</td>
+<td><a href="/how-we-know/#what-you-have-to-trust">How we know → What you have to trust</a></td>
+</tr>
+<tr>
+<td>Peer-reviewed paper?</td>
+<td>None announced (checked 4 Dec)</td>
+<td><a href="https://alpo.ge/remark.pdf">Alpöge's note</a></td>
+</tr>
+<tr>
+<td>Clay Millennium Prize?</td>
+<td>Problem listed &quot;Active&quot; (checked 4 Dec)</td>
+<td><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay problem page</a> · <a href="https://www.claymath.org/millennium-problems/rules/">Prize rules</a></td>
+</tr>
+<tr>
+<td>Sernau's shorter versions?</td>
+<td>Both accepted by MIT's checks</td>
+<td><a href="https://math.mit.edu/~drew/shortgrh/">MIT shortgrh</a></td>
+</tr>
+<tr>
+<td>Masullo's separate claim?</td>
+<td>Gaps recorded</td>
+<td><a href="https://github.com/mccorvie/riemann-masullo/blob/9c791d74a81f1191d900e6d96f1270acee9b033e/README.md">Formalization README</a> · <a href="/press/#masullo-gaps">/press/#masullo-gaps</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>“No paper announced” is our page’s search finding, not a claim established by Alpöge’s note alone. The prize row reports Clay’s problem label, not a prize decision. Masullo’s row concerns his separate manuscript, not Alpöge’s proof; see <a href="/press/#masullo-gaps">our account</a>.</p>
+<h2 id="what-changed">What changed</h2>
+<ul>
+<li>
+<p><strong>30 November 2026.</strong> Clay’s president Martin Bridson discussed the prize rules and AI-assisted solutions. <a href="#publication-and-the-clay-prize">Publication and the Clay prize</a></p>
+</li>
+<li>
+<p><strong>28 November 2026.</strong> A kernel-replay failure on the community repository’s <code>main</code> branch (issue #7560, opened 26 Nov) was fixed by PR #8358, merged at 13:53 UTC. Contributors report that stock <code>leanchecker</code>, nanoda, con-leche and con-ron now accept <code>main</code>. It never affected the original archive or Sernau’s pinned <code>72fead10</code>. <a href="/timeline/#nov-28">Dated details</a></p>
+</li>
+<li>
+<p><strong>27 November 2026.</strong> Zoltán Gábor Molnár reports a sandboxed paranoid Comparator run on the compact edition. <a href="#shorter-editions">Shorter-edition checks</a></p>
+</li>
+<li>
+<p><strong>27 November 2026.</strong> Sutherland reported that paranoid Comparator accepted a Lean equivalence between RH and Schoenfeld’s explicit bound, and the bound derived using the compact edition. The checks finished on 26 November. <a href="https://math.mit.edu/~drew/shortgrh/#schoenfeld">MIT report</a> · <a href="/timeline/#nov-26">Dated details</a></p>
+</li>
+<li>
+<p><strong>26 November 2026.</strong> Andrew Sutherland reported full paranoid Comparator passes for both of Luke Sernau’s shorter editions. <a href="https://math.mit.edu/~drew/shortgrh/">MIT results</a> · <a href="#shorter-editions">Shorter-edition checks</a></p>
+</li>
+<li>
+<p><strong>26 November 2026.</strong> Michael Rubinstein’s Waterloo team reported a paranoid Comparator pass for the compact edition. Sho Sonoda reported standard Comparator passes for both editions. <a href="#shorter-editions">Shorter-edition checks</a></p>
+</li>
+<li>
+<p><strong>25 November 2026.</strong> Sutherland’s Comparator run on the original proof export passed the statement, axiom and kernel checks. <a href="https://math.mit.edu/~drew/grh/">MIT verification log</a></p>
+</li>
+</ul>
+<p>See the <a href="/timeline/">timeline</a> for the full dated record or <a href="/changelog/feed.xml">follow updates via RSS</a>.</p>
+<h2>Check the evidence</h2>
+<ul>
+<li><a href="/how-we-know/">How the proof was checked</a> explains the statement comparison and independent checks.</li>
+<li><a href="/shorter-riemann-hypothesis-proof/#verification">Compare the shorter editions and their verification results</a>.</li>
+<li><a href="/faq/#tautology">Is the proof a tautology?</a> covers the objection and the verifiers’ response.</li>
+<li><a href="/guides/sutherland/">Sutherland’s MIT verification guide</a> and <a href="/guides/rubinstein-check/">Rubinstein’s Waterloo verification guide</a> collect the original-archive checks.</li>
+<li><a href="/guides/">Guides to reading the Lean proof</a> cover the original and shorter editions.</li>
+<li><a href="/guides/rubinstein-sernau/">Rubinstein’s outline of the shortened proof</a> is a 45-page study guide to Sernau’s shortened proof in fifteen steps, written with Claude, Codex and Gemini. It explains the proof and takes three theorems from the Lean development.</li>
+</ul>
+<h2>What was released</h2>
+<ul>
+<li>On 20 Nov 2026 Levent Alpöge posted a four-page note and a 14-part archive of Lean files on his personal website. (<a href="https://alpo.ge/remark.pdf">note</a>)</li>
+<li>The archive holds 175,187 Lean files and about 17.4 million lines (17,374,215). (<a href="https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md">verification notes</a>)</li>
+<li><code>Main.lean</code> proves five theorems, two formulations of the classical Riemann hypothesis and three statements about Dirichlet L-functions. The two RH formulations use Mathlib's statement and an explicit statement about zeta zeros. For Dirichlet characters of every modulus, the L-functions have no zeros to the right of the critical line, with the pole at <code>s = 1</code> excluded for the trivial character, and all zeros in the critical strip lie on the critical line. A third statement gives the critical-strip result for primitive characters. (<a href="https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Main.lean">pinned <code>Main.lean</code></a>, <a href="https://math.mit.edu/~drew/grh/">Sutherland</a>)</li>
+<li>Alpöge is a mathematician at Anthropic and a junior fellow of the Harvard Society of Fellows. (<a href="https://alpo.ge/">his site</a>) His note says: &quot;I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.&quot; (<a href="https://alpo.ge/remark.pdf">note</a>)</li>
+</ul>
+<p>Axiom Math’s separate, conditional Lean proof for totally real and CM fields (29 Nov) is a different result and is not covered here. <a href="/faq/#other-results">How does it compare?</a></p>
+<p>Liu and Richey report a separate conditional Lean development for Dedekind zeta functions of totally real and CM fields, using two unformalized literature axioms; it is a different result and is not covered here. <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/tree/3f71ab605565308bf9434b48fa0ca38173072cf0">Pinned README</a></p>
+<h2>What was verified</h2>
+<p>Independent checkers have verified both the original 20 November release and Luke Sernau’s two shorter editions of 25 November.</p>
+<h3 id="shorter-editions">Shorter editions (Sernau, 25 November)</h3>
+<p>The readable (<code>grh/</code>, 803 modules) and compact (<code>grh-compact/</code>, 794 modules) editions prove the same five theorems as the original, on Lean v4.35.0 and Mathlib commit <code>56a00585</code>. Every check below used the pinned commit <code>72fead10</code>. <a href="/shorter-riemann-hypothesis-proof/">Release and five-statement comparison</a> · <a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207">Pinned source</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Who</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full compile (Lean v4.35.0, Mathlib <code>56a00585</code>)</td>
+<td>Andrew Sutherland (MIT), sandboxed; Michael Rubinstein (Waterloo), compact only; Sho Sonoda</td>
+<td>Both editions compile with no errors</td>
+</tr>
+<tr>
+<td>Kernel replay of every module (<code>leanchecker</code>)</td>
+<td>Sutherland; Rubinstein, compact only</td>
+<td>Readable 803 of 803, compact 794 of 794 accepted</td>
+</tr>
+<tr>
+<td>Axioms used</td>
+<td>Sutherland</td>
+<td>Only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>, in both editions</td>
+</tr>
+<tr>
+<td>Exports made on two machines, compared</td>
+<td>Sutherland</td>
+<td>Byte-identical, both editions</td>
+</tr>
+<tr>
+<td>Statement comparison (<code>--compare</code>), con-leche and con-ron</td>
+<td>Sutherland</td>
+<td>All five theorems accepted, both editions</td>
+</tr>
+<tr>
+<td>nanoda, con-leche and con-ron on the full export</td>
+<td>Sutherland</td>
+<td>All accept, both editions</td>
+</tr>
+<tr>
+<td>Sandboxed <code>lake comparator --paranoid</code></td>
+<td>Sutherland</td>
+<td>“Your solution is okay!” for both editions on 26 November. Compact passed on two machines. Readable passed on one; on the other, the operator stopped lean4lean at a memory threshold, so that run has no verdict.</td>
+</tr>
+<tr>
+<td><code>lake comparator --paranoid</code>, sandbox disabled</td>
+<td>Rubinstein, compact only</td>
+<td>Passed, 26 November, 05:34 UTC</td>
+</tr>
+<tr>
+<td>Sandboxed <code>lake comparator --paranoid</code></td>
+<td>Zoltán Gábor Molnár, compact only</td>
+<td>Molnár reports a pass on an AArch64 DGX Spark, completed 27 November. His archived log records seven accepting checker invocations and exit code 0; nanoda ran twice. The whole Comparator run took 3 h 47 min 15 s. <a href="https://arxiv.org/abs/2611.39024v1">Paper</a> · <a href="https://zenodo.org/records/24615971">Archive</a></td>
+</tr>
+<tr>
+<td>Standard Comparator v4.35.0</td>
+<td>Sonoda</td>
+<td>Lean’s default kernel and nanoda accept both editions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sutherland and Rubinstein ran their checks with Claude Code. Waterloo’s cluster blocks the sandbox, so its run lacks the sandbox guarantee that MIT’s has. The joint certification below concerns the original release. <a href="https://math.mit.edu/~drew/shortgrh/">Sutherland (MIT), updated 27 November at 17:27 UTC</a> · <a href="https://mrubinst.github.io/grh-lean-compact-check/">Rubinstein (Waterloo)</a> · <a href="https://shosonoda.github.io/lean-rh-alpoge/grh.html#grh-comparator">Sonoda</a> · <a href="/how-we-know/#verify-compact">Compact verification walkthrough</a></p>
+<h3 id="original-checks">Original release (20 November)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Who</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full compile (Lean v4.33.1, Mathlib v4.33.1)</td>
+<td>Andrew Sutherland (MIT); Michael Rubinstein (Waterloo)</td>
+<td>175,187 of 175,187 modules, zero errors</td>
+</tr>
+<tr>
+<td>Sandboxed rebuild, no network, separate machine</td>
+<td>Sutherland</td>
+<td>Passes; its export is identical to the published one</td>
+</tr>
+<tr>
+<td>Kernel replay of every module (<code>leanchecker</code>)</td>
+<td>Sutherland; Rubinstein</td>
+<td>175,187 of 175,187 accepted</td>
+</tr>
+<tr>
+<td>nanoda, an independent kernel in Rust, on the full export</td>
+<td>Sutherland; Rubinstein</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>con-leche on the full export</td>
+<td>Sutherland</td>
+<td>1,468,418 declarations accepted</td>
+</tr>
+<tr>
+<td>Statement comparison (<code>--compare</code>), con-leche and con-ron</td>
+<td>Sutherland</td>
+<td>All five theorems accepted</td>
+</tr>
+<tr>
+<td>Lean default and paranoid kernels on the full export</td>
+<td>Sutherland</td>
+<td>Both accept</td>
+</tr>
+<tr>
+<td>Unmodified Comparator v4.33.0 on the original build files</td>
+<td>Sutherland</td>
+<td>Statement and axiom checks pass. Two kernels accept. The build step used a stub.</td>
+</tr>
+<tr>
+<td><code>lake comparator</code> (Lean v4.36.0) on the submitted archive’s exports</td>
+<td>Sutherland</td>
+<td>Passes with the canonical challenge export. Statement and axiom checks pass. Lean’s paranoid kernel, nanoda and Lean’s default kernel accept.</td>
+</tr>
+<tr>
+<td>lean4lean, module by module</td>
+<td>Sutherland</td>
+<td>175,187 of 175,187 accepted</td>
+</tr>
+<tr>
+<td>Axioms used</td>
+<td>Sutherland</td>
+<td>Only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sutherland’s log was last updated on 25 November 2026 at 22:05 UTC. Sutherland and Rubinstein ran their checks with Claude Code. Elliot Arledge and Bartosz Naskręcki published their own results. <a href="https://math.mit.edu/~drew/grh/">Sutherland</a> · <a href="https://mrubinst.github.io/grh-lean-verification/">Rubinstein</a> · <a href="https://github.com/Infatoshi/rh-verification-receipts">Arledge</a> · <a href="https://nasqret.github.io/riemann-rev/">Naskręcki</a> · <a href="/timeline/">Timeline</a></p>
+<p><strong>Is any of this one single-threaded run?</strong> A reader on the Lean Zulip asked on 26 Nov whether the whole solution compiled single-threaded, with hash verification and statement comparison. MIT’s pages record these as separate steps. For the original archive, a sandboxed rebuild on a separate machine reproduced the published export byte for byte and 175,186 of 175,187 compiled files; statement comparison was run by <code>con-leche --compare</code>, <code>con-ron --compare</code> and Comparator; and the kernel stages of the 122 h 45 min <code>lake comparator</code> run were single-threaded, as was the 48 h replay in Lean’s default kernel. For the shorter editions, <code>lake comparator --paranoid</code> builds the project in its own sandbox, compares the five statements, checks the axioms and then runs the kernels in sequence, and the exports made on two machines were byte-identical. MIT’s pages do not say that any build was single-threaded. <a href="https://math.mit.edu/~drew/grh/">MIT original archive</a> · <a href="https://math.mit.edu/~drew/shortgrh/">MIT shorter editions</a></p>
+<h2>What was certified, and by whom</h2>
+<p>On 21 Nov 2026 at 13:55 UTC the Lean community blog published a joint statement by the Lean FRO and the Mathlib Initiative; its byline took that form on 23 Nov. It says: &quot;We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.&quot; (<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">statement</a>) The Mathlib Initiative's home page carries a banner saying it &quot;fully endorses&quot; the communities' verification. (<a href="https://mathlib-initiative.org/">Mathlib Initiative</a>)</p>
+<p>The statement certifies four things:</p>
+<ol>
+<li>The formal statement is the Riemann hypothesis as Mathlib states it.</li>
+<li>The library compiles without errors, and dozens of people reproduced the same proof export.</li>
+<li>Two independent tools confirmed that the theorem proved, <code>riemannHypothesis</code>, is exactly Mathlib's statement of the Riemann hypothesis.</li>
+<li>Several independent proof checkers accepted the exported proof.</li>
+</ol>
+<p>The joint statement covers the Riemann hypothesis. Sutherland's checks also cover all three Dirichlet L-function statements. See <a href="/how-we-know/">how we know</a> for how the four certification criteria work. (<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">joint statement</a>, <a href="https://math.mit.edu/~drew/grh/">Sutherland</a>)</p>
+<h2 id="publication-and-the-clay-prize">Publication and the Clay prize</h2>
+<p>As of 24 Nov 2026 we have found no announcement of a refereed paper on the proof. Alpöge's four-page note is his only write-up so far; he says he intends &quot;to write it properly&quot;. The Clay Millennium Prize rules require a solution to be published in a qualifying outlet, at least two years to pass after publication, and general acceptance in the mathematics community. (<a href="https://alpo.ge/remark.pdf">note</a>, <a href="https://www.claymath.org/millennium-problems/rules/">Clay rules</a>, <a href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">rules in full, §4 and §6</a>)</p>
+<p>On 30 Nov 2026 Clay’s president Martin Bridson said in a <a href="https://www.youtube.com/watch?v=pPIfPh8VCcI">Numberphile interview</a> that Clay will follow its existing rules (publication, a two-year wait, general acceptance), that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit an AI-assisted solution “hasn’t yet been decided”. He said two of the open problems are labelled “active” rather than settled; he did not name them.</p>
+<p>As of 29 Nov 2026, Clay’s <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Riemann Hypothesis problem page</a> is labelled “Active”, and Clay’s <a href="https://www.claymath.org/news/">news page</a> has no item newer than 11 Sep 2026.</p>
+<h2>What Alpöge has said since the release</h2>
+<p>On 23 Nov Alpöge posted on X that &quot;250,000+ pages was a joke guys!&quot; and that &quot;The Lean is full of garbage obviously, but compiles&quot;. (<a href="https://x.com/__alpoge__/status/2124987173439209561">post</a>) We do not use 250,000 pages as the length of the proof. On 24 Nov he added: &quot;People seem to be reading this as me saying there’s something wrong with the proof. I’m pretty confused. No? It literally checked out days ago?&quot; (<a href="https://x.com/__alpoge__/status/2125062170207457583">post</a>)</p>
+<p>The checks test the exported proof, not how tidy the source is, so these posts do not change them; they do confirm that a readable account of the argument is still to come. Times and his replies: <a href="/timeline/#nov-24">timeline</a>.</p>
+<h2>Reactions</h2>
+<p>Named reactions from 20 to 21 Nov. None reports a failed check; the doubts are about readability, the release and responsibility. More on <a href="/press/">press</a>.</p>
+<ul>
+<li><strong>Andrew Sutherland (MIT). Accepts the formal check.</strong> &quot;Honestly the chance that anything is fishy here is approximately zero.&quot; (<a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">Scientific American</a>)</li>
+<li><strong>Scott Aaronson, blog. Accepts the check.</strong> On 21 Nov: &quot;The proof is correct.&quot; On 20 Nov: mathematicians will be satisfied &quot;when, and only when, they’re able to explain and distill and reconstruct the ideas for themselves.&quot; (<a href="https://scottaaronson.blog/?p=10344">Shtetl-Optimized</a>)</li>
+<li><strong>James Maynard (University of Oxford), 20 Nov. Expects it to hold.</strong> &quot;I suspect that the proof will turn out to be correct,&quot; (<a href="https://www.nature.com/articles/d41586-026-03812-7">Nature</a>)</li>
+<li><strong>Alex Kontorovich (Rutgers), 20 Nov. Accepts the check; still has to read it.</strong> &quot;…if you can satisfy the computer, there's a very, very good chance you're going to satisfy me too,&quot; and &quot;But I have to do the work.&quot; (<a href="https://abcnews.com/Technology/wireStory/anthropic-worker-claims-solved-holy-grail-math-problems-138338426">AP via ABC News</a>)</li>
+<li><strong>Kevin Buzzard (Imperial College London), 21 Nov. Cautious about readability.</strong> &quot;At the minute, we don’t even know why the theorem is true,&quot; (<a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked">Al Jazeera</a>)</li>
+<li><strong>Maksym Radziwiłł (NYU), 20 Nov. Cautious about understanding.</strong> &quot;The object of mathematics as the rest of science is really the question ‘why?’ and this doesn’t answer it at all.&quot; (<a href="https://www.quantamagazine.org/updates/transformation/">Quanta</a>)</li>
+<li><strong>Andrew Granville (University of Montreal), 20 Nov. Objects to the write-up.</strong> &quot;What he released is garbled,&quot; (<a href="https://www.nature.com/articles/d41586-026-03812-7">Nature</a>)</li>
+<li><strong>Association for Human Mathematics, 20 Nov, before the joint statement. Objects to the process.</strong> &quot;Neither can any mathematician confirm with full certainty that the proof is correct.&quot; (<a href="https://www.ahmath.org/statements">AHM</a>)</li>
+</ul>
+<h2>Objections and responses</h2>
+<p>J. L. Nielsen's preprint grants that the code typechecks but argues that its geometric part is &quot;a manufactured witness&quot; (p. 1). (<a href="https://philarchive.org/rec/NIEIOT-2">preprint</a>) The verifiers answer that the theorem proved is stated with Mathlib's own definition of the Riemann hypothesis and was compared with it by two tools, so definitions inside the proof cannot make the checkers accept a wrong statement. (<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">joint statement</a>, <a href="https://mathoverflow.net/questions/518109/after-the-lean-verification-of-the-riemann-hypothesis-proof-what-residual-trust#comment1354173_518119">Bailey on MathOverflow</a>, <a href="https://carlostoledo.co/reports/alpoge-grh.html">Toledo</a>, <a href="https://x.com/thomasfbloom/status/2124221582105014284">Bloom</a>) <a href="/faq/#tautology">Detailed FAQ</a> · <a href="/press/#controversies">Controversies and responses</a></p>
+<h2>Community work on the proof</h2>
+<p>Three examples; the rest are on <a href="/guides/">guides</a>.</p>
+<ul>
+<li><strong>Michael Rubinstein (Waterloo):</strong> a 265-page <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">working guide</a> to the proof for the zeta function (version 2, 22 Nov 2026).</li>
+<li><strong>Jimmie Adriazola (Arizona State):</strong> a 297-page <a href="/guides/adriazola/">reconstruction</a> in conventional mathematics. The author reports that the correspondence between the manuscript and the archive remains partial.</li>
+<li><strong>verifytask.cn:</strong> a <a href="https://riemann.verifytask.cn/">board</a> (<a href="https://github.com/Osgood001/riemann-hypothesis">GitHub</a>) tracking how far contributors can shorten parts of the proof while Lean still accepts them.</li>
+</ul>
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://alpo.ge/remark.pdf">Alpöge's note (PDF)</a> and <a href="https://alpo.ge/">home page</a></li>
+<li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Joint statement by the Lean FRO and the Mathlib Initiative</a></li>
+<li><a href="https://github.com/leanprover-community/riemann-hypothesis">Community repository</a> and its <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md">verification notes</a>. Its <code>main</code> branch is the community’s maintenance branch, based on Sernau’s readable edition. From PR #5768 it failed a stock kernel replay of its export (<a href="https://github.com/leanprover-community/riemann-hypothesis/issues/7560">issue #7560</a>). The fix, <a href="https://github.com/leanprover-community/riemann-hypothesis/pull/8358">PR #8358</a>, merged on 28 Nov at 13:53 UTC and the issue is closed. Contributors report that stock <code>leanchecker</code>, nanoda, con-leche and con-ron accept <code>main</code> since the fix; we have not rerun these checks. The failure never affected the original archive (<code>40e56bab</code>) or Sernau’s <code>72fead10</code>, which MIT and Waterloo checked.</li>
+<li><a href="https://math.mit.edu/~drew/grh/">Sutherland's verification files (MIT)</a></li>
+<li><a href="https://mrubinst.github.io/grh-lean-verification/">Rubinstein's check (Waterloo)</a> and <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">working guide</a></li>
+<li><a href="https://carlostoledo.co/reports/alpoge-grh.html">Toledo's audit</a> (independent, last updated 24 Nov 2026 at 10:27 UTC) and the <a href="https://mathoverflow.net/questions/518109/after-the-lean-verification-of-the-riemann-hypothesis-proof-what-residual-trust">MathOverflow thread on trust assumptions</a></li>
+</ul>
+<p>For coverage and expert reactions, see <a href="/press/">press</a>. For guides by other authors that explain the proof, see <a href="/guides/">guides</a>.</p>
+<h2>See it in the map</h2>
+<p>The proof is a library of 175,187 Lean files (175,027 on our map), grouped into 2,647 clusters and 63 themes. The main theorem is in <a href="/cluster/k0677-main-theorem-statements-plus-the-explicit-formula-for/">its own cluster</a>. <a href="/route/">How the proof is structured</a> shows the route from the main theorem outwards. You can also <a href="/list/">browse every cluster as a list</a> or follow a <a href="/learn/">reading path</a>.</p>
+<h2>About this site</h2>
+<p>riemannhypothesissolved.com is free, and independent of Levent Alpöge, Anthropic, the Lean FRO, the Lean and Mathlib communities, and the Mathlib Initiative.</p>
+<h2>Changelog</h2>
+<ul>
+<li>
+<p><strong>29 Nov 2026.</strong> Added Rubinstein’s outline of the shortened proof to the reading links.</p>
+</li>
+<li>
+<p><strong>28 Nov 2026.</strong> Put the shorter editions’ checks first under “What was verified”, in one Check, Who, Result table covering MIT, Waterloo and Sonoda.</p>
+</li>
+<li>
+<p><strong>27 Nov 2026.</strong> Added Sutherland’s checked Schoenfeld bound and equivalence to the latest developments.</p>
+</li>
+<li>
+<p><strong>27 Nov 2026.</strong> Moved the current answer, including Sernau's shorter editions, and the latest checks to the top; added links to the evidence pages.</p>
+</li>
+<li>
+<p><strong>26 Nov 2026.</strong> Recorded the completed v4.36.0 Comparator run on the original archive’s exports.</p>
+</li>
+<li>
+<p><strong>25 Nov 2026.</strong> Corrected the scope of the five theorems in <code>Main.lean</code> and clarified the scope of the verification runs on the <a href="/timeline/#nov-24">timeline</a>.</p>
+</li>
+<li>
+<p><strong>24 Nov 2026, restructure.</strong> This page now gives the current answer only. The dated log &quot;What changed when&quot; moved to the <a href="/timeline/">timeline</a>; repeated detail was shortened.</p>
+</li>
+<li>
+<p><strong>24 Nov 2026, later.</strong> Added Alpöge's two clarifying posts (23 Nov, 22:03 UTC; 24 Nov, 03:01 UTC), a short list of named reactions, and a short entry on the objection that the proof is a tautology, with the full text in the <a href="/faq/#tautology">FAQ</a>.</p>
+</li>
+<li>
+<p><strong>24 Nov 2026.</strong> Updated the checks to Sutherland's page as last updated 24 Nov 2026 at 05:25 UTC: Lean's default and paranoid kernels and the unmodified Comparator v4.33.0 accept; the <code>lake comparator</code> run on Lean v4.36.0 is still in progress. Corrected the date of Sutherland's con-leche runs to 20 Nov. Added a section on refereed publication and the Clay prize rules.</p>
+</li>
+<li>
+<p><strong>23 Nov 2026.</strong> Updated the checks to Sutherland's page as last updated 22 Nov 2026 at 16:20 UTC. Added &quot;Community work on the proof&quot;.</p>
+</li>
+<li>
+<p><strong>22 Nov 2026.</strong> First version.</p>
+</li>
+</ul><p class="sharebar" data-share-slot></p><h2>More on this site</h2><ul class="rows"><li><a href="/core/">The core of the proof: 16 clusters, names checked against the code</a></li><li><a href="/proof-in-numbers/">The proof in numbers: files, lines, clusters and checks</a></li><li><a href="/timeline/">Timeline of the Riemann hypothesis, 1748 to the 2026 Lean proof</a></li></ul><script src="/phone-status.86e5c57cb5.js"></script></div>
+  <footer class="sitefoot" id="sitefoot">
+    <nav aria-label="Read"><a href="/status/">Status</a><a href="/what-is-the-riemann-hypothesis/">What is the Riemann hypothesis?</a><a href="/how-we-know/">How we know</a><a href="/why-it-matters/">Why it matters</a><a href="/core/">The core of the proof</a><a href="/proof-in-numbers/">The proof in numbers</a><a href="/timeline/">Timeline</a><a href="/faq/">FAQ</a><a href="/press/">Press</a></nav>
+    <nav aria-label="Site"><a href="/">Home</a><a href="/sernau/">Sernau map</a><a href="/alpoge/">Alpöge map</a><a href="/list/">Alpöge cluster list</a><a href="/route/">Alpöge route</a><a href="/learn/">Learning path</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/changelog/">Changelog</a><a href="/api/">API</a><a href="/api/index.json">Data</a></nav>
+    
+    <p><a href="https://x.com/RiemannMap" target="_blank" rel="me noopener">@RiemannMap on X</a> · Feedback: <a href="https://x.com/SomTheBuilder" target="_blank" rel="noopener">@SomTheBuilder</a></p>
+  </footer>
+
+</section>
+
+<div class="mapctl">
+  <button id="zin" type="button" title="Zoom in" disabled>+</button>
+  <button id="zout" type="button" title="Zoom out" disabled>−</button>
+  <button id="zreset" type="button" title="Show everything" disabled><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <a id="zlist" class="zbtn" href="/list/" title="List view" aria-label="List view: the map as a list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></a>
+  <a id="zroute" class="zbtn" href="/route/" title="Route from Main" aria-label="Route from Main: how the proof is structured"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><path d="M7 18h4a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3h1"/><path d="m18 3 3 3-3 3"/></svg></a>
+</div>
+<span data-share-slot="toolbar" hidden></span>
+
+<div id="fbar" class="fbar" role="region" aria-label="Map colours and filters"></div>
+<div id="fmob" class="fmob"></div>
+<dialog id="fsheet" class="fsheet" aria-labelledby="fs-h"></dialog>
+<dialog id="share-menu" class="share-menu" aria-labelledby="share-heading">
+  <div class="share-options">
+    <div class="share-head"><h2 id="share-heading">Share</h2><button type="button" data-share-close aria-label="Close share options">×</button></div>
+    <button type="button" data-share-native hidden>Share via device</button>
+    <button type="button" data-share-copy autofocus>Copy link</button>
+    <a data-share-network="x" target="_blank" rel="noopener noreferrer">X</a>
+    <a data-share-network="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+    <a data-share-network="email">Email</a>
+    <a data-share-network="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <button type="button" data-share-embed hidden>Embed</button>
+    <fieldset class="share-download" hidden>
+      <legend>Download image</legend>
+      <button type="button" data-image-format="png">PNG</button>
+      <button type="button" data-image-format="svg">SVG</button>
+    </fieldset>
+    <p role="status"></p>
+  </div>
+  <div class="embed-options" hidden>
+    <div class="share-head"><h2 id="embed-heading">Embed</h2><button type="button" data-share-close aria-label="Close embed options">×</button></div>
+    <textarea rows="6" readonly aria-label="Embed HTML"></textarea>
+    <button type="button" data-embed-copy>Copy HTML</button>
+    <p role="status"></p>
+  </div>
+  <div class="cite-options" hidden>
+    <div class="share-head"><h2 id="cite-heading">Cite</h2><button type="button" data-share-close aria-label="Close cite options">×</button></div>
+    <div class="cite-block">
+      <h3>Cite this page</h3>
+      <p id="cite-page"></p>
+      <button type="button" data-cite-copy="cite-page" aria-label="Copy page citation">Copy</button>
+    </div>
+    <div class="cite-block">
+      <h3>Cite the dataset</h3>
+      <p id="cite-dataset">Sharma, S. (2026). RH Lean Explorer: a map of the Lean proof of the Riemann hypothesis (Version 2026-11-25) [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24628409">https://doi.org/10.5281/zenodo.24628409</a></p>
+      <p data-cite-scope hidden>The dataset covers Alpöge's original archive; for the readable map, cite this page.</p>
+      <button type="button" data-cite-copy="cite-dataset" aria-label="Copy dataset citation">Copy</button>
+    </div>
+    <div class="cite-block">
+      <h3>BibTeX</h3>
+      <pre><code id="cite-bibtex">@misc{sharma2026rhleanexplorer,
+  author = {Sharma, Soumya},
+  title = {{RH Lean Explorer}: a map of the {Lean} proof of the {Riemann} hypothesis},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {2026-11-25},
+  doi = {10.5281/zenodo.24628409},
+  url = {https://doi.org/10.5281/zenodo.24628409}
+}</code></pre>
+      <button type="button" data-cite-copy="cite-bibtex" aria-label="Copy BibTeX">Copy</button>
+    </div>
+    <p role="status"></p>
+  </div>
+</dialog>
+
+<div id="loader" class="done"><p id="map-status" class="meta map-status" role="status"></p></div><noscript><style>
+#loader, #grip, .topbar .search, .topbar .sbtn, .mapctl button, #fbar, #fmob { display: none; }
+@media (max-width: 820px) {
+  body:not(.paged) #panel { transform: none; touch-action: pan-y; padding-bottom: 0; }
+}
+</style></noscript>
+
+<script id="explorer-config" type="application/json">{"routes":{"sernau":{"map":"/sernau/","list":"/sernau/list/","route":"/sernau/route/","reader":"/sernau/reader/"},"alpoge":{"map":"/alpoge/","list":"/list/","route":"/route/","reader":"/alpoge/reader/"}},"editionSwitchTemplate":"\u003cnav class=\"edition-switch\" aria-label=\"Proof edition\">\u003ca href=\"/sernau/\" data-edition=\"sernau\" data-edition-link>Sernau\u003c/a>\u003ca href=\"/alpoge/\" data-edition=\"alpoge\" data-edition-link>Alpöge\u003c/a>\u003c/nav>","embedPaths":{"/":"/embed/","/sernau/":"/embed/sernau/","/alpoge/":"/embed/alpoge/"},"alpoge":{"src":"/app.c595dc85ca.js","version":"f811771854","overview":"/data/overview.json?v=f811771854","fileLocator":"/data/alpoge/files/40e56bab026552e089d7afcfeff08d2defb9c005/8dbfa329841c606f/","lite":"/data/map/lite.json?v=a5ab2d3915","dependency":"https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js","theorems":{"riemannHypothesis":{"sernau":"/sernau/file/Main#riemannHypothesis","alpoge":"/file/Main#riemannHypothesis"},"riemannZeta_eq_zero_re":{"sernau":"/sernau/file/Main#riemannZeta_eq_zero_re","alpoge":"/file/Main#riemannZeta_eq_zero_re"},"LFunction_ne_zero_of_half_lt_re":{"sernau":"/sernau/file/Main#LFunction_ne_zero_of_half_lt_re","alpoge":"/file/Main#LFunction_ne_zero_of_half_lt_re"},"LFunction_eq_zero_re":{"sernau":"/sernau/file/Main#LFunction_eq_zero_re","alpoge":"/file/Main#LFunction_eq_zero_re"},"LFunction_eq_zero_re_of_isPrimitive":{"sernau":"/sernau/file/Main#LFunction_eq_zero_re_of_isPrimitive","alpoge":"/file/Main#LFunction_eq_zero_re_of_isPrimitive"}}},"reader":"/lean-reader.5ff05d145a.js"}</script>
+<script id="result-row" type="application/json">"\u003ca href=\"@HREF@\"@KEY@>@MARKER@\u003cspan class=\"t@MONO@\">@LABEL@@DETAIL@\u003c/span>@END@\u003c/a>"</script>
+<script id="guide-presentation" type="application/json">{"portrait":"\u003cimg class=\"gav\" src=\"@SRC@\" width=\"@SIZE@\" height=\"@SIZE@\" alt=\"@ALT@\" loading=\"lazy\" decoding=\"async\">","logo":"\u003cimg class=\"gav logo\" src=\"@SRC@\" width=\"@SIZE@\" height=\"@SIZE@\" alt=\"@ALT@ logo\" loading=\"lazy\" decoding=\"async\">","logos":"\u003cspan class=\"gav2\" style=\"--lg:@SIZE@px\">@CONTENT@\u003c/span>","initials":"\u003cspan class=\"gav ini\" style=\"--gh:@HUE@;--gs:@SIZE@px\" role=\"img\" aria-label=\"@ALT@\">@INITIALS@\u003c/span>","byline":"\u003ca href=\"@HREF@\">@AVATAR@\u003cspan class=\"t\">@AUTHOR@\u003csmall>@TITLE@\u003c/small>\u003c/span>\u003c/a>","citation":"\u003cdiv class=\"ref gc\">@CITATION@\u003csmall>cited on @PAGES@\u003c/small>\u003c/div>"}</script>
+</body>
+</html>

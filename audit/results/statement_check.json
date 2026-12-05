@@ -1,0 +1,106 @@
+{
+  "statement_check": {
+    "mathlib_RiemannHypothesis": "def RiemannHypothesis : Prop :=\n  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2",
+    "main_theorem": "theorem riemannHypothesis : RiemannHypothesis := rhOfAll",
+    "main_theorem_type": "RiemannHypothesis",
+    "statements_imports": [
+      "Mathlib"
+    ],
+    "statements_local_defs": [
+      "RiemannZetaZerosOnLine",
+      "DirichletLNonvanishingRightOfHalf",
+      "DirichletLZerosOnLine",
+      "PrimitiveDirichletLZerosOnLine"
+    ],
+    "RiemannHypothesis_redefined_locally": false,
+    "literal_match": true
+  },
+  "gap_scan": {
+    "grh-compact": {
+      "lean_files": 796,
+      "counts": {
+        "sorry": 5,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "opaque": 0
+      },
+      "hits": [
+        {
+          "file": "grh-compact/Challenge.lean",
+          "line": 8,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh-compact/Challenge.lean",
+          "line": 11,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh-compact/Challenge.lean",
+          "line": 14,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh-compact/Challenge.lean",
+          "line": 17,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh-compact/Challenge.lean",
+          "line": 20,
+          "keyword": "sorry",
+          "text": "sorry"
+        }
+      ]
+    },
+    "grh": {
+      "lean_files": 805,
+      "counts": {
+        "sorry": 5,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "implemented_by": 0,
+        "opaque": 0
+      },
+      "hits": [
+        {
+          "file": "grh/Challenge.lean",
+          "line": 8,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh/Challenge.lean",
+          "line": 11,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh/Challenge.lean",
+          "line": 14,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh/Challenge.lean",
+          "line": 17,
+          "keyword": "sorry",
+          "text": "sorry"
+        },
+        {
+          "file": "grh/Challenge.lean",
+          "line": 20,
+          "keyword": "sorry",
+          "text": "sorry"
+        }
+      ]
+    }
+  }
+}

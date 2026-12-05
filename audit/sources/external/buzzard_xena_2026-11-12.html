@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>
+&#8220;&#8230;and the proof is checked in Lean&#8221; | Xena</title>
+<link rel="profile" href="https://gmpg.org/xfn/11" />
+<link rel="stylesheet" type="text/css" media="all" href="https://s0.wp.com/wp-content/themes/pub/twentyten/style.css?m=1659017451i&amp;ver=20190507" />
+<link rel="pingback" href="https://xenaproject.wordpress.com/xmlrpc.php">
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//wordpress.com' />
+<link rel="alternate" type="application/rss+xml" title="Xena &raquo; Feed" href="https://xenaproject.wordpress.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Xena &raquo; Comments Feed" href="https://xenaproject.wordpress.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Xena &raquo; &#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221; Comments Feed" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Person","@id":"https:\/\/xenaproject.wordpress.com\/author\/xenaproject\/#person","name":"xenaproject","image":"https:\/\/secure.gravatar.com\/avatar\/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=512&d=identicon&r=g","description":"The Xena Project aims to get mathematics undergraduates (at Imperial College and beyond) trained in the art of formalising mathematics on a computer. Why? Because I have this feeling that digitising mathematics will be really important one day.","url":"http:\/\/xenaproject.wordpress.com","worksFor":{"@id":"https:\/\/xenaproject.wordpress.com\/#organization"}},{"@type":"Article","headline":"“…and the proof is checked in Lean”","datePublished":"2026-11-12T00:50:07+00:00","dateModified":"2026-11-27T21:35:24+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/xenaproject.wordpress.com\/2026\/11\/12\/and-the-proof-is-checked-in-lean\/"},"description":"This post is an attempt to explain in simple terms how to interpret claims of the form \"this theorem is correct because it was checked in Lean\". I was inspired to write it after receiving some emails from Alice Silverberg asking for more details about what claims like this actually meant, and I thank her","publisher":{"@id":"https:\/\/xenaproject.wordpress.com\/#organization"},"author":{"@id":"https:\/\/xenaproject.wordpress.com\/author\/xenaproject\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/xenaproject.wordpress.com\/"},{"@type":"ListItem","position":2,"name":"\"...and the proof is checked in Lean\""}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-2-1' href='/_static/??-eJxtjNsKwjAQRH/IuF7Q6oP4LWm6hDSbbMhu6O/bFlG8vAyc4czAVIzjrJgVUjOFmg9ZYEQt1sUnQ2JeYmiEAhXJKg6msOgXbZ3IBv5fUoj4Pl7pR++J/WuQbI2oIXvT2wqz+tks43u67bvroTvvTpfj+AAwH0vh&cssminify=yes' type='text/css' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/common.min.css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-0-2' href='/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/wpcom-blocks-code-style/wpcom-blocks-code-style.css?m=1784324579i&cssminify=yes' type='text/css' media='all' />
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/heading/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:inline-start;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em 0 0;margin-inline-end:.1em;text-transform:uppercase}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.has-text-align-justify {
+	text-align:justify;
+}
+.has-text-align-justify{text-align:justify;}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+.wp-block-button__link{background-color:#32373c;border-radius:9999px;box-shadow:none;color:#fff;font-size:1.125em;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-file__button{background:#32373c;color:#fff}.wp-block-accordion-heading{margin:0}.wp-block-accordion-heading__toggle{background-color:inherit!important;color:inherit!important}.wp-block-accordion-heading__toggle:not(:focus-visible){outline:none}.wp-block-accordion-heading__toggle:focus,.wp-block-accordion-heading__toggle:hover{background-color:inherit!important;border:none;box-shadow:none;color:inherit;padding:var(--wp--preset--spacing--20,1em) 0;text-decoration:none}.wp-block-accordion-heading__toggle:focus-visible{outline:auto;outline-offset:0}.wp-block-tab-list button:not(.has-text-color){color:inherit!important}.wp-block-tab-list button:not(.has-background){background-color:inherit!important}.wp-block-tab-list button:focus,.wp-block-tab-list button:hover{text-decoration:none}.wp-block-tab-list button:focus-visible{outline:auto;outline-offset:0}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.5.0/build/styles/block-library/classic.min.css */
+</style>
+
+<style id="coblocks-inline-format-inline-css">
+.uppercase{text-transform:uppercase}
+/*# sourceURL=coblocks-inline-format-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-12-1' href='/_static/??-eJx9jEEOAiEQBD/kQECjeDC+ZWEnijIwYWA3/l72op689KFTVXplCCU3zE1z6reYRYfiUwlP0VYZpwxIJE4IFRd10HOU9iFA2iuhCiI7/ROiDt9WxfETT20jCOc4YUIa2D9t5eGA91xRBMZS7ATtPkTZvCtdzNEZt7f2fHq8Afl7R7w=&cssminify=yes' type='text/css' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--blue: #0066cc;--wp--preset--color--medium-gray: #666;--wp--preset--color--light-gray: #f1f1f1;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-family--albert-sans: 'Albert Sans', sans-serif;--wp--preset--font-family--alegreya: Alegreya, serif;--wp--preset--font-family--arvo: Arvo, serif;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda', serif;--wp--preset--font-family--bricolage-grotesque: 'Bricolage Grotesque', sans-serif;--wp--preset--font-family--cabin: Cabin, sans-serif;--wp--preset--font-family--chivo: Chivo, sans-serif;--wp--preset--font-family--commissioner: Commissioner, sans-serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--courier-prime: 'Courier Prime', monospace;--wp--preset--font-family--crimson-pro: 'Crimson Pro', serif;--wp--preset--font-family--dm-mono: 'DM Mono', monospace;--wp--preset--font-family--dm-sans: 'DM Sans', sans-serif;--wp--preset--font-family--dm-serif-display: 'DM Serif Display', serif;--wp--preset--font-family--domine: Domine, serif;--wp--preset--font-family--eb-garamond: 'EB Garamond', serif;--wp--preset--font-family--epilogue: Epilogue, sans-serif;--wp--preset--font-family--fahkwang: Fahkwang, sans-serif;--wp--preset--font-family--figtree: Figtree, sans-serif;--wp--preset--font-family--fira-sans: 'Fira Sans', sans-serif;--wp--preset--font-family--fjalla-one: 'Fjalla One', sans-serif;--wp--preset--font-family--fraunces: Fraunces, serif;--wp--preset--font-family--gabarito: Gabarito, system-ui;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans', sans-serif;--wp--preset--font-family--ibarra-real-nova: 'Ibarra Real Nova', serif;--wp--preset--font-family--instrument-serif: 'Instrument Serif', serif;--wp--preset--font-family--inter: Inter, sans-serif;--wp--preset--font-family--josefin-sans: 'Josefin Sans', sans-serif;--wp--preset--font-family--jost: Jost, sans-serif;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville', serif;--wp--preset--font-family--libre-franklin: 'Libre Franklin', sans-serif;--wp--preset--font-family--literata: Literata, serif;--wp--preset--font-family--lora: Lora, serif;--wp--preset--font-family--merriweather: Merriweather, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--newsreader: Newsreader, serif;--wp--preset--font-family--noto-sans-mono: 'Noto Sans Mono', sans-serif;--wp--preset--font-family--nunito: Nunito, sans-serif;--wp--preset--font-family--open-sans: 'Open Sans', sans-serif;--wp--preset--font-family--overpass: Overpass, sans-serif;--wp--preset--font-family--pt-serif: 'PT Serif', serif;--wp--preset--font-family--petrona: Petrona, serif;--wp--preset--font-family--piazzolla: Piazzolla, serif;--wp--preset--font-family--playfair-display: 'Playfair Display', serif;--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--raleway: Raleway, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--roboto-slab: 'Roboto Slab', serif;--wp--preset--font-family--rubik: Rubik, sans-serif;--wp--preset--font-family--rufina: Rufina, serif;--wp--preset--font-family--sora: Sora, sans-serif;--wp--preset--font-family--source-sans-3: 'Source Sans 3', sans-serif;--wp--preset--font-family--source-serif-4: 'Source Serif 4', serif;--wp--preset--font-family--space-mono: 'Space Mono', monospace;--wp--preset--font-family--syne: Syne, sans-serif;--wp--preset--font-family--texturina: Texturina, serif;--wp--preset--font-family--urbanist: Urbanist, sans-serif;--wp--preset--font-family--work-sans: 'Work Sans', sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-medium-gray-color{color: var(--wp--preset--color--medium-gray) !important;}.has-light-gray-color{color: var(--wp--preset--color--light-gray) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-medium-gray-background-color{background-color: var(--wp--preset--color--medium-gray) !important;}.has-light-gray-background-color{background-color: var(--wp--preset--color--light-gray) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-medium-gray-border-color{border-color: var(--wp--preset--color--medium-gray) !important;}.has-light-gray-border-color{border-color: var(--wp--preset--color--light-gray) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-albert-sans-font-family{font-family: var(--wp--preset--font-family--albert-sans) !important;}.has-alegreya-font-family{font-family: var(--wp--preset--font-family--alegreya) !important;}.has-arvo-font-family{font-family: var(--wp--preset--font-family--arvo) !important;}.has-bodoni-moda-font-family{font-family: var(--wp--preset--font-family--bodoni-moda) !important;}.has-bricolage-grotesque-font-family{font-family: var(--wp--preset--font-family--bricolage-grotesque) !important;}.has-cabin-font-family{font-family: var(--wp--preset--font-family--cabin) !important;}.has-chivo-font-family{font-family: var(--wp--preset--font-family--chivo) !important;}.has-commissioner-font-family{font-family: var(--wp--preset--font-family--commissioner) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-courier-prime-font-family{font-family: var(--wp--preset--font-family--courier-prime) !important;}.has-crimson-pro-font-family{font-family: var(--wp--preset--font-family--crimson-pro) !important;}.has-dm-mono-font-family{font-family: var(--wp--preset--font-family--dm-mono) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-dm-serif-display-font-family{font-family: var(--wp--preset--font-family--dm-serif-display) !important;}.has-domine-font-family{font-family: var(--wp--preset--font-family--domine) !important;}.has-eb-garamond-font-family{font-family: var(--wp--preset--font-family--eb-garamond) !important;}.has-epilogue-font-family{font-family: var(--wp--preset--font-family--epilogue) !important;}.has-fahkwang-font-family{font-family: var(--wp--preset--font-family--fahkwang) !important;}.has-figtree-font-family{font-family: var(--wp--preset--font-family--figtree) !important;}.has-fira-sans-font-family{font-family: var(--wp--preset--font-family--fira-sans) !important;}.has-fjalla-one-font-family{font-family: var(--wp--preset--font-family--fjalla-one) !important;}.has-fraunces-font-family{font-family: var(--wp--preset--font-family--fraunces) !important;}.has-gabarito-font-family{font-family: var(--wp--preset--font-family--gabarito) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-ibm-plex-sans-font-family{font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;}.has-ibarra-real-nova-font-family{font-family: var(--wp--preset--font-family--ibarra-real-nova) !important;}.has-instrument-serif-font-family{font-family: var(--wp--preset--font-family--instrument-serif) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-josefin-sans-font-family{font-family: var(--wp--preset--font-family--josefin-sans) !important;}.has-jost-font-family{font-family: var(--wp--preset--font-family--jost) !important;}.has-libre-baskerville-font-family{font-family: var(--wp--preset--font-family--libre-baskerville) !important;}.has-libre-franklin-font-family{font-family: var(--wp--preset--font-family--libre-franklin) !important;}.has-literata-font-family{font-family: var(--wp--preset--font-family--literata) !important;}.has-lora-font-family{font-family: var(--wp--preset--font-family--lora) !important;}.has-merriweather-font-family{font-family: var(--wp--preset--font-family--merriweather) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-newsreader-font-family{font-family: var(--wp--preset--font-family--newsreader) !important;}.has-noto-sans-mono-font-family{font-family: var(--wp--preset--font-family--noto-sans-mono) !important;}.has-nunito-font-family{font-family: var(--wp--preset--font-family--nunito) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-overpass-font-family{font-family: var(--wp--preset--font-family--overpass) !important;}.has-pt-serif-font-family{font-family: var(--wp--preset--font-family--pt-serif) !important;}.has-petrona-font-family{font-family: var(--wp--preset--font-family--petrona) !important;}.has-piazzolla-font-family{font-family: var(--wp--preset--font-family--piazzolla) !important;}.has-playfair-display-font-family{font-family: var(--wp--preset--font-family--playfair-display) !important;}.has-plus-jakarta-sans-font-family{font-family: var(--wp--preset--font-family--plus-jakarta-sans) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-roboto-slab-font-family{font-family: var(--wp--preset--font-family--roboto-slab) !important;}.has-rubik-font-family{font-family: var(--wp--preset--font-family--rubik) !important;}.has-rufina-font-family{font-family: var(--wp--preset--font-family--rufina) !important;}.has-sora-font-family{font-family: var(--wp--preset--font-family--sora) !important;}.has-source-sans-3-font-family{font-family: var(--wp--preset--font-family--source-sans-3) !important;}.has-source-serif-4-font-family{font-family: var(--wp--preset--font-family--source-serif-4) !important;}.has-space-mono-font-family{font-family: var(--wp--preset--font-family--space-mono) !important;}.has-syne-font-family{font-family: var(--wp--preset--font-family--syne) !important;}.has-texturina-font-family{font-family: var(--wp--preset--font-family--texturina) !important;}.has-urbanist-font-family{font-family: var(--wp--preset--font-family--urbanist) !important;}.has-work-sans-font-family{font-family: var(--wp--preset--font-family--work-sans) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-14-1' href='/_static/??-eJyNUNEOwiAM/CGxmZkxPhg/xTCGyAaUjOKyv7e6TY2axbfe9e56AH0UCgPpQOCziC4bGxI0mqJUrWCqjwr9tACPGObl6apDjR3ITOglkVVPGzs8JyaosnU1zHCtUlrB74uTRjjbakbpgxmtFgLyHWT9PHxl0kV7Toi5AuqZGJiFyqFq/9QmGpwen71UuNMcang0j7YvuGQyGgVXkWT5H9+BODtpu7v16A/Fbl+Wm3JblM0N/wCdUA==&cssminify=yes' type='text/css' media='all' />
+<style id="jetpack-global-styles-frontend-style-inline-css">
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+/*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-16-1' href='/_static/??-eJyNjcEKAjEMRH/IGkWr7EH8FOmmpc2aNsW0iH/vruxFvHgZ5sHwBp7VoJQWSoPcTeUeqShMoVWH95UhiyzhOwcFTe4RvPP+9alU4hZVN/C/6UYFYezEHlSQHBuWKPoFP86WQp7f0xEiy+h4GVzzZX8eTjt7sHaY3hvwS28=&cssminify=yes' type='text/css' media='all' />
+<script id="jetpack_related-posts-js-extra">
+var related_posts_js_options = {"post_heading":"h4"};
+//# sourceURL=jetpack_related-posts-js-extra
+</script>
+<script id="wpcom-actionbar-placeholder-js-extra">
+var actionbardata = {"siteID":"135737082","postID":"3911","siteURL":"https://xenaproject.wordpress.com","xhrURL":"https://xenaproject.wordpress.com/wp-admin/admin-ajax.php","nonce":"b7a61c2689","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/p9bxpM-115","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
+//# sourceURL=wpcom-actionbar-placeholder-js-extra
+</script>
+<script id="jetpack-mu-wpcom-settings-js-before">
+var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
+//# sourceURL=jetpack-mu-wpcom-settings-js-before
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/jetpack-plugin/moon/_inc/build/related-posts/related-posts.min.js,/wp-content/js/rlt-proxy.js?m=1788798821j'></script>
+<script id="rlt-proxy-js-after">
+	rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
+//# sourceURL=rlt-proxy-js-after
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://xenaproject.wordpress.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress.com" />
+<link rel="canonical" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" />
+<link rel='shortlink' href='https://wp.me/p9bxpM-115' />
+<link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fxenaproject.wordpress.com%2F2026%2F11%2F12%2Fand-the-proof-is-checked-in-lean%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fxenaproject.wordpress.com%2F2026%2F11%2F12%2Fand-the-proof-is-checked-in-lean%2F&amp;for=wpcom-auto-discovery" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="&#8220;&#8230;and the proof is checked in Lean&#8221;" />
+<meta property="og:url" content="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" />
+<meta property="og:description" content="This post is an attempt to explain in simple terms how to interpret claims of the form &#8220;this theorem is correct because it was checked in Lean&#8221;. I was inspired to write it after receivi…" />
+<meta property="article:published_time" content="2026-11-12T00:50:07+00:00" />
+<meta property="article:modified_time" content="2026-11-27T21:35:24+00:00" />
+<meta property="og:site_name" content="Xena" />
+<meta property="og:image" content="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=200" />
+<meta property="og:image:width" content="200" />
+<meta property="og:image:height" content="200" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta property="fb:app_id" content="249643311490" />
+<meta property="article:publisher" content="https://www.facebook.com/WordPresscom" />
+<meta name="twitter:text:title" content="&#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221;" />
+<meta name="twitter:image" content="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=200" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="search" type="application/opensearchdescription+xml" href="https://xenaproject.wordpress.com/osd.xml" title="Xena" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<meta name="description" content="This post is an attempt to explain in simple terms how to interpret claims of the form &quot;this theorem is correct because it was checked in Lean&quot;. I was inspired to write it after receiving some emails from Alice Silverberg asking for more details about what claims like this actually meant, and I thank her&hellip;" />
+<noscript><style>.jetpack-comments{visibility:visible!important}</style></noscript><link rel="icon" href="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=32" sizes="32x32" />
+<link rel="icon" href="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=192" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=180" />
+<meta name="msapplication-TileImage" content="https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=270" />
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-3911 single-format-standard wp-theme-pubtwentyten customizer-styles-applied single-author jetpack-reblog-enabled has-marketing-bar has-marketing-bar-theme-twenty-ten">
+<div id="wrapper" class="hfeed">
+	<div id="header">
+		<div id="masthead">
+			<div id="branding" role="banner">
+								<div id="site-title">
+					<span>
+						<a href="https://xenaproject.wordpress.com/" title="Xena" rel="home">Xena</a>
+					</span>
+				</div>
+				<div id="site-description">Mathematicians learning Lean by doing.</div>
+
+									<a class="home-link" href="https://xenaproject.wordpress.com/" title="Xena" rel="home">
+						<img src="https://xenaproject.wordpress.com/wp-content/uploads/2018/10/cropped-light2.png" width="940" height="198" alt="" />
+					</a>
+								</div><!-- #branding -->
+
+			<div id="access" role="navigation">
+								<div class="skip-link screen-reader-text"><a href="#content" title="Skip to content">Skip to content</a></div>
+				<div class="menu-header"><ul id="menu-primary" class="menu"><li id="menu-item-696" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-696"><a href="https://xenaproject.wordpress.com">Home</a></li>
+<li id="menu-item-1534" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1534"><a href="https://xenaproject.wordpress.com/what-is-the-xena-project/">About Xena</a></li>
+<li id="menu-item-2518" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2518"><a href="https://xenaproject.wordpress.com/student-projects/">Student projects</a></li>
+<li id="menu-item-1747" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1747"><a target="_blank" rel="noopener" href="https://leanprover-community.github.io/get_started.html">Installing Lean and mathlib</a></li>
+<li id="menu-item-1562" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1562"><a target="_blank" rel="noopener" href="https://bsky.app/profile/xenaproject.bsky.social">Bluesky</a></li>
+<li id="menu-item-935" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-935"><a href="https://xenaproject.wordpress.com/useful-links/">Useful links.</a></li>
+</ul></div>			</div><!-- #access -->
+		</div><!-- #masthead -->
+	</div><!-- #header -->
+
+	<div id="main">
+
+		<div id="container">
+			<div id="content" role="main">
+
+			
+
+				<div id="nav-above" class="navigation">
+					<div class="nav-previous"><a href="https://xenaproject.wordpress.com/2026/11/11/a-modern-reorganization-of-mathematics/" rel="prev"><span class="meta-nav">&larr;</span> A Modern Reorganization of&nbsp;Mathematics</a></div>
+					<div class="nav-next"><a href="https://xenaproject.wordpress.com/2026/11/21/lean-for-the-working-mathematician/" rel="next">Lean for the working&nbsp;mathematician <span class="meta-nav">&rarr;</span></a></div>
+				</div><!-- #nav-above -->
+
+				<div id="post-3911" class="post-3911 post type-post status-publish format-standard hentry category-fermats-last-theorem category-machine-learning category-research-formalisation category-rigour tag-ai tag-artificial-intelligence tag-lean tag-math tag-mathematics tag-openai tag-philosophy tag-technology tag-trust">
+											<h2 class="entry-title"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" rel="bookmark">&#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221;</a></h2>					
+					<div class="entry-meta">
+						<span class="meta-prep meta-prep-author">Posted on</span> <a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" title="12:50 am" rel="bookmark"><span class="entry-date">November 12, 2026</span></a> <span class="meta-sep">by</span> <span class="author vcard"><a class="url fn n" href="https://xenaproject.wordpress.com/author/xenaproject/" title="View all posts by xenaproject">xenaproject</a></span>					</div><!-- .entry-meta -->
+
+					<div class="entry-content">
+						
+<p class="wp-block-paragraph">This post is an attempt to explain in simple terms how to interpret claims of the form &#8220;this theorem is correct because it was checked in Lean&#8221;. I was inspired to write it after receiving some emails from Alice Silverberg asking for more details about what claims like this actually meant, and I thank her for asking me these questions. The summary is: there is an important signal that can be extracted from Lean code, but if this code is AI-generated then you need to do some tests first. We explain the tests, and note that in many cases (such as the OpenAI theorem dump) these tests have not yet been systematically done.</p>
+
+
+
+<h2 class="wp-block-heading">Introduction</h2>
+
+
+
+<p class="wp-block-paragraph">Last month&#8217;s <a href="https://github.com/openai/math">theorem dump by OpenAI</a> consisted of 722 mathematics papers, around 45% of which came with some Lean code. Three of the (non-Leanified) papers have since been retracted because of a sign error. Some people might say &#8220;well, the papers that come with Lean code are definitely correct because that&#8217;s how Lean works&#8221;. Others might say &#8220;well Lean had a <a href="https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/" target="_blank" rel="noopener">soundness bug</a> and could well have more, and AIs will reward hack, so Lean verification doesn&#8217;t tell us much at all&#8221;. The truth, unsurprisingly, is more subtle, and this post is an attempt to explain it.</p>
+
+
+
+<p class="wp-block-paragraph">This post is structured as a sequence of four questions that one needs to ask about a Lean repository, particularly if it is AI-generated, before one can start to make correctness claims of this form. And before I start, let me stress that for many of the papers in the OpenAI theorem dump, these questions have not yet all been answered affirmatively (but there is nothing stopping people from answering these questions, and I have no reason to believe that any of the tests below will fail, it&#8217;s just that people didn&#8217;t do them yet).</p>
+
+
+
+<h2 class="wp-block-heading">Question 1. Does the Lean statement match the informal statement?</h2>
+
+
+
+<p class="wp-block-paragraph">A Lean repository will typically have a &#8220;headline theorem statement&#8221;. This will be some computer code which defines the <em>statement</em> (not the proof!) of a theorem. Note the huge difference here between the statement, and the proof. For example here is some fully-compiling Lean code which defines a mathematical statement.</p>
+
+
+<div class="wp-block-code">
+	<div class="cm-editor">
+		<div class="cm-scroller">
+			
+<pre>
+<code><div class="cm-line">import Mathlib</div><div class="cm-line"></div><div class="cm-line">def FermatsLastTheorem : Prop := </div><div class="cm-line">  ∀ a b c n : ℕ, n ≥ 3 → a^n + b^n ≠ c^n </div></code></pre>
+		</div>
+	</div>
+</div>
+
+
+<p class="wp-block-paragraph">This code imports Lean&#8217;s mathematics library <code>Mathlib</code> and then defines a mathematical statement which looks at first glance like it might be Fermat&#8217;s Last Theorem, but which actually is a trivially false statement because in Lean <code>ℕ</code> contains <code>0</code>, so <code>a = b = c = 0</code> and <code>n = 3</code> gives a counterexample. This does not stop the statement from compiling! It will however stop any <em>proof</em> of this statement from compiling. Lean carefully distinguishes between the statement of a theorem and the proof of a theorem; humans are very good at referring to both ideas as &#8220;a theorem&#8221;.</p>
+
+
+
+<p class="wp-block-paragraph">The first question which one has to ask when judging a pdf which comes with some Lean code is: &#8220;what is the <em>statement</em> of the theorem in the Lean code, and does this correspond to the actual theorem statement in the pdf?&#8221; For a human Lean expert, this is typically (but not always) an easy question to answer. For example any Lean-competent human mathematician would be able to read the two lines of code above and observe that this was a mis-statement of Fermat&#8217;s Last Theorem.</p>
+
+
+
+<p class="wp-block-paragraph">Things are, however, not always as easy as this. Currently, because of deficiencies in available libraries, one may have to read many thousands of lines of code just to understand the <em>statement</em> of a formalised theorem. An example of this right now is a <a href="https://github.com/google-deepmind/formal-conjectures/pull/5538">PR to DeepMind&#8217;s Formal Conjectures repository</a> containing a Lean formalisation of the statement of the Hodge conjecture. At the time of writing, the statement relies on over 10,000 lines of code sitting on top of <code>Mathlib</code>, because <code>Mathlib</code> (which is carefully human-expert-checked and which can be trusted) does not yet have the definitions of things like the cycle class map needed to make the statement. Another example is <a href="https://axiommath.ai/research/the-enormous-theorem-formalized/">Axiom&#8217;s recent announcement of a formally-verified proof of the classification of finite simple groups</a>. The statement which Axiom&#8217;s system proved is <a href="https://github.com/TauCetiProject/TauCeti/blob/ff97e2dafb29b508b1229a5a7acbbca81ebcf3a1/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L52-L56" target="_blank" rel="noopener">here</a> in Tau Ceti, an AI-generated library of Lean code. The file containing the statement imports over 250K lines of Lean code in Tau Ceti (over 900 files). Of these, around 5600 lines of code are crucial because they contain all the relevant definitions (for example, all the definitions of the sporadic simple groups, most of which are still not in <code>Mathlib</code>). Without human checking, one does not really know for sure that this is definitely the correct statement of the classification (and note that I have not yet met any human who claims to have carefully checked that the definitions of the sporadic groups in Tau Ceti are correct). In fact by far the strongest evidence that we have that this statement is correctly formalized is that Axiom&#8217;s code proves it!</p>
+
+
+
+<p class="wp-block-paragraph">It is worth noting that of the 290 OpenAI theorems which come with Lean code, around 38 of them have the property that the Lean code <strong>does not even state, let alone prove, the main theorem of the paper</strong>. And OpenAI never claimed that it did! They just said &#8220;here is some Lean code which goes with this paper&#8221;. Sometimes the code just states and proves some intermediate results &#8212; my impression is that OpenAI decided to go live when some of the formalizations were incomplete, so just dumped what they had. To give a concrete example: <a href="https://www.emergentmind.com/openai-math-explorer/results/194">paper 194</a> claims to prove Lech&#8217;s multiplicity conjecture in commutative algebra, with no restriction on dimension, residue field or characteristic; this question has been open since 1960. The headline theorem in <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/DuttaDomain.lean">the corresponding Lean code</a> can be checked to be Corollary 5.4 of the paper &#8212; already an impressive achievement, but not the headline result.</p>
+
+
+
+<h2 class="wp-block-heading">Question 2: does the code compile?</h2>
+
+
+
+<p class="wp-block-paragraph">Once you&#8217;re convinced that you understand the statement of the theorem which the Lean code purports to prove, you (or perhaps one of your friends who has access to a beefy machine, if the code base is huge) has to actually compile the code.</p>
+
+
+
+<p class="wp-block-paragraph">When Anthropic <a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">formalized a proof of Fermat&#8217;s Last Theorem in Lean</a>, they asked me to take a look at the 13 million lines of code which they had generated. I downloaded it onto my machine, dumped it into a sandbox (because who knows what AI-generated code will do, it can in theory delete all your files) and attempted to compile it; I very quickly ran out of memory. I told Anthropic that I was unable to make any claims about what they had done until I could see the code base compiling, and they gave me temporary access to a machine with 96 cores and 500 gigs of ram. I could then compile the code.</p>
+
+
+
+<p class="wp-block-paragraph">Of course, with a more reasonably-sized codebase it is possible to compile the code on a reasonably-sized machine. For example OpenAI&#8217;s resolution of the Navier-Stokes problem is 640K lines of code and compiles fine on my laptop.</p>
+
+
+
+<p class="wp-block-paragraph">It is probably worth stressing again: do not run random Lean code on your local machine unless you sandbox it first. Lean&#8217;s mathematics library is safe to run and build upon because this is human-curated and checked by human experts. AI-generated code is not.</p>
+
+
+
+<h2 class="wp-block-heading">Question 3: does the code prove the theorem as stated?</h2>
+
+
+
+<p class="wp-block-paragraph">I already talked in Question 1 about the importance of checking the statement of a theorem, so we can be sure that the code is proving the right thing. However, there is an added complication here. Ideally the <em>statement</em> of a theorem will be contained in a file which has very few imports beyond <code>Mathlib</code>, so we know we can trust it. But the <em>proof</em> of the theorem will necessarily import thousands and possibly millions of lines of code which nobody wants to read. How do we know for sure that there is no trick hidden in the millions of lines of proof files which <em>redefines</em> <code>x^n</code> to mean <code>37</code>, and then proves that <code>a^n + b^n ≠ c^n</code> because the left hand side is <code>37+37=74</code> and the right hand side is <code>37</code>? Or which adds a new axiom to mathematics saying that the theorem is true? Put another way &#8212; given a <code>Challenge.lean</code> file with only trusted code imported and the statement of a theorem, and a <code>Solution.lean</code> file with millions of lines of untrusted code imported and the proof of a theorem which <em>looks identical</em>, how do we know for sure that somewhere in the millions of lines of code there is no hack which changes the <em>meaning</em> of the statement, changes the rules from just the axioms of mathematics,  </p>
+
+
+
+<p class="wp-block-paragraph">The one-line answer: <code>lake comparator</code>. You can read more about this answer <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/#validating-comparator" target="_blank" rel="noopener">here</a>. But in short, this tool checks that the theorem stated in a trusted file and the theorem proved via untrusted imports are identical, and that only the axioms of mathematics are used in the proof.</p>
+
+
+
+<h2 class="wp-block-heading">Question 4: does the code exploit a bug in Lean&#8217;s official kernel?</h2>
+
+
+
+<p class="wp-block-paragraph">This can happen. There was a soundness bug in Lean&#8217;s kernel which was fixed four hours after it was discovered, and a subsequent review of Lean&#8217;s code base by OpenAI found several more, all of which were fixed before they were announced publicly. There may in theory be more soundness bugs in Lean&#8217;s kernel. However, <em>this does not matter</em>.</p>
+
+
+
+<p class="wp-block-paragraph">Why not? Because Lean now has many kernels, created by users, written in many different languages, and at least one of which is formally verified to have no bugs, right down to the assembly level. If you want to make absolutely sure that there is no reward-hacking then again there is a one-line answer: <code>lake comparator --paranoid</code>. A malicious piece of code exploiting an as-yet-undiscovered bug in Lean&#8217;s official kernel will not pass this test unless it exploits as-yet-undiscovered bugs in many independent systems all at once. For example <a href="https://arena.lean-lang.org/test/navier-stokes-euler/">this webpage</a> from the Lean kernel arena demonstrates that OpenAI&#8217;s resolution of the Navier&#8211;Stokes problem is accepted by multiple kernels as well as Lean&#8217;s official kernel.</p>
+
+
+
+<h2 class="wp-block-heading">One final remark</h2>
+
+
+
+<p class="wp-block-paragraph">Even if the Lean code compiles and passes all these tests, and is thus overwhelmingly likely to be a correct proof of a theorem, this does not mean that any corresponding pdf also contains a correct proof! The <a href="https://arxiv.org/abs/2610.08144">Navier&#8211;Stokes lost in translation paper</a> demonstrates the opposite in fact, for the Navier-Stokes write-up; whilst all the tests above have been run for the Navier&#8211;Stokes work, there are instances where the pdf proof and the Lean proof diverge. In these cases, who knows if the pdf proof is OK! My understanding is that some experts have been using AI to informalise the Lean proof back into English in order to read the argument, rather than ploughing through the slop in the pdf. </p>
+
+
+
+<h2 class="wp-block-heading">Summary/conclusions</h2>
+
+
+
+<p class="wp-block-paragraph">&#8220;It&#8217;s true because it&#8217;s checked in Lean&#8221; can be made to make sense. But one has to do some work beyond &#8220;the Lean code compiles&#8221;. Your frontier AI model can do all of this work. But it needs to be done, and (depending on the amount of Lean code in the proof) it may be computationally costly.</p>
+<div id="jp-post-flair" class="sharedaddy sd-like-enabled sd-sharing-enabled"><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-twitter-3911"
+				class="share-twitter sd-button share-icon"
+				href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?share=twitter"
+				target="_blank"
+				aria-labelledby="sharing-twitter-3911"
+				>
+				<span id="sharing-twitter-3911" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-3911"
+				class="share-facebook sd-button share-icon"
+				href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-3911"
+				>
+				<span id="sharing-facebook-3911" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-end"></li></ul></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-135737082-3911-6b136337e8d45' data-src='//widgets.wp.com/likes/index.html?ver=20261205#blog_id=135737082&amp;post_id=3911&amp;origin=xenaproject.wordpress.com&amp;obj_id=135737082-3911-6b136337e8d45' data-name='like-post-frame-135737082-3911-6b136337e8d45' data-title='Like or Reblog'><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class='loading'>Loading...</span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div>
+<div id='jp-relatedposts' class='jp-relatedposts' >
+	<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
+</div></div>											</div><!-- .entry-content -->
+
+							<div id="entry-author-info">
+						<div id="author-avatar">
+							<img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=60&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=60&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=90&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=120&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=180&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=240&#038;d=identicon&#038;r=G 4x' class='avatar avatar-60' height='60' width='60' decoding='async' />						</div><!-- #author-avatar -->
+						<div id="author-description">
+							<h2>
+							About xenaproject							</h2>
+							The Xena Project aims to get mathematics undergraduates (at Imperial College and beyond) trained in the art of formalising mathematics on a computer. Why? Because I have this feeling that digitising mathematics will be really important one day.							<div id="author-link">
+								<a href="https://xenaproject.wordpress.com/author/xenaproject/" rel="author">
+									View all posts by xenaproject <span class="meta-nav">&rarr;</span>								</a>
+							</div><!-- #author-link	-->
+						</div><!-- #author-description -->
+					</div><!-- #entry-author-info -->
+
+						<div class="entry-utility">
+							This entry was posted in <a href="https://xenaproject.wordpress.com/category/fermats-last-theorem/" rel="category tag">Fermat&#039;s Last Theorem</a>, <a href="https://xenaproject.wordpress.com/category/machine-learning/" rel="category tag">Machine Learning</a>, <a href="https://xenaproject.wordpress.com/category/research-formalisation/" rel="category tag">Research formalisation</a>, <a href="https://xenaproject.wordpress.com/category/rigour/" rel="category tag">rigour</a> and tagged <a href="https://xenaproject.wordpress.com/tag/ai/" rel="tag">AI</a>, <a href="https://xenaproject.wordpress.com/tag/artificial-intelligence/" rel="tag">Artificial Intelligence</a>, <a href="https://xenaproject.wordpress.com/tag/lean/" rel="tag">lean</a>, <a href="https://xenaproject.wordpress.com/tag/math/" rel="tag">math</a>, <a href="https://xenaproject.wordpress.com/tag/mathematics/" rel="tag">mathematics</a>, <a href="https://xenaproject.wordpress.com/tag/openai/" rel="tag">OpenAI</a>, <a href="https://xenaproject.wordpress.com/tag/philosophy/" rel="tag">philosophy</a>, <a href="https://xenaproject.wordpress.com/tag/technology/" rel="tag">technology</a>, <a href="https://xenaproject.wordpress.com/tag/trust/" rel="tag">trust</a>. Bookmark the <a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" title="Permalink to &#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221;" rel="bookmark">permalink</a>.													</div><!-- .entry-utility -->
+					</div><!-- #post-3911 -->
+
+				<div id="nav-below" class="navigation">
+					<div class="nav-previous"><a href="https://xenaproject.wordpress.com/2026/11/11/a-modern-reorganization-of-mathematics/" rel="prev"><span class="meta-nav">&larr;</span> A Modern Reorganization of&nbsp;Mathematics</a></div>
+					<div class="nav-next"><a href="https://xenaproject.wordpress.com/2026/11/21/lean-for-the-working-mathematician/" rel="next">Lean for the working&nbsp;mathematician <span class="meta-nav">&rarr;</span></a></div>
+				</div><!-- #nav-below -->
+
+				
+			<div id="comments">
+
+
+			<h3 id="comments-title">
+			12 Responses to <em>&#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221;</em>			</h3>
+
+
+			<ol class="commentlist">
+						<li class="comment even thread-even depth-1" id="li-comment-5165">
+		<div id="comment-5165">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='coolio&#039;s avatar' src='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' decoding='async' />				<cite class="fn">coolio</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5165">
+				November 12, 2026 at 1:42 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>&#8220;Because Lean now has many kernels [&#8230;] at least one of which is formally verified to have no bugs, right down to the assembly level.&#8221;</p>
+<p>Could you say which kernel you&#8217;re talking about here, and maybe how this claim of formal verification should be understand? (is the verification in some other proof assistant? couldn&#8217;t there be a soundness bug in that?)</p>
+<p id="comment-like-5165" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5165&#038;_wpnonce=10f372bc4b" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5165" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5165#respond" data-commentid="5165" data-postid="3911" data-belowelement="comment-5165" data-respondelement="respond" data-replyto="Reply to coolio" aria-label="Reply to coolio">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				<ul class="children">
+		<li class="comment byuser comment-author-xenaproject bypostauthor odd alt depth-2" id="li-comment-5166">
+		<div id="comment-5166">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='xenaproject&#039;s avatar' src='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=60&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=80&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=120&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' decoding='async' />				<cite class="fn"><a href="https://xenaproject.wordpress.com" class="url" rel="ugc">xenaproject</a></cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5166">
+				November 12, 2026 at 8:17 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>I think I&#8217;ll defer to the master and just point you to <a href="https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/" rel="nofollow ugc">https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/</a></p>
+<p id="comment-like-5166" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5166&#038;_wpnonce=fcd1d0f32b" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5166" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5166#respond" data-commentid="5166" data-postid="3911" data-belowelement="comment-5166" data-respondelement="respond" data-replyto="Reply to xenaproject" aria-label="Reply to xenaproject">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				<ul class="children">
+		<li class="comment even depth-3" id="li-comment-5169">
+		<div id="comment-5169">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='coolio&#039;s avatar' src='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">coolio</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5169">
+				November 12, 2026 at 1:48 pm</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>Thanks, I&#8217;d seen that blog post, but as someone who doesn&#8217;t know much about Lean, it&#8217;s a bit hard to interpret, and I&#8217;m interested in why *you* find it reassuring.  In particular a statement like</p>
+<p>&#8220;Con-leche is the first kernel for Lean written in Lean and proven consistent.&#8221;</p>
+<p>doesn&#8217;t on the face of it make a whole lotta sense.  How is it not circular to use Lean to prove that a Lean kernel is consistent?  If there was a soundness bug, it could be used to prove anything in Lean, in particular that con-leche was consistent, right?  Maybe the idea is that the consistency proof can be manually verified to not contain anything &#8220;weird&#8221; (though it seems this proof was produced by Claude&#8230;)  </p>
+<p id="comment-like-5169" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5169&#038;_wpnonce=3e43028b60" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5169" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-xenaproject bypostauthor odd alt depth-3" id="li-comment-5171">
+		<div id="comment-5171">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='xenaproject&#039;s avatar' src='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=60&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=80&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=120&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn"><a href="https://xenaproject.wordpress.com" class="url" rel="ugc">xenaproject</a></cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5171">
+				November 12, 2026 at 10:02 pm</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>I&#8217;m really sorry, you need to ask these questions elsewhere (e.g. on the Lean Zulip). I am by no means an expert in these matters, all I know is that people who are experts have thought hard about them. </p>
+<p id="comment-like-5171" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5171&#038;_wpnonce=820c3abf5b" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5171" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-tchow8 even depth-3" id="li-comment-5182">
+		<div id="comment-5182">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='tchow8&#039;s avatar' src='https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/32c78ce5423ddbc02877844d8cd4b9f9551f3478ee69c23f2addad7850642d64?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">tchow8</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5182">
+				November 18, 2026 at 2:12 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>&#8220;How is it not circular to use Lean to prove that a Lean kernel is consistent?&#8221; The first thing to keep in mind is that there are never any absolute guarantees in this business. Things can always go wrong. The point is to analyze carefully the mechanisms by which something could go wrong, and assess the risk.</p>
+<p>In this case, the question is whether a Lean consistency proof of a Lean kernel increases our confidence that the Lean kernel really is consistent. Well, what could go wrong? First, the Lean kernel would need to be inconsistent. Then, the inconsistency would have to be used to falsely prove that the Lean kernel is consistent. All this is possible, but generally speaking, exploiting kernel bugs is a highly nontrivial business. The Collatz example required very careful engineering and a deliberate attempt to prove something false. If we assume good faith on the part of the author of con-leche, the consistency proof of con-leche, though AI-generated, was not produced by instructing the AI to produce a proof of a false statement by any means possible. Under these circumstances, it&#8217;s much more likely that the consistency statement is actually true and that the AI generated a correct proof. If you believe this, then the consistency proof is a big improvement over no proof at all.</p>
+<p id="comment-like-5182" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5182&#038;_wpnonce=9b14c75075" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5182" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-clearlyenemy071d1fc161 odd alt depth-3" id="li-comment-5184">
+		<div id="comment-5184">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='coolio&#039;s avatar' src='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/f027f970e20dcfc1a6e94863eb8b7d2d94207cb4a99a9001ac1b56e2efc27a4c?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">coolio</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5184">
+				November 18, 2026 at 3:32 pm</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>Thank you tchow8, that is illuminating. Perhaps it&#8217;s also relevant that OpenAI (and perhaps Anthropic) have presumably spent more effort looking for bugs, and with better models, compared to the con-leche consistency proof. So it&#8217;s unlikely that the latter effort found was taking advantage of new soundness bugs.</p>
+<p>In any case, I still find Buzzard&#8217;s claim in the post that &#8220;There may in theory be more soundness bugs in Lean’s kernel. However, this does not matter.&#8221;</p>
+<p>to be a bit strange. It&#8217;s less likely that there are soundness bugs, but if they do exist, it seems they would still &#8220;matter&#8221;.</p>
+<p id="comment-like-5184" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5184&#038;_wpnonce=2b5f730ec6" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5184" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-dorchard even thread-odd thread-alt depth-1" id="li-comment-5167">
+		<div id="comment-5167">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='dorchard&#039;s avatar' src='https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/4e437497e76de033b71eebec2be5c1975cf645ad328aaf57922f868feb1d759d?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">dorchard</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5167">
+				November 12, 2026 at 10:33 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>A very nice summary- thanks. Randy Pollack had a lovely paper, from 1997, that is along similar lines and goes a bit more into philosophical side of things too. For anyone interested who hasn&#8217;t seen it, worth a read: <a href="https://www.brics.dk/RS/97/18/BRICS-RS-97-18.pdf" rel="nofollow ugc">https://www.brics.dk/RS/97/18/BRICS-RS-97-18.pdf</a><br />It tickles me that its opening line is &#8220;Suppose I say “Here is a machine-checked proof of Fermat’s last theorem (FLT)”&#8221; What a time to be alive!</p>
+<p id="comment-like-5167" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5167&#038;_wpnonce=61ddb3b645" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5167" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5167#respond" data-commentid="5167" data-postid="3911" data-belowelement="comment-5167" data-respondelement="respond" data-replyto="Reply to dorchard" aria-label="Reply to dorchard">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-boltonbailey odd alt thread-even depth-1" id="li-comment-5172">
+		<div id="comment-5172">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='boltonbailey&#039;s avatar' src='https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=40&#038;d=identicon&#038;r=G' srcset='https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=40&#038;d=identicon&#038;r=G 1x, https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=60&#038;d=identicon&#038;r=G 1.5x, https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=80&#038;d=identicon&#038;r=G 2x, https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=120&#038;d=identicon&#038;r=G 3x, https://1.gravatar.com/avatar/ab200eba5736585dc2e625cf73f3ee52a09ac74ace771cdfbf69d1cd065ff6c7?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">boltonbailey</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5172">
+				November 13, 2026 at 2:23 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>Nice post! </p>
+<p>One of the features I liked about the AI-driven <a href="https://github.com/SamuelSchlesinger/complexitylib-v1" rel="nofollow ugc">https://github.com/SamuelSchlesinger/complexitylib-v1</a> when I was contributing to it heavily a few months ago was that it separated off many files and directories by putting &#8220;Internal&#8221; in the path as a signal that these files were meant to contain proof material and not to be read by humans. This made it easier to focus on the other files, which contained most of the key definitions and claims. I think this was a good innovation and that there should be more experimentation with clearer ways to denote what material in a library is human-vetted and what is not.</p>
+<p id="comment-like-5172" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5172&#038;_wpnonce=47d317f41b" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5172" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5172#respond" data-commentid="5172" data-postid="3911" data-belowelement="comment-5172" data-respondelement="respond" data-replyto="Reply to boltonbailey" aria-label="Reply to boltonbailey">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment even thread-odd thread-alt depth-1" id="li-comment-5173">
+		<div id="comment-5173">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='Dan&#039;s avatar' src='https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/6abac6458521631ee25fb26624ca06b7e4fe416f6d0c034836cc8208a33d8e71?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">Dan</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5173">
+				November 13, 2026 at 1:04 pm</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>Curious, what do you use for sandboxing Lean? Do you just run it in a Virtual Machine, or is there a more refined solution?</p>
+<p id="comment-like-5173" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5173&#038;_wpnonce=15cb6e0631" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5173" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5173#respond" data-commentid="5173" data-postid="3911" data-belowelement="comment-5173" data-respondelement="respond" data-replyto="Reply to Dan" aria-label="Reply to Dan">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				<ul class="children">
+		<li class="comment byuser comment-author-xenaproject bypostauthor odd alt depth-2" id="li-comment-5174">
+		<div id="comment-5174">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='xenaproject&#039;s avatar' src='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=40&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=60&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=80&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=120&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/e7ccfd42722fdb89c0fdea2f473152c14ab978bc1974acc4d67944906653f36e?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn"><a href="https://xenaproject.wordpress.com" class="url" rel="ugc">xenaproject</a></cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5174">
+				November 13, 2026 at 1:37 pm</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>In practice I do one of three things when running Lean code I&#8217;ve got from the internet which isn&#8217;t mathlib or code written by people I know: (1) use bubblewrap on linux (2) use a rented server (3) ask an LLM to have a good look at the code before running it; I only do (3) in situations where I have independent confidence that there&#8217;s nothing funny going on and I&#8217;m not sure I&#8217;d recommend it for random large repos of unknown origin.</p>
+<p id="comment-like-5174" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5174&#038;_wpnonce=1b00001fdb" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5174" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5174#respond" data-commentid="5174" data-postid="3911" data-belowelement="comment-5174" data-respondelement="respond" data-replyto="Reply to xenaproject" aria-label="Reply to xenaproject">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		<li class="comment byuser comment-author-assist726 even thread-even depth-1" id="li-comment-5179">
+		<div id="comment-5179">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='assist726&#039;s avatar' src='https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=40&#038;d=identicon&#038;r=G' srcset='https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=40&#038;d=identicon&#038;r=G 1x, https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=60&#038;d=identicon&#038;r=G 1.5x, https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=80&#038;d=identicon&#038;r=G 2x, https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=120&#038;d=identicon&#038;r=G 3x, https://2.gravatar.com/avatar/599b487d131e12677227e30ddbda549fca478d0ddf1200829030eb7be1b33a78?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">assist726</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5179">
+				November 17, 2026 at 1:29 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>Agreed with one of the comments above, the lean4lean or similar type projects can never fully prove self consistency/soundness. </p>
+<p>But to expand on Q4: Shouldn&#8217;t we expand the problem to no bugs in the kernel + mathlib? Also there&#8217;s the possibility of ill make definitions in mathlib that can be expoilted.</p>
+<p id="comment-like-5179" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5179&#038;_wpnonce=7214538b51" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5179" class="comment-like-feedback">Like</span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5179#respond" data-commentid="5179" data-postid="3911" data-belowelement="comment-5179" data-respondelement="respond" data-replyto="Reply to assist726" aria-label="Reply to assist726">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+		<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-5183">
+		<div id="comment-5183">
+			<div class="comment-author vcard">
+				<img referrerpolicy="no-referrer" alt='Rabuni&#039;s avatar' src='https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=40&#038;d=identicon&#038;r=G' srcset='https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=40&#038;d=identicon&#038;r=G 1x, https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=60&#038;d=identicon&#038;r=G 1.5x, https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=80&#038;d=identicon&#038;r=G 2x, https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=120&#038;d=identicon&#038;r=G 3x, https://0.gravatar.com/avatar/ca9ddb83d7cf703afeb6144d25f887ca77b75bf5fc727b119ea54c60c93b37e8?s=160&#038;d=identicon&#038;r=G 4x' class='avatar avatar-40' height='40' width='40' loading='lazy' decoding='async' />				<cite class="fn">Rabuni</cite> <span class="says">says:</span>			</div><!-- .comment-author .vcard -->
+
+				
+				
+			<div class="comment-meta commentmetadata"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comment-5183">
+				November 18, 2026 at 10:35 am</a>			</div><!-- .comment-meta .commentmetadata -->
+
+			<div class="comment-body"><p>“However, <em>this does not matter</em>.” Is a very strong statement in a post that aims to clarify what can go wrong and what not. I do not see any guarantee that even any finite number of different verifier kernels could not have joint bugs. Also the fact that one cannot for ally verify a formal verifier should be quite obvious thanks to Gödel. </p>
+<p>While lean is great, I think its bot suited for the age of LLMs. Once automated theory building sets of and the amount of Lean code these systems rely on explodes, there is no possibility for any human sanity check. To say that LLMs could not exploit a bug common to all kernels feels like saying in 2025 that AI could not autonomously prove major theorems.</p>
+<p id="comment-like-5183" data-liked=comment-not-liked class="comment-likes comment-not-liked"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?like_comment=5183&#038;_wpnonce=1bada6841f" class="comment-like-link needs-login" rel="nofollow" data-blog="135737082"><span>Like</span></a><span id="comment-like-count-5183" class="comment-like-feedback">Liked by <a href="#" class="view-likers" data-like-count="1">1 person</a></span></p>
+</div>
+
+			<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/?replytocom=5183#respond" data-commentid="5183" data-postid="3911" data-belowelement="comment-5183" data-respondelement="respond" data-replyto="Reply to Rabuni" aria-label="Reply to Rabuni">Reply</a>			</div><!-- .reply -->
+		</div><!-- #comment-##  -->
+
+				</li><!-- #comment-## -->
+			</ol>
+
+
+	
+
+	<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2026/11/12/and-the-proof-is-checked-in-lean/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://xenaproject.wordpress.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="jetpack-comments" data-jetpack-comments="{&quot;postId&quot;:3911,&quot;loginUrl&quot;:&quot;https://xenaproject.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fxenaproject.wordpress.com%2F2026%2F11%2F12%2Fand-the-proof-is-checked-in-lean%2F&quot;,&quot;logoutUrl&quot;:&quot;&quot;,&quot;submit&quot;:{&quot;id&quot;:&quot;submit&quot;,&quot;name&quot;:&quot;submit&quot;,&quot;class&quot;:&quot;submit&quot;,&quot;wrapClass&quot;:&quot;&quot;,&quot;label&quot;:&quot;Comment&quot;},&quot;subscriptions&quot;:[{&quot;name&quot;:&quot;subscribe&quot;,&quot;label&quot;:&quot;Notify me of new comments by email.&quot;,&quot;checked&quot;:false},{&quot;name&quot;:&quot;subscribe_blog&quot;,&quot;label&quot;:&quot;Subscribe to keep up with Xena.&quot;,&quot;checked&quot;:false}]}"><div class="jetpack-comments__plain"><p class="comment-form-author"><label for="author">Name</label><input id="author" name="author" type="text" value="" required /></p><p class="comment-form-email"><label for="email">Email</label><input id="email" name="email" type="email" value="" required /></p><p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="text" value="" maxlength="200" /></p></div><div class="jetpack-comments__box"><textarea id="comment" name="comment" class="jetpack-comments__textarea" rows="2" required maxlength="65525" aria-label="Comment" placeholder="Write a comment..."></textarea><div class="jetpack-comments__actions"><span class="jetpack-comments__submit"><input name="submit" type="submit" id="submit" class="submit" value="Comment" /></span><span class="jetpack-comments__identity"></span></div></div></div><noscript><style>.jetpack-comments{display:none!important}</style><p>Turn on JavaScript to leave a comment.</p></noscript><input type='hidden' name='comment_post_ID' value='3911' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="2f3a225cb2" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="244"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	
+</div><!-- #comments -->
+
+	
+			</div><!-- #content -->
+		</div><!-- #container -->
+
+
+		<div id="primary" class="widget-area" role="complementary">
+						<ul class="xoxo">
+
+<li id="search-1" class="widget-container widget_search"><form role="search" method="get" id="searchform" class="searchform" action="https://xenaproject.wordpress.com/">
+				<div>
+					<label class="screen-reader-text" for="s">Search for:</label>
+					<input type="text" value="" name="s" id="s" />
+					<input type="submit" id="searchsubmit" value="Search" />
+				</div>
+			</form></li><li id="categories-3" class="widget-container widget_categories"><h3 class="widget-title">Categories</h3>
+			<ul>
+					<li class="cat-item cat-item-69045"><a href="https://xenaproject.wordpress.com/category/algebraic-geometry/">Algebraic Geometry</a>
+</li>
+	<li class="cat-item cat-item-773385763"><a href="https://xenaproject.wordpress.com/category/autoformalization/">autoformalization</a>
+</li>
+	<li class="cat-item cat-item-1185512"><a href="https://xenaproject.wordpress.com/category/computability/">computability</a>
+</li>
+	<li class="cat-item cat-item-1401418"><a href="https://xenaproject.wordpress.com/category/fermats-last-theorem/">Fermat&#039;s Last Theorem</a>
+</li>
+	<li class="cat-item cat-item-712661533"><a href="https://xenaproject.wordpress.com/category/imperial/formalising-mathematics-course/">formalising mathematics course</a>
+</li>
+	<li class="cat-item cat-item-54"><a href="https://xenaproject.wordpress.com/category/general/">General</a>
+</li>
+	<li class="cat-item cat-item-52073"><a href="https://xenaproject.wordpress.com/category/imperial/">Imperial</a>
+</li>
+	<li class="cat-item cat-item-28283421"><a href="https://xenaproject.wordpress.com/category/learning-lean/">Learning Lean</a>
+</li>
+	<li class="cat-item cat-item-719596852"><a href="https://xenaproject.wordpress.com/category/liquid-tensor-experiment/">liquid tensor experiment</a>
+</li>
+	<li class="cat-item cat-item-12318986"><a href="https://xenaproject.wordpress.com/category/m1f/">M1F</a>
+</li>
+	<li class="cat-item cat-item-648416549"><a href="https://xenaproject.wordpress.com/category/m1p1/">M1P1</a>
+</li>
+	<li class="cat-item cat-item-133454985"><a href="https://xenaproject.wordpress.com/category/m40001/">M40001</a>
+</li>
+	<li class="cat-item cat-item-692890190"><a href="https://xenaproject.wordpress.com/category/imperial/m4p33/">M4P33</a>
+</li>
+	<li class="cat-item cat-item-40978"><a href="https://xenaproject.wordpress.com/category/machine-learning/">Machine Learning</a>
+</li>
+	<li class="cat-item cat-item-88674336"><a href="https://xenaproject.wordpress.com/category/mathlib/">mathlib</a>
+</li>
+	<li class="cat-item cat-item-69054"><a href="https://xenaproject.wordpress.com/category/number-theory/">number theory</a>
+</li>
+	<li class="cat-item cat-item-700650117"><a href="https://xenaproject.wordpress.com/category/olympiad-stuff/">Olympiad stuff</a>
+</li>
+	<li class="cat-item cat-item-766578063"><a href="https://xenaproject.wordpress.com/category/research-formalisation/">Research formalisation</a>
+</li>
+	<li class="cat-item cat-item-8320975"><a href="https://xenaproject.wordpress.com/category/rigour/">rigour</a>
+</li>
+	<li class="cat-item cat-item-1535"><a href="https://xenaproject.wordpress.com/category/tactics/">tactics</a>
+</li>
+	<li class="cat-item cat-item-212558"><a href="https://xenaproject.wordpress.com/category/technical-assistance/">Technical assistance</a>
+</li>
+	<li class="cat-item cat-item-150581"><a href="https://xenaproject.wordpress.com/category/type-theory/">Type theory</a>
+</li>
+	<li class="cat-item cat-item-1"><a href="https://xenaproject.wordpress.com/category/uncategorized/">Uncategorized</a>
+</li>
+	<li class="cat-item cat-item-6159830"><a href="https://xenaproject.wordpress.com/category/undergrad-maths/">undergrad maths</a>
+</li>
+			</ul>
+
+			</li>			</ul>
+		</div><!-- #primary .widget-area -->
+
+
+		<div id="secondary" class="widget-area" role="complementary">
+			<ul class="xoxo">
+				
+		<li id="recent-posts-1" class="widget-container widget_recent_entries">
+		<h3 class="widget-title">Recent Posts</h3>
+		<ul>
+											<li>
+					<a href="https://xenaproject.wordpress.com/2026/11/21/lean-for-the-working-mathematician/">Lean for the working&nbsp;mathematician</a>
+											<span class="post-date">November 21, 2026</span>
+									</li>
+											<li>
+					<a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" aria-current="page">&#8220;&#8230;and the proof is checked in&nbsp;Lean&#8221;</a>
+											<span class="post-date">November 12, 2026</span>
+									</li>
+											<li>
+					<a href="https://xenaproject.wordpress.com/2026/11/11/a-modern-reorganization-of-mathematics/">A Modern Reorganization of&nbsp;Mathematics</a>
+											<span class="post-date">November 11, 2026</span>
+									</li>
+											<li>
+					<a href="https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/">How to Formalize All of&nbsp;Mathematics</a>
+											<span class="post-date">October 16, 2026</span>
+									</li>
+											<li>
+					<a href="https://xenaproject.wordpress.com/2026/10/01/to-grieve-or-not-to-grieve/">To grieve, or not to&nbsp;grieve?</a>
+											<span class="post-date">October 1, 2026</span>
+									</li>
+					</ul>
+
+		</li>			</ul>
+		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<div id="footer" role="contentinfo">
+		<div id="colophon">
+
+
+
+			<div id="site-info">
+				<a href="https://xenaproject.wordpress.com/" title="Xena" rel="home">
+					Xena				</a>
+							</div><!-- #site-info -->
+
+			<div id="site-generator">
+								<a href="https://wordpress.com/?ref=footer_website" rel="nofollow">Create a free website or blog at WordPress.com.</a>
+			</div><!-- #site-generator -->
+
+		</div><!-- #colophon -->
+	</div><!-- #footer -->
+
+</div><!-- #wrapper -->
+
+<!--  -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/pub/twentyten/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202649fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
+<script id="wpgroho-js-extra">
+var WPGroHo = {"my_hash":""};
+//# sourceURL=wpgroho-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1795391107i'></script>
+
+	<script>
+		// Initialize and attach hovercards to all gravatars
+		( function() {
+			function init() {
+				if ( typeof Gravatar === 'undefined' ) {
+					return;
+				}
+
+				if ( typeof Gravatar.init !== 'function' ) {
+					return;
+				}
+
+				Gravatar.profile_cb = function ( hash, id ) {
+					WPGroHo.syncProfileData( hash, id );
+				};
+
+				Gravatar.my_hash = WPGroHo.my_hash;
+				Gravatar.init(
+					'body',
+					'#wp-admin-bar-my-account',
+					{
+						i18n: {
+							'Edit your profile →': 'Edit your profile →',
+							'View profile →': 'View profile →',
+							'Contact': 'Contact',
+							'Send money': 'Send money',
+							'Sorry, we are unable to load this Gravatar profile.': 'Sorry, we are unable to load this Gravatar profile.',
+							'Gravatar not found.': 'Gravatar not found.',
+							'Too Many Requests.': 'Too Many Requests.',
+							'Internal Server Error.': 'Internal Server Error.',
+							'Is this you?': 'Is this you?',
+							'Claim your free profile.': 'Claim your free profile.',
+							'Email': 'Email',
+							'Home Phone': 'Home Phone',
+							'Work Phone': 'Work Phone',
+							'Cell Phone': 'Cell Phone',
+							'Contact Form': 'Contact Form',
+							'Calendar': 'Calendar',
+						},
+					}
+				);
+			}
+
+			if ( document.readyState !== 'loading' ) {
+				init();
+			} else {
+				document.addEventListener( 'DOMContentLoaded', init );
+			}
+		} )();
+	</script>
+
+		<div style="display:none">
+	<div class="grofile-hash-map-b4221f647744a67d83ef518f7a894d61">
+	</div>
+	<div class="grofile-hash-map-995b69242489b4bcfdb31820483a9bbc">
+	</div>
+	<div class="grofile-hash-map-b4221f647744a67d83ef518f7a894d61">
+	</div>
+	<div class="grofile-hash-map-07e8821d98425da3e611436c4796b553">
+	</div>
+	<div class="grofile-hash-map-995b69242489b4bcfdb31820483a9bbc">
+	</div>
+	<div class="grofile-hash-map-41c8c23e94beefb4fdf4c716c377d05d">
+	</div>
+	<div class="grofile-hash-map-69b787688db8f89ebed27c120690df94">
+	</div>
+	<div class="grofile-hash-map-ab58144aeb5750aeb929e231d73da03d">
+	</div>
+	<div class="grofile-hash-map-d69dc84f0aff7036f0b4cc6a4eda5d39">
+	</div>
+	<div class="grofile-hash-map-980b6b8354c13a338f17f1f75fc1f802">
+	</div>
+	</div>
+			<div id="actionbar" dir="ltr" style="display: none;"
+				class="actnbr-pub-twentyten" role="region" aria-label="Site actions">
+			<span class="actnbr-live" aria-live="polite"></span>
+			<ul>
+										<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-comment" href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/#comments">
+								<svg class="actnbr-icon actnbr-icon-comment" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18 4H6c-1.1 0-2 .9-2 2v12.9c0 .6.5 1.1 1.1 1.1.3 0 .5-.1.8-.3L8.5 17H18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm.5 11c0 .3-.2.5-.5.5H7.9l-2.4 2.4V6c0-.3.2-.5.5-.5h12c.3 0 .5.2.5.5v9z"/></svg>								<span>Comment							</span>
+							</a>
+						</li>
+											<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-reblog" href="" role="button">
+								<svg class="actnbr-icon actnbr-icon-reusable-block" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7 7.2h8.2L13.5 9l1.1 1.1 3.6-3.6-3.5-4-1.1 1 1.9 2.3H7c-.9 0-1.7.3-2.3.9-1.4 1.5-1.4 4.2-1.4 5.6v.2h1.5v-.3c0-1.1 0-3.5 1-4.5.3-.3.7-.5 1.2-.5zm13.8 4V11h-1.5v.3c0 1.1 0 3.5-1 4.5-.3.3-.7.5-1.3.5H8.8l1.7-1.7-1.1-1.1L5.9 17l3.5 4 1.1-1-1.9-2.3H17c.9 0 1.7-.3 2.3-.9 1.5-1.4 1.5-4.2 1.5-5.6z"/></svg><span>Reblog</span>
+							</a>
+						</li>
+											<li class="actnbr-btn actnbr-hidden">
+										<a class="actnbr-action actnbr-actn-follow " href="" role="button" aria-haspopup="dialog" aria-expanded="false">
+				<svg class="actnbr-icon actnbr-icon-bell" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 11.5c0 1.353.17 2.368.976 3 .266.209.602.376 1.024.5v1H5v-1c.422-.124.757-.291 1.024-.5.806-.632.976-1.647.976-3V9c0-2.8 2.2-5 5-5s5 2.2 5 5v2.5ZM15.5 9v2.5c0 .93.066 1.98.515 2.897l.053.103H7.932a4.018 4.018 0 0 0 .053-.103c.449-.917.515-1.967.515-2.897V9c0-1.972 1.528-3.5 3.5-3.5s3.5 1.528 3.5 3.5Zm-5.492 9.008c0-.176.023-.346.065-.508h3.854A1.996 1.996 0 0 1 12 20c-1.1 0-1.992-.892-1.992-1.992Z"/></svg>				<span>Subscribe</span>
+			</a>
+			<a class="actnbr-action actnbr-actn-following  no-display" href="" role="button">
+				<svg class="actnbr-icon actnbr-icon-check" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg>				<span>Subscribed</span>
+			</a>
+																<div class="actnbr-popover actnbr-panel actnbr-notice" id="follow-bubble" role="dialog" aria-label="Subscribe to Xena">
+								<div class="actnbr-follow-bubble">
+								<div class="actnbr-panel__group"><a class="actnbr-menu__item actnbr-sitename" href="https://xenaproject.wordpress.com"><img loading='lazy' alt='' src='https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=50' srcset='https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=50 1x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=75 1.5x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=100 2x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=150 3x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=200 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Xena</span></a></div>																	<div class="actnbr-panel__group">
+										<div class="actnbr-message no-display" aria-live="polite"></div>
+										<form method="post" action="https://subscribe.wordpress.com" accept-charset="utf-8" class="no-display">
+																							<div class="actnbr-follow-count">Join 275 other subscribers</div>
+																							<input type="email" name="email" placeholder="Want updates? Enter your email" class="actnbr-email-field" aria-label="Email address" />
+											<input type="hidden" name="action" value="subscribe" />
+											<input type="hidden" name="blog_id" value="135737082" />
+											<input type="hidden" name="source" value="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" />
+											<input type="hidden" name="sub-type" value="actionbar-follow" />
+											<input type="hidden" id="_wpnonce" name="_wpnonce" value="f32a783848" />											<button type="submit" class="actnbr-button">Sign me up</button>
+										</form>
+										<p class="actnbr-login-nudge">
+											Have a WordPress.com account? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fxenaproject.wordpress.com%2F2026%2F11%2F12%2Fand-the-proof-is-checked-in-lean%2F&#038;signup_flow=account">Log in now.</a>										</p>
+									</div>
+																	</div>
+							</div>
+						</li>
+									<li class="actnbr-ellipsis actnbr-hidden">
+					<button type="button" class="actnbr-more-toggle" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+						<svg class="actnbr-icon actnbr-icon-more-horizontal" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M11 13h2v-2h-2v2zm-6 0h2v-2H5v2zm12-2v2h2v-2h-2z"/></svg>					</button>
+					<div class="actnbr-popover actnbr-menu" role="menu" aria-label="Site options">
+						<div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-sitename" href="https://xenaproject.wordpress.com"><img loading='lazy' alt='' src='https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=50' srcset='https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=50 1x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=75 1.5x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=100 2x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=150 3x, https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=200 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">Xena</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-shortlink" href="https://wp.me/p9bxpM-115"><span class="actnbr-menu__label actnbr-shortlink__text">Copy shortlink</span><span class="actnbr-menu__icon actnbr-shortlink__icon"><svg class="actnbr-icon actnbr-icon-copy" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 4.5h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5ZM3 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm17 3v10.75c0 .69-.56 1.25-1.25 1.25H6v1.5h12.75a2.75 2.75 0 0 0 2.75-2.75V8H20Z"/></svg></span><span class="actnbr-menu__icon actnbr-shortlink__icon-copied"><svg class="actnbr-icon actnbr-icon-check" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg></span></a><a role="menuitem" class="actnbr-menu__item actnbr-reader" href="https://wordpress.com/reader/blogs/135737082/posts/3911"><span class="actnbr-menu__label">View post in Reader</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-subs" href="https://subscribe.wordpress.com/"><span class="actnbr-menu__label">Manage subscriptions</span></a><a role="menuitem" class="actnbr-menu__item actnbr-signup" href="https://wordpress.com/start/"><span class="actnbr-menu__label">Sign up</span></a><a role="menuitem" class="actnbr-menu__item actnbr-login" href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fxenaproject.wordpress.com%2F2026%2F11%2F12%2Fand-the-proof-is-checked-in-lean%2F&#038;signup_flow=account"><span class="actnbr-menu__label">Log in</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item flb-report" href="https://wordpress.com/abuse/?report_url=https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener noreferrer"><span class="actnbr-menu__label">Report this content</span><span class="actnbr-menu__icon"><svg class="actnbr-icon actnbr-icon-external" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"/></svg></span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-fold" href=""><span class="actnbr-menu__label">Collapse this bar</span></a></div>					</div>
+				</li>
+			</ul>
+		</div>
+		<script>
+window.addEventListener( "DOMContentLoaded", function () {
+				var link = document.createElement( "link" );
+				link.href = "\/wp-content\/mu-plugins\/jetpack-plugin\/moon\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.css?ver=53f8c839663979c89a1c";
+				link.rel = "stylesheet";
+				document.head.appendChild( link );
+
+				var script = document.createElement( "script" );
+				script.src = "\/wp-content\/mu-plugins\/jetpack-plugin\/moon\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.js?ver=53f8c839663979c89a1c";
+				document.body.appendChild( script );
+			} );
+</script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/":3911};
+	</script>
+				
+	<script type="text/javascript">
+		(function () {
+			var wpcom_reblog = {
+				source: 'toolbar',
+
+				toggle_reblog_box_flair: function (obj_id, post_id) {
+
+					// Go to site selector. This will redirect to their blog if they only have one.
+					const postEndpoint = `https://wordpress.com/post`;
+
+					// Ideally we would use the permalink here, but fortunately this will be replaced with the 
+					// post permalink in the editor.
+					const originalURL = `${ document.location.href }?page_id=${ post_id }`; 
+					
+					const url =
+						postEndpoint +
+						'?url=' +
+						encodeURIComponent( originalURL ) +
+						'&is_post_share=true' +
+						'&v=5';
+
+					const redirect = function () {
+						if (
+							! window.open( url, '_blank' )
+						) {
+							location.href = url;
+						}
+					};
+
+					if ( /Firefox/.test( navigator.userAgent ) ) {
+						setTimeout( redirect, 0 );
+					} else {
+						redirect();
+					}
+				},
+			};
+
+			window.wpcom_reblog = wpcom_reblog;
+		})();
+	</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/likes/queuehandler.js?m=1793640403i'></script>
+<script data-wp-strategy="defer" defer id="wpcom-marketing-bar-js" src="/wp-content/blog-plugins/marketing-bar/js/marketing-bar.js?m=1793642299i&#038;ver=20261023"></script>
+<script id="comment-like-js-extra">
+var comment_like_text = {"loading":"Loading...","swipeUrl":"https://s0.wp.com/wp-content/mu-plugins/comment-likes/js/lib/swipe.js?m=1382645497i&amp;ver=20131008"};
+//# sourceURL=comment-like-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-includes/js/comment-reply.min.js,/wp-content/mu-plugins/comment-likes/js/comment-likes.js?m=1785939596j'></script>
+<script id="jetpack-comments-js-before">
+window.JetpackComments = {"version":"0.9.4-alpha","styleUrl":"/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/comments.css?m=1794424514i\u0026minify=false\u0026ver=de5591e9e85f5f49bf8b-1794424514","requireNameEmail":true,"mustLogIn":false,"site":{"name":"Xena","iconUrl":"https://xenaproject.wordpress.com/wp-content/uploads/2020/05/cropped-twitchpfc.png?w=64"},"manageSubscriptionsUrl":"https://subscribe.wordpress.com/?site=xenaproject.wordpress.com","tracks":{"platform":"simple"},"strings":{"reply":"Reply","commentLabel":"Comment","replyLabel":"Reply","placeholder":"Write a comment...","replyPlaceholder":"Write a reply...","name":"Name","email":"Email","emailHint":"Address never made public","emailHasAccount":"That email belongs to a WordPress.com account. Log in with WordPress.com to use it, or enter a different email.","website":"Website (optional)","intro":"Enter your name and email to comment.","continueAsGuest":"Continue as a guest","postWithoutSaving":"No, thanks. I just want to post a comment","save":"Save","saveDetails":"Save my name, email, and website in this browser for the next time I comment.","close":"Close","manageSubscriptions":"Manage subscription","mustLogIn":"You must be logged in to post a comment.","logIn":"Log in","logInWithWordPress":"Log in with WordPress.com","logOut":"Log out","change":"Change","editProfile":"Edit profile","addYourName":"Add your name","cancel":"Cancel","signInFailed":"We could not sign you in. Please try again.","tooLong":"This comment is too long to post. Shorten it to send it.","signInRateLimited":"Too many sign-in attempts. Please wait a moment and try again."},"assetsUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/","loaderUrl":"https://s0.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/editor-loader.js?m=1796247899i&amp;minify=false\u0026ver=c85c09b106e05c5961dc","maxLength":65525,"blocks":true,"editorLocale":{"block title\u0004Paragraph":["Paragraph"],"block title\u0004List":["List"],"block title\u0004List Item":["List Item"],"block title\u0004Quote":["Quote"],"block title\u0004Code":["Code"],"block title\u0004Embed":["Embed"],"block title\u0004Image":["Image"]},"editor":{"blockTools":"Block tools","addBlock":"Add block","embedUrl":"https://public-api.wordpress.com/wpcom/v2/sites/135737082/comments/embed","images":true,"imageError":"This image could not be loaded. Check its URL and try again."},"isLoggedIn":false,"avatarUrl":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","commenter":{"author":"","email":"","url":""},"user":null,"identity":{"blogId":135737082,"canSignIn":true,"connect":{"url":"https://public-api.wordpress.com/connect/?comment_identity=1\u0026blog_id=135737082\u0026challenge=Y2OW3LVsWQDCBMeYuYl_kCy-Ukx3Wuuyb43GEny7LDQ\u0026origin=https%3A%2F%2Fxenaproject.wordpress.com\u0026expires=1796435696\u0026signature=5f9ab4d2f774298fda66b68465a864efa0c8abc9c21889dec4825980ba39bff0","expires":1796435696,"challenge":"Y2OW3LVsWQDCBMeYuYl_kCy-Ukx3Wuuyb43GEny7LDQ"},"connectUrl":"https://public-api.wordpress.com/wpcom/v2/sites/135737082/comments/identity/connect","emailUrl":"https://public-api.wordpress.com/wpcom/v2/sites/135737082/comments/identity/email","origin":"https://public-api.wordpress.com","codeField":"jetpack_comment_identity_code","passportField":"jetpack_comment_identity_passport","displayCookie":"jetpack_comment_identity_display","cookieHash":"653166773dc88127bd3afe0b6dfe5ea7","cookiePath":"/","cookieDomain":".wordpress.com","defaultAvatar":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=G","logoutUrl":"/wp-admin/admin-ajax.php","logoutAction":"jetpack_comments_identity_logout"}};(function(){function n(){Array.prototype.forEach.call(document.forms,function(f){var i;if(f.querySelector(".jetpack-comments")&&!f.querySelector('[name="jetpack_comments_form_nonce"]')){i=document.createElement("input");i.type="hidden";i.name="jetpack_comments_form_nonce";i.value="01f2c1f0f0";f.appendChild(i);}});}n();document.addEventListener("DOMContentLoaded",n);})();window.addEventListener("load",function(){Array.prototype.forEach.call(document.querySelectorAll(".jetpack-comments"),function(e){if(!/\bis-(mounted|plain)\b/.test(e.className)){e.className+=" is-plain";}});});
+//# sourceURL=jetpack-comments-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-comments-js" src="/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/comments.js?m=1796247899i&#038;minify=false&#038;ver=de5591e9e85f5f49bf8b-1794424514"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/akismet-3.0/_inc/akismet-frontend.js,/wp-content/mu-plugins/jetpack-plugin/moon/_inc/build/sharedaddy/sharing.min.js?m=1795084184j'></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "twitter" ] = "menubar=1,resizable=1,width=600,height=350";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/","ext":".png","svgUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?m=1794848738i&ver=7.2-RC2-65732"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261205#ver=20261205' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	<script src="//stats.wp.com/w.js?71" defer></script> <script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'135737082','blog_tz':'0','user_lang':'en','blog_lang':'en','user_id':'0'}]);
+		// Prevent sending pageview tracking from WP-Admin pages.
+		_stq.push(['view', {'blog':'135737082','v':'wpcom','tz':'0','user_id':'0','post':'3911','subd':'xenaproject'}]);
+		_stq.push(['extra', {'crypt':'UE5tW3cvZGQ/JUs1UEpSZlVhejB0d25DRnx2OFhsPXhjZXlCL3FyPUJXeUguSlt1TT9GOHg9TF1UNzhUSmxpdnlQfm9tTzVJOG1rb19jc0hOLkRwVmtofnZsQVZ2OWUlVzBYN1o/b3dmUnJUSiZneHxpZ0V8Z3xkJixCdW9xSkgzT1pnUEJZb2tDZ2hhU3VMbTJPbGcsfix5cFF0cVI0az1WTEozc2ZZLHFlL3lRZVd6cTAseDddTUdGcEZ2OHhQP0RhMVIsNl1fczl8JWstL3crU3o0XW9uSFA='}]);
+_stq.push([ 'clickTrackerInit', '135737082', '3911' ]);
+</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
+<meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="Etc/GMT-0" data-custom-props="{&quot;font_type&quot;:&quot;unknown&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/twentyten&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
+		<script defer src="/wp-content/js/bilmur.min.js?i=23&amp;m=202649"></script> 	<div id="marketingbar" class="marketing-bar noskim is-redesign-treatment" data-event-properties="{&quot;is_current_user_blog_owner&quot;:false}" data-cta-redirect="https://public-api.wordpress.com/wpcom/v2/marketing-bar/cta?locale=en"><div class="marketing-bar-text"><span class="marketing-bar-text-long">Create your own website, free on WordPress.com.</span><span class="marketing-bar-text-short">Create your own website.</span></div><a class="marketing-bar-button" href="https://wordpress.com/start/?ref=marketing_bar">Start free</a><a class="marketing-bar-link" tabindex="-1" aria-label="Create your website at WordPress.com" href="https://wordpress.com/start/?ref=marketing_bar"></a></div></body>
+</html>
