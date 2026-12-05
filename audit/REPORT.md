@@ -338,6 +338,8 @@ python3 kb/build_kb.py && python3 kb/validate.py
 
 ## 10. How the harness kept the model honest (for Chapter 5.2)
 
+The agent structure (roles, models, isolation, write permissions, order) is documented in `audit/AGENT_STRUCTURE.md`.
+
 1. **Tool forcing in every brief.** Each agent was told: "Tool forcing: every claim must come from one of these files (cite file + line number, get line numbers with `grep -n`) or a URL in SOURCES.md. Nothing from memory. If a fact is only in a secondary source (status overview, news), say 'secondary only'." The effect is visible in Section 3.3: the agent did **not** accept the convenient sentence that issue #7560 "never affected the original archive". It downgraded it to [EVIDENCE] because only a secondary site says so.
 2. **A missing source becomes a label, not a guess.** The follow-up prompt pointed to `verification/NOTES.md`. The fetch returned `community_NOTES.md 404 14 https://…/verification/NOTES.md`. A tree query (`gh api repos/leanprover-community/riemann-hypothesis/git/trees/40e56bab…?recursive=1`) confirmed the path does not exist, and the file is listed as "not obtainable" instead of being summarised from memory.
 3. **A mechanical check caught the checker.** The first run of `audit/statement_check.py` printed `Local defs in Statements.lean: []` for a file that visibly defines four Props: a missing `re.M` flag. Because the script's output was compared with the file itself, the bug was found, fixed and logged (`audit/LOG.md`) before any verdict used it. After the fix it printed `['RiemannZetaZerosOnLine', 'DirichletLNonvanishingRightOfHalf', 'DirichletLZerosOnLine', 'PrimitiveDirichletLZerosOnLine']`.
