@@ -1,59 +1,61 @@
-# RH Knowledge Base — Anleitung für MCP-Server / RAG-Ingestion
+# RH Knowledge Base — Guide for MCP Server / RAG Ingestion
 
-Diese Wissensbasis ist eine kuratierte, quellenbelegte Sammlung zu **allen ernstzunehmenden Ansätzen, Kriterien, gescheiterten Beweisen und Obstruktionen** rund um die Riemann-Vermutung (RH). Sie ist für die Einbettung in einen Vektor-/MCP-Server optimiert.
+This knowledge base is a curated, source-backed collection on **all serious approaches, criteria, failed proofs and obstructions** around the Riemann Hypothesis (RH). It is optimized for embedding into a vector / MCP server.
 
-## Aufbau
+> **Status note (December 2026):** The RH is proven: Lean 4 proof by Alpöge (20 Nov 2026, https://alpo.ge/remark.pdf), certified for the RH statement by the Lean FRO and Mathlib Initiative (21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; the scope does not include general GRH), shorter editions by Sernau (25 Nov 2026, https://github.com/lsernau/grh-lean, commit `72fead10`). The proof is machine-checked; there is no refereed human-readable proof yet. The documents were written before the proof; frontmatter `status` values (e.g. `open`) record the state of knowledge at the time of writing.
+
+## Structure
 
 ```
-Riemann_Hypothesis_Proof_Approaches.md   # Gesamtüberblick (eine Datei, EN)
+Riemann_Hypothesis_Proof_Approaches.md   # overview (single file, EN)
 docs/
-  00_INDEX.md                            # Inhaltsverzeichnis + Kategorien
-  01..54_*.md                            # je 1 Thema pro Datei (DE), mit YAML-Frontmatter
-README_RAG.md                            # diese Datei
-manifest.json                            # maschinenlesbares Verzeichnis (generiert)
+  00_INDEX.md                            # table of contents + categories
+  01..54_*.md                            # one topic per file (originally DE), with YAML frontmatter
+README_RAG.md                            # this file
+manifest.json                            # machine-readable directory (generated)
 ```
 
-- **55 Dokumente** (00–54). Jedes ist ein eigenständiger, abrufbarer Chunk.
-- Jede Datei hat **YAML-Frontmatter** (id, number, title, category, status, tags, source_file, lang).
-- Jedes Inhaltsdokument folgt demselben Schema: `Metadaten → Zusammenfassung → Mathematischer Kern (Formeln/Sätze/Beweisskizzen) → Bedeutung/Einordnung → Quellen`.
+- **55 documents** (00–54) in the original corpus (the repo now has 79, see `README.md`). Each is a self-contained, retrievable chunk.
+- Each file has **YAML frontmatter** (id, number, title, category, status, tags, source_file, lang).
+- Each content document follows the same schema: `Metadata → Summary → Mathematical core (formulas/theorems/proof sketches) → Significance/placement → Sources`.
 
-## Frontmatter-Felder
+## Frontmatter fields
 
-| Feld | Bedeutung | Werte |
+| Field | Meaning | Values |
 |---|---|---|
-| `status` | Reifegrad | `proven` (bewiesen), `open` (offen), `refuted` (widerlegt/gescheitert), `reference` (Faktenreferenz), `meta` (Methodik/Obstruktion) |
-| `category` | Themengruppe | foundations, partial-results, spectral, analytic, criterion, proven-analogue, generalization, breakthrough, numerical, failed-proof, ai-context, solution-program, obstruction, synthesis, glossary, frontier, heuristic, verification, context, reference, index |
-| `tags` | Stichworte | Liste (z. B. `euler-product`, `GUE`, `weil-positivity`) |
-| `number` | Dateinummer | `00`–`49` |
+| `status` | Maturity | `proven`, `open` (unproven at time of writing), `refuted` (refuted/failed), `reference` (fact reference), `meta` (methodology/obstruction) |
+| `category` | Topic group | foundations, partial-results, spectral, analytic, criterion, proven-analogue, generalization, breakthrough, numerical, failed-proof, ai-context, solution-program, obstruction, synthesis, glossary, frontier, heuristic, verification, context, reference, index |
+| `tags` | Keywords | List (e.g. `euler-product`, `GUE`, `weil-positivity`) |
+| `number` | File number | `00`–`49` |
 
-## Empfohlene Chunking-Strategie
+## Recommended chunking strategy
 
-1. **Pro `##`-Sektion chunken** (nicht pro Datei) — die Dokumente sind mit klaren `##`-Überschriften strukturiert. Ideale Chunk-Größe ist eine Sektion (Zusammenfassung / Mathematischer Kern / Bedeutung / Quellen).
-2. **Frontmatter als Metadaten-Filter** in den Vektorstore übernehmen (status, category, tags) — erlaubt gefilterte Retrieval-Queries, z. B. „nur `status:open` + `category:solution-program`".
-3. **Kontext-Präfix:** Jedem Chunk den `title` + `number` voranstellen (z. B. „[Doc 10 — Connes NCG] …"), damit Embeddings den Kontext behalten.
-4. **Formeln beibehalten:** Code-Blöcke (``` … ```) enthalten die Mathematik — nicht entfernen; sie sind wesentlicher Retrieval-Inhalt.
+1. **Chunk per `##` section** (not per file) — the documents are structured with clear `##` headings. The ideal chunk size is one section (Summary / Mathematical core / Significance / Sources).
+2. **Carry the frontmatter into the vector store as metadata filters** (status, category, tags) — enables filtered retrieval queries, e.g. "only `status:open` + `category:solution-program`".
+3. **Context prefix:** prepend `title` + `number` to every chunk (e.g. "[Doc 10 — Connes NCG] …") so embeddings keep their context.
+4. **Keep formulas:** code blocks (``` … ```) contain the mathematics — do not strip them; they are essential retrieval content.
 
-## Empfohlene Retrieval-Hinweise (System-Prompt für den RH-Assistenten)
+## Recommended retrieval hints (system prompt for the RH assistant)
 
-> Beim Beantworten von RH-Fragen: (a) zuerst `40_glossary_notation.md` für Begriffe; (b) für „könnte das ein Beweis sein?"-Fragen IMMER `35_obstructions_barriers.md` + `43_Epstein_zeta_Selberg_class_rigidity.md` + `41_synthesis_what_a_proof_needs.md` heranziehen und die Anti-Crackpot-Checkliste anwenden; (c) `status:refuted`-Dokumente als Warnbeispiele nutzen; (d) niemals numerische Evidenz als Beweis akzeptieren (siehe Mertens/Skewes in Doc 35).
+> When answering RH questions: (a) first `40_glossary_notation.md` for terminology; (b) for "could this be a proof?" questions ALWAYS consult `35_obstructions_barriers.md` + `43_Epstein_zeta_Selberg_class_rigidity.md` + `41_synthesis_what_a_proof_needs.md` and apply the anti-crackpot checklist; (c) use `status:refuted` documents as cautionary examples; (d) never accept numerical evidence as proof (see Mertens/Skewes in Doc 35); (e) state that the RH is now proven by a machine-checked Lean proof (cite the sources in the status note above) and that no refereed human-readable proof exists yet.
 
-## „Bulletproof"-Kerndokumente (für Beweis-Bewertung)
+## "Bulletproof" core documents (for proof assessment)
 
-- `35_obstructions_barriers.md` — warum naive Ansätze scheitern + Checkliste
-- `43_Epstein_zeta_Selberg_class_rigidity.md` — welche Eigenschaft die kritische Gerade erzwingt (Euler-Produkt!)
-- `46_Voronin_universality.md` — warum „weiche" funktionentheoretische Beweise nicht gehen
-- `41_synthesis_what_a_proof_needs.md` — notwendige Bedingungen + Bewertungsraster
-- `37_formalization_lean_proof_assistants.md` — formale Verifikation als finaler Filter
+- `35_obstructions_barriers.md` — why naive approaches fail + checklist
+- `43_Epstein_zeta_Selberg_class_rigidity.md` — which property forces the critical line (Euler product!)
+- `46_Voronin_universality.md` — why "soft" function-theoretic proofs do not work
+- `41_synthesis_what_a_proof_needs.md` — necessary conditions + assessment grid
+- `37_formalization_lean_proof_assistants.md` — formal verification as the final filter
 
-## Status-Legende für Nutzer
+## Status legend for users
 
-- ✅ `proven` — etablierter Satz (z. B. RH über endlichen Körpern, Hardy, Guth–Maynard-Dichte)
-- ⏳ `open` — aktiver, unbewiesener Ansatz/Kriterium
-- ❌ `refuted` — gescheitert/widerlegt (de Branges, Atiyah, Mertens-Vermutung)
-- 📖 `reference` / 🧭 `meta` — Fakten- bzw. Methodik-/Obstruktionsdokumente
+- ✅ `proven` — established theorem (e.g. RH over finite fields, Hardy, Guth–Maynard density)
+- ⏳ `open` — active, unproven approach/criterion (as of the original writing, before the Nov 2026 proof)
+- ❌ `refuted` — failed/refuted (de Branges, Atiyah, Mertens conjecture)
+- 📖 `reference` / 🧭 `meta` — fact documents and methodology/obstruction documents, respectively
 
-## Aktualisierung
-Die „Live-Front" (`49_live_analytic_frontier.md`) und numerische Schranken (`24`) veralten am schnellsten. Empfehlung: arXiv-Feeds zu *zero-density estimate*, *subconvexity*, *moments of zeta*, *de Bruijn–Newman* periodisch nachziehen. Stand der Sammlung: Juni 2026.
+## Updating
+The "live frontier" (`49_live_analytic_frontier.md`) and numerical bounds (`24`) go stale fastest. Recommendation: periodically pull in arXiv feeds on *zero-density estimate*, *subconvexity*, *moments of zeta*, *de Bruijn–Newman*. State of the collection: June 2026, with the proof status updated in December 2026.
 
-## Lizenz / Herkunft
-Inhalte zusammengetragen via agentischer Web-Recherche aus öffentlichen Quellen (arXiv, AMS, Wikipedia, Universitätsseiten, Clay/AIM). Jede Datei listet ihre Quellen am Ende. Bei den jüngsten Preprints (2024–2026) vor Zitation in formalen Arbeiten Quelle gegenprüfen.
+## License / provenance
+Content gathered via agentic web research from public sources (arXiv, AMS, Wikipedia, university pages, Clay/AIM). Each file lists its sources at the end. For the most recent preprints (2024–2026), cross-check the source before citing in formal work.
