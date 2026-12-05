@@ -1,237 +1,247 @@
 ---
 id: doc-60
 number: 60
-title: "Das Gegenbeispiel-Orakel: Kriterien gegen eine RH-verletzende Funktion testen"
+title: "The Counterexample Oracle: Testing Criteria Against a Function That Violates the RH"
 category: verification
 status: reference
 tags: [davenport-heilbronn, counterexample, oracle, turing-method, numerical, calibration]
 source_file: 60_counterexample_oracle.md
-lang: de
+lang: en
 ---
 
-# Das Gegenbeispiel-Orakel: Kriterien gegen eine RH-verletzende Funktion testen
+# The Counterexample Oracle: Testing Criteria Against a Function That Violates the RH
 
-**Kategorie:** Verifikation / Werkzeug
-**Implementierung:** `kb/counterexample.py` · Protokolle: `kb/research/results/oracle_*.json`
-**Verwandt:** `docs/35` (Obstruktion) · `docs/43` (Epstein/Rigidität) · `docs/57` (abgeleitete Richtungen) · `docs/59` (Invarianten)
+**Category:** Verification / tool
+**Implementation:** `kb/counterexample.py` · logs: `kb/research/results/oracle_*.json`
+**Related:** `docs/35` (obstruction) · `docs/43` (Epstein/rigidity) · `docs/57` (derived directions) · `docs/59` (invariants)
 
-## Die Umkehrung der üblichen Frage
+> **Status note (December 2026):** Written before the proof of the RH (Alpöge, Lean 4,
+> 20 Nov 2026, https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement,
+> 21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/;
+> Sernau's shorter editions, 25 Nov 2026, https://github.com/lsernau/grh-lean). The proof is
+> machine-checked; there is no refereed human-readable proof yet. The oracle's results are
+> numerical facts about ζ and the Davenport–Heilbronn function and are unaffected.
 
-Jedes numerische Experiment dieser Wissensbasis lief bisher auf ζ — einer
-Funktion, bei der die RH vermutlich gilt. Solche Rechnungen bestätigen, was
-man ohnehin glaubt, und sagen **nichts über ihre eigene Trennschärfe**.
+## Inverting the usual question
 
-Das Orakel stellt die Frage um:
+Every numerical experiment of this knowledge base so far ran on ζ — a
+function for which the RH presumably holds. Such computations confirm what
+one believes anyway and say **nothing about their own discriminating power**.
 
-> **Würde mein Kriterium eine Funktion, für die die RH nachweislich FALSCH
-> ist, als RH-konform durchwinken?**
+The oracle turns the question around:
 
-Ein Test, der nie an einem Positivfall kalibriert wurde, hat unbekannte
-Sensitivität. Ein Test, der ζ und die Davenport–Heilbronn-Funktion **nicht
-trennt**, kann prinzipiell kein Bestandteil eines RH-Beweises sein.
+> **Would my criterion wave through, as RH-compliant, a function for which the RH
+> is demonstrably FALSE?**
 
-## Der Testfall
+A test that was never calibrated on a positive case has unknown
+sensitivity. A test that does **not** separate ζ and the Davenport–Heilbronn function
+can in principle not be part of a proof of the RH.
 
-Die Davenport–Heilbronn-Funktion, in der Hurwitz-Form:
+## The test case
+
+The Davenport–Heilbronn function, in Hurwitz form:
 
 ```
-τ    = (√(10 − 2√5) − 2)/(√5 − 1)                          = 0,2840790438…
+τ    = (√(10 − 2√5) − 2)/(√5 − 1)                          = 0.2840790438…
 f(s) = 5^{−s} [ ζ(s,1/5) + τ·ζ(s,2/5) − τ·ζ(s,3/5) − ζ(s,4/5) ]
 ```
 
-Äquivalent: die Dirichlet-Reihe mit mod-5-periodischen Koeffizienten
-a(n) = [0, 1, τ, −τ, −1] an der Stelle n mod 5. Vervollständigt mit dem
-Gamma-Faktor eines ungeraden Charakters mod 5:
+Equivalently: the Dirichlet series with mod-5-periodic coefficients
+a(n) = [0, 1, τ, −τ, −1] at position n mod 5. Completed with the
+gamma factor of an odd character mod 5:
 
 ```
 ξ_f(s) = (5/π)^{(s+1)/2} · Γ((s+1)/2) · f(s),        ξ_f(s) = ξ_f(1 − s)
 ```
 
-Sie besitzt: Funktionalgleichung, analytische Fortsetzung, reelle
-Dirichlet-Koeffizienten, ζ-artiges Wachstum. Sie besitzt **nicht**: ein
-Euler-Produkt. Und sie verletzt die RH.
+It has: a functional equation, analytic continuation, real
+Dirichlet coefficients, ζ-like growth. It does **not** have: an
+Euler product. And it violates the RH.
 
-## Die Testbatterie und was sie misst
+## The test battery and what it measures
 
-**Nur trennende Tests sind informativ.** Ergebnisse aus
-`kb/research/results/oracle_report_T120.json`, reproduzierbar mit
+**Only separating tests are informative.** Results from
+`kb/research/results/oracle_report_T120.json`, reproducible with
 `python3 kb/counterexample.py all -T 120`:
 
-| Test | ζ | Davenport–Heilbronn | trennend? |
+| Test | ζ | Davenport–Heilbronn | separating? |
 |---|---|---|:-:|
-| **T1** Funktionalgleichung ξ(s) = ξ(1−s) | bestanden (Abw. < 2·10⁻²¹) | bestanden (Abw. < 4·10⁻²¹) | **nein** |
-| **T2** Multiplikativität a(mn) = a(m)a(n) | bestanden | **durchgefallen** | **ja** |
-| **T3** Nullstellen abseits der Geraden | keine gefunden | **4 gefunden** | **ja** |
-| **T4** Vorzeichenwechsel-Defizit (Turing) | Defizit **0** | Defizit **4** | **ja** |
-| **T5** Nullstellen mit Re(s) > 1 | keine im Raster | keine im Raster | **nein** |
-| **T6** Nachweisgrenze des Li-Kriteriums | — | n ≈ 3,4 · 10⁵ nötig | Sensitivität |
+| **T1** Functional equation ξ(s) = ξ(1−s) | passed (dev. < 2·10⁻²¹) | passed (dev. < 4·10⁻²¹) | **no** |
+| **T2** Multiplicativity a(mn) = a(m)a(n) | passed | **failed** | **yes** |
+| **T3** Zeros off the line | none found | **4 found** | **yes** |
+| **T4** Sign-change deficit (Turing) | deficit **0** | deficit **4** | **yes** |
+| **T5** Zeros with Re(s) > 1 | none in the grid | none in the grid | **no** |
+| **T6** Detection limit of the Li criterion | — | n ≈ 3.4 · 10⁵ needed | sensitivity |
 
-### T1 — die Funktionalgleichung trennt nicht (und das ist der Punkt)
+### T1 — the functional equation does not separate (and that is the point)
 
-Beide Funktionen erfüllen ξ(s) = ξ(1−s) auf über 20 Dezimalstellen. Die
-Funktionalgleichung ist **kein RH-Indikator**. Genau deshalb ist jeder Beweis,
-der nur Funktionalgleichung, Fortsetzung und Wachstum benutzt, widerlegt,
-bevor man ihn liest (`docs/35`, `docs/56` A6).
+Both functions satisfy ξ(s) = ξ(1−s) to over 20 decimal places. The
+functional equation is **not an RH indicator**. This is exactly why every proof
+that uses only functional equation, continuation and growth is refuted
+before one reads it (`docs/35`, `docs/56` A6).
 
-Dieser Test ist der pädagogisch wichtigste der Batterie, obwohl — nein: *weil*
-— er nichts trennt.
+This test is the pedagogically most important of the battery, although — no:
+*because* — it separates nothing.
 
-### T2 — Multiplikativität trennt
+### T2 — multiplicativity separates
 
 ```
-a(6) = a(1) = 1     aber     a(2)·a(3) = τ·(−τ) = −0,0807…
+a(6) = a(1) = 1     but     a(2)·a(3) = τ·(−τ) = −0.0807…
 ```
 
-Eine einzige Zeile Arithmetik. Das ist die **gesamte** strukturelle Differenz
-zwischen ζ und einer Funktion, für die die RH falsch ist. Jeder Beweisschritt,
-der diese Differenz nicht benutzt, ist wirkungslos.
+A single line of arithmetic. This is the **entire** structural difference
+between ζ and a function for which the RH is false. Every proof step
+that does not use this difference is ineffective.
 
-### T3 — vier Nullstellen abseits der Geraden
+### T3 — four zeros off the line
 
-Verifiziert auf 15 Stellen, Residuum |f(ρ)| < 10⁻²⁹
+Verified to 15 digits, residual |f(ρ)| < 10⁻²⁹
 (`kb/research/results/oracle_offline_zeros.json`):
 
-| Nullstelle | Abstand zur kritischen Geraden |
+| Zero | Distance to the critical line |
 |---|---|
-| 0,808517182456637 + 85,6993484853776 i | 0,3085 |
-| 0,650830080609737 + 114,163342730757 i | 0,1508 |
-| 0,724257694626810 + 176,702461242856 i | 0,2243 |
-| 0,574356050450806 + 166,479305913168 i | 0,0744 |
+| 0.808517182456637 + 85.6993484853776 i | 0.3085 |
+| 0.650830080609737 + 114.163342730757 i | 0.1508 |
+| 0.724257694626810 + 176.702461242856 i | 0.2243 |
+| 0.574356050450806 + 166.479305913168 i | 0.0744 |
 
-Die ersten drei sind mit den Literaturwerten (Balanzario–Sánchez-Ortiz 2007)
-verträglich; die vierte wurde über das Defizit aus T4 gezielt gesucht und
-gefunden (siehe unten). **Die Verletzung ist nicht knapp:** Re bis 0,81 statt
-0,5.
+The first three agree with the literature values (Balanzario–Sánchez-Ortiz 2007);
+the fourth was specifically searched for, and found, via the deficit from T4
+(see below). **The violation is not marginal:** Re up to 0.81 instead of
+0.5.
 
-### T4 — der einzige Test, der die Verletzung selbst findet
+### T4 — the only test that finds the violation itself
 
-Alle anderen Tests bekommen gesagt, wo sie suchen sollen. T4 nicht.
+All other tests are told where to search. T4 is not.
 
-Für **beide** Funktionen ist Z(t) := ξ(1/2 + it) reellwertig (reelle
-Koeffizienten + Funktionalgleichung). Jede Nullstelle **auf** der Geraden
-erzeugt generisch einen Vorzeichenwechsel von Z. Das Argumentprinzip zählt
-dagegen **alle** Nullstellen im Streifen:
+For **both** functions Z(t) := ξ(1/2 + it) is real-valued (real
+coefficients + functional equation). Every zero **on** the line
+generically produces a sign change of Z. The argument principle, by contrast, counts
+**all** zeros in the strip:
 
 ```
-N(T) = (1/π) · Δ arg ξ  entlang  2 → 2+iT → 1/2+iT        (+1 bei Pol)
+N(T) = (1/π) · Δ arg ξ  along  2 → 2+iT → 1/2+iT        (+1 for a pole)
 
-Defizit := N(T) − #{Vorzeichenwechsel von Z auf (0, T]}
+deficit := N(T) − #{sign changes of Z on (0, T]}
 ```
 
-Ein positives Defizit ist ein **Existenznachweis** für Nullstellen abseits der
-Geraden — ohne sie zu lokalisieren. Das ist Turings Idee, und sie ist
-zugleich das Verfahren, das numerische RH-Verifikation überhaupt erst zu einem
-Beweis für endliche Höhen macht (`docs/24`).
+A positive deficit is an **existence proof** for zeros off the
+line — without locating them. This is Turing's idea, and it is
+also the procedure that makes numerical RH verification a
+proof for finite heights in the first place (`docs/24`).
 
-Gemessen:
+Measured:
 
 | | T = 120 | T = 200 |
 |---|---|---|
-| ζ: N(T) / Vorzeichenwechsel / **Defizit** | 38 / 38 / **0** | 79 / 79 / **0** |
-| DH: N(T) / Vorzeichenwechsel / **Defizit** | 68 / 64 / **4** | 130 / 122 / **8** |
+| ζ: N(T) / sign changes / **deficit** | 38 / 38 / **0** | 79 / 79 / **0** |
+| DH: N(T) / sign changes / **deficit** | 68 / 64 / **4** | 130 / 122 / **8** |
 
-**Die Selbstkonsistenz-Probe.** Nullstellen abseits der Geraden treten bei
-reellen Koeffizienten in Paaren ρ, 1−ρ̄ auf — beide in der oberen Halbebene.
-Ein Defizit von 4 bedeutet also **zwei** Paare unterhalb T = 120: bei
-t ≈ 85,70 und t ≈ 114,16. Genau die zwei aus T3. Bei T = 200 steigt das
-Defizit auf 8, also vier Paare. Drei waren bekannt (85,70 · 114,16 · 166,48);
-das vierte wurde **auf Grund des Defizits** gesucht und bei t ≈ 176,70
-gefunden. Zähler und Sucher bestätigen einander unabhängig.
+**The self-consistency check.** Zeros off the line occur for
+real coefficients in pairs ρ, 1−ρ̄ — both in the upper half-plane.
+A deficit of 4 thus means **two** pairs below T = 120: at
+t ≈ 85.70 and t ≈ 114.16. Exactly the two from T3. At T = 200 the
+deficit rises to 8, i.e. four pairs. Three were known (85.70 · 114.16 · 166.48);
+the fourth was searched for **on the basis of the deficit** and found at
+t ≈ 176.70. Counter and searcher confirm each other independently.
 
-**Vorbehalt, ausdrücklich.** Die Vorzeichenwechsel werden mit Schrittweite
-h = 0,1 abgetastet. Ein sehr enges Nullstellenpaar (Lehmer-Paar, `docs/23`)
-kann zwei Vorzeichenwechsel verschlucken und ein Defizit **vortäuschen**. Das
-korrekte Vorgehen ist, h zu halbieren und nachzuprüfen — bei einem echten
-Defizit ändert sich nichts. Für ζ, wo Lehmer-Paare tatsächlich vorkommen, ist
-das der praktisch relevante Fall.
+**Caveat, explicitly.** The sign changes are sampled with step size
+h = 0.1. A very close pair of zeros (Lehmer pair, `docs/23`)
+can swallow two sign changes and **feign** a deficit. The
+correct procedure is to halve h and re-check — for a real
+deficit nothing changes. For ζ, where Lehmer pairs do occur, this is
+the practically relevant case.
 
-### T5 — ein negatives Ergebnis, das nichts beweist
+### T5 — a negative result that proves nothing
 
-Im gerasterten Bereich 1 < Re(s) ≤ 1,2, 0 < Im(s) ≤ 120 findet der Test bei
-**beiden** Funktionen nichts. Für ζ ist das ein **Satz**: das Euler-Produkt
-konvergiert dort und kein Faktor verschwindet. Für DH ist es nur eine
-Reichweitengrenze des Rasters — die Theorie garantiert unendlich viele
-Nullstellen mit Re(s) > 1, sie liegen aber weit oberhalb des abgesuchten
-Bereichs.
+In the gridded region 1 < Re(s) ≤ 1.2, 0 < Im(s) ≤ 120 the test finds nothing for
+**both** functions. For ζ this is a **theorem**: the Euler product
+converges there and no factor vanishes. For DH it is only a
+reach limit of the grid — the theory guarantees infinitely many
+zeros with Re(s) > 1, but they lie far above the searched
+region.
 
-**Identisches Messergebnis, völlig verschiedener Status.** Das ist
-`blk-finite-evidence` in Reinform (`docs/35`, `docs/55`) — und der Grund,
-warum T5 in der Batterie bleibt, obwohl er nichts trennt.
+**Identical measurement result, completely different status.** This is
+`blk-finite-evidence` in its pure form (`docs/35`, `docs/55`) — and the reason
+why T5 stays in the battery although it separates nothing.
 
-### T6 — wie stumpf ein äquivalentes Kriterium sein kann
+### T6 — how blunt an equivalent criterion can be
 
-Der Beitrag einer Nullstelle ρ = β + iγ zum Li-Koeffizienten λ_n enthält
-−(1 − 1/ρ)ⁿ mit
+The contribution of a zero ρ = β + iγ to the Li coefficient λ_n contains
+−(1 − 1/ρ)ⁿ with
 
 ```
 |1 − 1/ρ| = 1 + (1 − 2β)/(2γ²) + O(γ⁻⁴)      >  1   ⟺   β < 1/2
 ```
 
-Eine Nullstelle links der Geraden treibt λ_n also exponentiell nach −∞ — mit
-einer Rate, die **quadratisch mit der Höhe abfällt**. Ergebnis
-(`python3 kb/counterexample.py lisens --func dh`): um die DH-Verletzung bei
-Höhe 85,7 zu sehen, bräuchte man λ_n bis **n ≈ 3,4 · 10⁵**. Umgekehrt schließt
-ein Budget von n ≤ 1000 Nullstellen abseits nur bis γ ≈ 3,6 aus — **nicht
-einmal bis zur ersten ζ-Nullstelle bei 14,13**.
+A zero to the left of the line thus drives λ_n exponentially to −∞ — at
+a rate that **falls off quadratically with height**. Result
+(`python3 kb/counterexample.py lisens --func dh`): to see the DH violation at
+height 85.7 one would need λ_n up to **n ≈ 3.4 · 10⁵**. Conversely, a
+budget of n ≤ 1000 rules out off-line zeros only up to γ ≈ 3.6 — **not
+even up to the first ζ zero at 14.13**.
 
-Vollständige Tabellen und Einordnung: `docs/57`, Eintrag U1.
+Full tables and context: `docs/57`, entry U1.
 
-## Was das Orakel leistet — und was nicht
+## What the oracle does — and what it does not
 
-**Es leistet:**
-- Eine harte, maschinelle Prüfung gegen `blk-euler-blindness` — den einzigen
-  Blocker mit explizitem Gegenbeispiel (`docs/55`, Beob. 7).
-- Kalibrierung: es misst die Trennschärfe eines Kriteriums, statt es zu
-  bestätigen.
-- Einen selbstständigen Verletzungsdetektor (T4), der Nullstellen abseits der
-  Geraden findet, ohne dass man ihm sagt, wo.
+**It does:**
+- A hard, machine-run check against `blk-euler-blindness` — the only
+  blocker with an explicit counterexample (`docs/55`, obs. 7).
+- Calibration: it measures the discriminating power of a criterion instead of
+  confirming it.
+- An independent violation detector (T4) that finds zeros off the
+  line without being told where.
 
-**Es leistet nicht:**
-- Es prüft keine Beweistexte, sondern Kriterien und Verfahren. Ein Argument in
-  Prosa muss ein Mensch (oder ein Modell, das es gelesen hat) auf die Frage
-  „gilt das auch für DH?" abbilden.
-- Es sagt nichts über die anderen elf Blocker. Zirkuläre Positivität, fehlende
-  Geometrie und nicht-kanonische Operatoren erfordern Urteil, nicht Rechnung.
-- Es beweist nichts über ζ. Ein bestandener DH-Test ist eine **notwendige**,
-  keine hinreichende Bedingung.
+**It does not:**
+- It does not check proof texts, but criteria and procedures. An argument in
+  prose has to be mapped by a human (or a model that has read it) onto the question
+  "does this also hold for DH?".
+- It says nothing about the other eleven blockers. Circular positivity, missing
+  geometry and non-canonical operators require judgment, not computation.
+- It proves nothing about ζ. A passed DH test is a **necessary**,
+  not a sufficient condition.
 
-## Reproduktion
+## Reproduction
 
 ```bash
 pip install -r kb/requirements.txt
 
-python3 kb/counterexample.py all -T 120      # ganze Batterie (~2 min)
-python3 kb/counterexample.py fe              # Funktionalgleichung (schnell)
-python3 kb/counterexample.py euler           # Multiplikativität (sofort)
-python3 kb/counterexample.py offline         # Nullstellen abseits (schnell)
-python3 kb/counterexample.py deficit -T 200  # Turing-Defizit (~4 min)
+python3 kb/counterexample.py all -T 120      # whole battery (~2 min)
+python3 kb/counterexample.py fe              # functional equation (fast)
+python3 kb/counterexample.py euler           # multiplicativity (instant)
+python3 kb/counterexample.py offline         # off-line zeros (fast)
+python3 kb/counterexample.py deficit -T 200  # Turing deficit (~4 min)
 python3 kb/counterexample.py lisens --func dh
 ```
 
-MCP-Tool: `counterexample_oracle(test="euler")`. Gespeicherte Protokolle in
+MCP tool: `counterexample_oracle(test="euler")`. Stored logs in
 `kb/research/results/`:
 `oracle_report_T120.json`, `oracle_offline_zeros.json`, `oracle_li_sensitivity.json`.
 
-## Offene Erweiterungen
+## Open extensions
 
-1. **Epstein-Zeta als zweiter Testvektor** (`docs/43`, `docs/59`). Wichtig,
-   weil gegen DH der Einwand „künstliche Linearkombination" erhoben wird — die
-   Epstein-Zeta einer quadratischen Form mit Klassenzahl > 1 ist ein
-   natürliches arithmetisches Objekt und verletzt die RH trotzdem. Die
-   Implementierung erfordert die Chowla–Selberg-Entwicklung
-   (Bessel-K-Funktionen); noch nicht umgesetzt.
-2. **d_N, Robin, Λ als Negativkontrollen** (`docs/57` U1). Für d_N ist wegen
-   der 1/log N-Konvergenz eine noch schlechtere Sensitivität zu erwarten als
-   beim Li-Kriterium.
-3. **Die abgeschnittene Weil-Form gegen DH** (`docs/57` U2) — der
-   folgenreichste offene Punkt: hält die Positivität bei jedem erreichbaren
-   Cutoff auch für DH, liegt die gesamte arithmetische Last im Grenzübergang.
+1. **Epstein zeta as a second test vector** (`docs/43`, `docs/59`). Important,
+   because against DH the objection "artificial linear combination" is raised — the
+   Epstein zeta of a quadratic form with class number > 1 is a
+   natural arithmetic object and violates the RH nonetheless. The
+   implementation requires the Chowla–Selberg expansion
+   (Bessel K functions); not yet implemented.
+2. **d_N, Robin, Λ as negative controls** (`docs/57` U1). For d_N an even worse
+   sensitivity than for the Li criterion is to be expected, because of
+   the 1/log N convergence.
+3. **The truncated Weil form against DH** (`docs/57` U2) — the
+   most consequential open point: if the positivity holds for DH as well at every reachable
+   cutoff, the entire arithmetic burden lies in the passage to the limit.
 
-## Quellen
+## Sources
 - [Zeros of the Davenport–Heilbronn Counterexample — Balanzario & Sánchez-Ortiz, Math. Comp. 76 (2007)](https://www.ams.org/journals/mcom/2007-76-260/S0025-5718-07-01999-0/S0025-5718-07-01999-0.pdf)
 - [On Davenport and Heilbronn-Type of Functions (arXiv 1602.06328)](https://arxiv.org/abs/1602.06328)
 - [On some reasons for doubting the Riemann hypothesis — A. Ivić (arXiv math/0311162)](https://arxiv.org/pdf/math/0311162)
-- Turings Methode zur Nullstellenzählung: dargestellt in `docs/24`; Numerik in diesem Dokument selbst gerechnet (mpmath, 20 Stellen).
+- Turing's method for zero counting: presented in `docs/24`; numerics in this document computed by ourselves (mpmath, 20 digits).
+- [Alpöge, L. (2026), remark](https://alpo.ge/remark.pdf) ·
+  [Lean FRO & Mathlib Initiative (21 Nov 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) ·
+  [Sernau (25 Nov 2026)](https://github.com/lsernau/grh-lean)
 
 ## Verknüpfungen (auto)
 

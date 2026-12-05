@@ -1,71 +1,79 @@
 ---
 id: doc-58
 number: 58
-title: "GAP-Registry & Near-Miss-Bewertung: das eine fehlende Lemma je Ansatz"
+title: "GAP Registry & Near-Miss Assessment: The One Missing Lemma per Approach"
 category: meta
 status: meta
 tags: [gaps, near-miss, missing-lemma, ranking, methodology]
 source_file: 58_gap_registry_near_miss.md
-lang: de
+lang: en
 ---
 
-# GAP-Registry & Near-Miss-Bewertung: das eine fehlende Lemma je Ansatz
+# GAP Registry & Near-Miss Assessment: The One Missing Lemma per Approach
 
-**Kategorie:** Meta / Bewertungsrahmen
-**Datenquelle:** `kb/graph/gaps.json` · Ranking berechnet von `kb/gaps.py`
-**Verwandt:** `docs/55` (Blocker) · `docs/56` (Autopsien) · `docs/59` (Invarianten) · `docs/63` (Experimentwert)
+**Category:** Meta / assessment framework
+**Data source:** `kb/graph/gaps.json` · ranking computed by `kb/gaps.py`
+**Related:** `docs/55` (blockers) · `docs/56` (autopsies) · `docs/59` (invariants) · `docs/63` (experiment value)
 
-## Zweck und Warnung in einem Satz
+> **Status note (December 2026):** Written before the proof of the RH (Alpöge, Lean 4,
+> 20 Nov 2026, https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement,
+> 21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/;
+> Sernau's shorter editions, 25 Nov 2026, https://github.com/lsernau/grh-lean). The proof is
+> machine-checked; there is no refereed human-readable proof yet. The registry records the
+> gaps of the individual approaches as they stood before the proof; it does not claim that
+> any of these gaps was closed by the Lean proof.
 
-Dieses Dokument beantwortet für jeden ernsthaften Ansatz die Frage **„was genau
-fehlt?"** — und zeigt dabei, dass die naheliegende Anschlussfrage **„wer ist am
-nächsten dran?"** in einer Form gestellt werden muss, die fast alle intuitiven
-Antworten umkehrt.
+## Purpose and warning in one sentence
 
-## Warum „Near-Miss" bei der RH eine Falle ist
+This document answers, for every serious approach, the question **"what exactly
+is missing?"** — and shows that the obvious follow-up question **"who is
+closest?"** has to be posed in a form that inverts almost all intuitive
+answers.
 
-Logisch gibt es keine Nähe. Solange kein Beweis existiert, ist der Abstand zur
-RH bei jedem offenen Ansatz **derselbe**: unendlich. Insbesondere:
+## Why "near miss" is a trap for the RH
 
-> **Ein äquivalentes Kriterium kann definitionsgemäß kein Near-Miss sein.**
-> „RH ⟺ X" heißt: X ist exakt so schwer wie die RH. Wer Robins Ungleichung
-> beweist, hat die RH bewiesen — und wer sie nicht beweist, ist um keinen
-> Millimeter näher als vorher.
+Logically there is no closeness. As long as no proof exists (the situation when this
+document was written), the distance to the RH is, for every open approach, **the same**:
+infinite. In particular:
 
-Das ist keine Spitzfindigkeit, sondern der häufigste Bewertungsfehler im Feld.
-Eine wachsende Liste äquivalenter Kriterien (`docs/13`, `docs/14`, `docs/15`,
-`docs/16`, `docs/45`) sieht nach Annäherung aus und ist keine
+> **An equivalent criterion cannot by definition be a near miss.**
+> "RH ⟺ X" means: X is exactly as hard as the RH. Whoever proves Robin's inequality
+> has proved the RH — and whoever does not prove it is not a millimetre
+> closer than before.
+
+This is not hair-splitting but the most frequent assessment error in the field.
+A growing list of equivalent criteria (`docs/13`, `docs/14`, `docs/15`,
+`docs/16`, `docs/45`) looks like approach and is none
 (`blk-equivalence-trap`, `docs/55`).
 
-**Was dann?** Sinnvoll messbar ist nicht Nähe, sondern:
+**What then?** What can sensibly be measured is not closeness but:
 
-> Wie viel **unbedingt bewiesene Struktur** bringt ein Ansatz bereits mit —
-> und gibt es eine Größe, die sich nachweislich in die richtige Richtung
-> bewegt hat?
+> How much **unconditionally proved structure** does an approach already bring —
+> and is there a quantity that has demonstrably moved in the right direction?
 
-Genau das misst der Score unten. Er misst **nicht** Erfolgsaussicht. Der
-Unterschied ist das eigentliche Ergebnis dieses Dokuments (Auswertung 2).
+This is exactly what the score below measures. It does **not** measure prospects of success. The
+difference is the actual result of this document (evaluation 2).
 
-## Die Achsen
+## The axes
 
-| Achse | Frage | Gewicht |
+| Axis | Question | Weight |
 |---|---|---|
-| **A** | Existiert ein *unbedingt bewiesenes* Teilresultat in Richtung des Ziels — nicht bloß eine Äquivalenz? | 3 |
-| **B** | Gibt es eine bewegliche Kennzahl mit dokumentiertem Fortschritt? | 2 |
-| **C** | Läuft eine Folge bewiesener Aussagen auf das Ziel zu — in der *richtigen* Richtung? | 2 |
-| **D** | Ist der fehlende Schritt rechnerisch oder maschinell prüfbar? | 1 |
-| **E** | Steht der Ansatz unter einem Tier-1-Blocker? | −2 |
+| **A** | Is there an *unconditionally proved* partial result in the direction of the goal — not merely an equivalence? | 3 |
+| **B** | Is there a movable quantity with documented progress? | 2 |
+| **C** | Does a sequence of proved statements converge on the goal — in the *right* direction? | 2 |
+| **D** | Is the missing step computationally or mechanically checkable? | 1 |
+| **E** | Does the approach fall under a Tier-1 blocker? | −2 |
 
-Zusätzlich: kann die Methode das Ziel **prinzipiell** erreichen? Falls nein,
-wird der Score auf 3 gedeckelt — ein Ansatz mit strukturell unerreichbarem Ziel
-darf nicht oben stehen, egal wie viel er bewiesen hat.
+In addition: can the method reach the goal **in principle**? If not,
+the score is capped at 3 — an approach whose goal is structurally unreachable
+must not be at the top, no matter how much it has proved.
 
-Alle Achsenwerte stehen **mit Begründung** in `kb/graph/gaps.json`. Der Score
-wird nie von Hand eingetragen, sondern von `kb/gaps.py` berechnet — wer die
-Gewichtung für falsch hält, ändert eine Zeile und bekommt sofort das
-alternative Ranking.
+All axis values appear **with justification** in `kb/graph/gaps.json`. The score
+is never entered by hand but computed by `kb/gaps.py` — whoever considers the
+weighting wrong changes one line and immediately gets the
+alternative ranking.
 
-## Das Ranking
+## The ranking
 
 <!-- GAPS:BEGIN (generiert von kb/gaps.py -- nicht von Hand editieren) -->
 
@@ -94,103 +102,103 @@ alternative Ranking.
 
 <!-- GAPS:END -->
 
-## Auswertung
+## Evaluation
 
-### 1. Die Spitze wird von *Grenzübergangs*-Lücken gebildet, nicht von Äquivalenzen
-Der Durchschnitt nach Lückentyp ist eindeutig: Grenzübergang 6,0 —
-quantitativ 3,8 — Äquivalenz 1,0 — fehlendes Objekt 0,0. Das ist kein Artefakt
-der Gewichtung, sondern spiegelt eine echte Unterscheidung: nur bei
-Grenzübergangs- und Kennzahl-Lücken gibt es überhaupt etwas, das sich bewegen
-*kann*.
+### 1. The top is formed by *limit-passage* gaps, not by equivalences
+The average by gap type is unambiguous: limit passage 6.0 —
+quantitative 3.8 — equivalence 1.0 — missing object 0.0. This is not an artifact
+of the weighting but reflects a real distinction: only for
+limit-passage and quantity gaps is there anything that *can* move at all.
 
-### 2. Der zentrale Befund: Near-Miss und Aussicht sind antikorreliert
+### 2. The central finding: near miss and prospects are anticorrelated
 
-Man vergleiche die beiden Enden der Tabelle:
+Compare the two ends of the table:
 
-| | Score 6 (Spitze) | Score 0 (Ende) |
+| | Score 6 (top) | Score 0 (end) |
 |---|---|---|
-| **Lücken** | Λ ≤ 0 · Jensen-Polynome bei d ~ n · Grenzübergang der Weil-Truncation | Weil-Positivität · kanonischer Operator · Geometrie über Spec(ℤ) |
-| **Charakter** | eine Zahl bzw. eine Gleichmäßigkeitsaussage fehlt | ein **Objekt** fehlt |
-| **Falls gelöst** | RH bewiesen — aber ohne Erklärung, *warum* sie gilt | RH bewiesen **und verstanden**; ganze Gebiete entstehen |
-| **Messbarer Fortschritt seit 1950** | ja (Λ: 1/2 → 0,22; Grad: 3 → 8) | nein — per Konstruktion nicht möglich |
+| **Gaps** | Λ ≤ 0 · Jensen polynomials at d ~ n · limit passage of the Weil truncation | Weil positivity · canonical operator · geometry over Spec(ℤ) |
+| **Character** | a number or a uniformity statement is missing | an **object** is missing |
+| **If solved** | RH proved — but without an explanation of *why* it holds | RH proved **and understood**; whole fields arise |
+| **Measurable progress since 1950** | yes (Λ: 1/2 → 0.22; degree: 3 → 8) | no — not possible by construction |
 
-Die drei Lücken mit Score 0 sind genau die, deren Lösung das Feld verändern
-würde. Sie haben Score 0, **weil ein Objekt entweder existiert oder nicht** —
-es gibt keinen Zwischenzustand, in dem man „halb" eine Kohomologietheorie über
-Spec(ℤ) hätte. Fehlende Objekte erzeugen keine messbaren Zwischenschritte.
+The three gaps with score 0 are exactly those whose solution would change the field.
+They have score 0 **because an object either exists or does not** —
+there is no intermediate state in which one would have "half" a cohomology theory over
+Spec(ℤ). Missing objects produce no measurable intermediate steps.
 
-> **Die Bewertungsskala misst also nicht Erfolgsaussicht, sondern
-> Messbarkeit — und Messbarkeit ist im Wesentlichen dasselbe wie
-> „die Methode ist ausgereizt genug, um Zahlen zu produzieren".**
+> **The assessment scale thus does not measure prospects of success, but
+> measurability — and measurability is essentially the same as
+> "the method is exhausted enough to produce numbers".**
 
-Wer ein Forschungsprogramm nach Near-Miss-Score auswählt, wählt systematisch
-die ausgereizten Methoden und meidet die folgenreichen. Das ist der wichtigste
-praktische Hinweis dieses Dokuments — und der Grund, warum es unmittelbar neben
-`docs/63` (Entscheidungswert von Experimenten) gelesen werden sollte.
+Whoever selects a research program by near-miss score systematically selects
+the exhausted methods and avoids the consequential ones. This is the most important
+practical hint of this document — and the reason why it should be read directly next to
+`docs/63` (decision value of experiments).
 
-### 3. Score 6 heißt nicht „fast fertig"
-Alle drei Spitzenlücken sind, soweit bekannt, **äquivalent zur RH**:
-- Λ ≤ 0 ist äquivalent zur RH.
-- Hyperbolizität aller Jensen-Polynome ist äquivalent zur RH.
-- Der Grenzübergang der abgeschnittenen Weil-Form liefert vermutlich die volle
-  Weil-Positivität und damit die RH.
+### 3. Score 6 does not mean "almost done"
+All three top gaps are, as far as known, **equivalent to the RH**:
+- Λ ≤ 0 is equivalent to the RH.
+- Hyperbolicity of all Jensen polynomials is equivalent to the RH.
+- The limit passage of the truncated Weil form presumably yields the full
+  Weil positivity and thus the RH.
 
-Der Score sagt nur: hier ist bereits unbedingt bewiesene Substanz vorhanden,
-und es gibt eine Größe, die sich bewegt hat. Er sagt **nicht**, dass der letzte
-Schritt klein ist. Bei `doc-29` sagt die Wissensbasis das sogar ausdrücklich:
-die Hermite-Approximation kontrolliert festes d bei n → ∞, gebraucht wird
-d ~ n — **die bewiesene Folge läuft in die falsche Richtung.** Deshalb steht
-dort C = 0 trotz eines gefeierten Resultats.
+The score says only: unconditionally proved substance is already present here,
+and there is a quantity that has moved. It does **not** say that the last
+step is small. For `doc-29` the knowledge base even says so explicitly:
+the Hermite approximation controls fixed d as n → ∞, what is needed is
+d ~ n — **the proved sequence runs in the wrong direction.** That is why
+C = 0 stands there despite a celebrated result.
 
-### 4. Ein Score-0-Eintrag ist der wichtigste der Liste
-`gap-weil-positivity` (`doc-14`) hat Score 0 und ist zugleich die Lücke, auf
-die neun Ansätze zulaufen (`docs/55`, Beobachtung 1). Über 𝔽_q ist genau diese
-Positivität ein **Satz** — geliefert von der Schnittform auf C × C. Über ℤ ist
-sie eine Umformulierung des Ziels. Der gesamte Unterschied zwischen bewiesenem
-und offenem Fall lässt sich an dieser einen Zeile ablesen.
+### 4. A score-0 entry is the most important on the list
+`gap-weil-positivity` (`doc-14`) has score 0 and is at the same time the gap toward which
+nine approaches converge (`docs/55`, observation 1). Over 𝔽_q this very
+positivity is a **theorem** — supplied by the intersection form on C × C. Over ℤ it
+is a reformulation of the goal. The whole difference between the proved
+and the open case can be read off from this one line.
 
-### 5. Zwei Lücken zielen gar nicht auf die RH
-`gap-density-to-lindeloef` (Guth–Maynard) zielt auf Lindelöf,
-`gap-landau-siegel-exclusion` (Zhang) auf die GRH. Beides sind bedeutende
-unbedingte Fortschritte — und beide werden in der Rezeption regelmäßig als
-„Fortschritt bei der Riemann-Vermutung" verkauft. Der Deckel `erreichbar=false`
-ist im Datenmodell genau dafür da, diesen Kategorienfehler sichtbar zu machen.
+### 5. Two gaps do not aim at the RH at all
+`gap-density-to-lindeloef` (Guth–Maynard) aims at Lindelöf,
+`gap-landau-siegel-exclusion` (Zhang) at the GRH. Both are significant
+unconditional advances — and both are regularly sold in reception as
+"progress on the Riemann hypothesis". The cap `erreichbar=false`
+exists in the data model precisely to make this category error visible.
 
-## Lean-Gap-Ledger
+## Lean gap ledger
 
-Die Lücken sind in `kb/lean/RH/Gaps.lean` als Lean-4-Skelette mit `sorry`
-hinterlegt: jede Lücke bekommt eine Signatur, einen Kommentar mit Doku-Bezug
-und ein offenes Beweisziel. Das leistet dreierlei:
+The gaps are recorded in `kb/lean/RH/Gaps.lean` as Lean 4 skeletons with `sorry`:
+each gap gets a signature, a comment with a documentation reference
+and an open proof goal. This does three things:
 
-1. **Präzisionszwang.** Eine Lücke, die sich nicht als Lean-Signatur schreiben
-   lässt, ist nicht präzise genug formuliert. Der Versuch ist der Test.
-2. **Maschinelle Adressierbarkeit.** Ein `sorry` ist eine Adresse, auf die man
-   Arbeit richten kann — für Menschen wie für Beweisassistenten.
-3. **Ehrliche Buchführung.** Die Zahl der `sorry` ist die Zahl der offenen
-   Stellen. Sie kann nur durch Beweisen sinken, nicht durch Umformulieren.
+1. **Forced precision.** A gap that cannot be written as a Lean signature
+   is not formulated precisely enough. The attempt is the test.
+2. **Machine addressability.** A `sorry` is an address onto which work can be
+   directed — for humans as for proof assistants.
+3. **Honest bookkeeping.** The number of `sorry`s is the number of open
+   places. It can only fall by proving, not by reformulating.
 
-Wichtig und ausdrücklich: Diese Skelette sind **Formulierungen, keine
-Beweisfortschritte**. Sie machen die Lücken adressierbar; sie machen sie nicht
-kleiner. Der Status der Lean-Werkzeugkette im Repo steht ehrlich in
+Important and explicit: these skeletons are **formulations, not proof
+progress**. They make the gaps addressable; they do not make them
+smaller. The status of the Lean toolchain in the repo is stated honestly in
 `kb/lean/README.md`.
 
-## Wie man die Registry pflegt
+## How to maintain the registry
 
-- **Neue Lücke:** Eintrag in `kb/graph/gaps.json` mit Achsenwerten **und
-  Begründungsfeldern**; `python3 kb/gaps.py` neu laufen lassen.
-- **Ein Resultat erscheint:** die betroffene Achse ändern, Begründung
-  aktualisieren, `bewiesen`/`fehlt` neu schreiben. Der Score folgt automatisch.
-- **Verboten:** den Score von Hand setzen. Er ist eine Funktion der Daten.
+- **New gap:** entry in `kb/graph/gaps.json` with axis values **and
+  justification fields**; re-run `python3 kb/gaps.py`.
+- **A result appears:** change the affected axis, update the justification,
+  rewrite `bewiesen`/`fehlt` (proved / missing). The score follows automatically.
+- **Forbidden:** setting the score by hand. It is a function of the data.
 
-## Quellen
-Alle Sachaussagen über bewiesene Teilresultate stammen aus den Einzeldokumenten
-und sind dort belegt: `docs/04`, `docs/05`, `docs/13`, `docs/14`, `docs/15`,
+## Sources
+All factual statements about proved partial results come from the individual documents
+and are cited there: `docs/04`, `docs/05`, `docs/13`, `docs/14`, `docs/15`,
 `docs/16`, `docs/22`, `docs/23`, `docs/29`, `docs/30`, `docs/32`, `docs/44`,
-`docs/52`, `docs/53`. Zentrale Primärbelege für die Kennzahlen:
+`docs/52`, `docs/53`. Central primary evidence for the key figures:
 - [Rodgers & Tao, *The de Bruijn–Newman constant is non-negative* (arXiv 1801.05914)](https://arxiv.org/abs/1801.05914)
 - [Polymath15, *Effective approximation of heat flow evolution of the Riemann ξ function* (arXiv 1904.12438)](https://arxiv.org/abs/1904.12438)
 - [Griffin, Ono, Rolen & Zagier, *Jensen polynomials for the Riemann zeta function* (PNAS 116, 2019)](https://www.pnas.org/doi/10.1073/pnas.1902572116)
 - [Guth & Maynard, *New large value estimates for Dirichlet polynomials* (arXiv 2405.20552)](https://arxiv.org/abs/2405.20552)
+- [Alpöge, L. (2026), remark](https://alpo.ge/remark.pdf)
 
 ## Verknüpfungen (auto)
 

@@ -1,39 +1,48 @@
 ---
 id: doc-78
 number: 78
-title: "Vergleichsmatrix der Ansätze: Achsen statt Ranglisten"
+title: "Approach Comparison Matrix: Axes Instead of Rankings"
 category: meta
 status: meta
 tags: [comparison, axes, matrix, selection, approaches]
 source_file: 78_approach_comparison_matrix.md
-lang: de
+lang: en
 ---
 
-# Vergleichsmatrix der Ansätze: Achsen statt Ranglisten
+# Approach Comparison Matrix: Axes Instead of Rankings
 
-**Kategorie:** Meta / Auswahlhilfe
-**Datenquelle:** `kb/graph/approaches.json` (45 Ansätze × 8 Achsen) · Werkzeuge: `python3 kb/compare.py`
-**Verwandt:** `docs/55` (Blocker) · `docs/58` (Near-Miss) · `docs/41` (Leitmotive) · `docs/51` (Kollaboration)
-**Herkunft:** aus PR #5 übernommen; Fehlermodus-Spalte auf die zusammengeführte Taxonomie umgestellt.
+**Category:** Meta / selection aid
+**Data source:** `kb/graph/approaches.json` (45 approaches × 8 axes) · tools: `python3 kb/compare.py`
+**Related:** `docs/55` (blockers) · `docs/58` (near miss) · `docs/41` (leitmotifs) · `docs/51` (collaboration)
+**Origin:** taken over from PR #5; failure-mode column switched to the merged taxonomy.
 
-## Warum Achsen statt Ranglisten?
+> **Status note (December 2026):** Written before the proof of the RH (Alpöge, Lean 4,
+> 20 Nov 2026, https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement,
+> 21 Nov 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/;
+> Sernau's shorter editions, 25 Nov 2026, https://github.com/lsernau/grh-lean). The proof is
+> machine-checked; there is no refereed human-readable proof yet. The axis values (including
+> `status: open`) in the matrix below are the curated assessments at the time of writing and
+> are deliberately not rewritten: they record how each approach stood before the proof and
+> serve as the basis for auditing what the proof does differently.
 
-Eine Rangliste („welcher Ansatz ist der beste?") wäre unehrlich — niemand weiß,
-welcher Weg trägt. Sinnvoll vergleichbar sind Ansätze nur **achsenweise**, und
-genau diese Achsen gehen im Gespräch sonst unter.
+## Why axes instead of rankings?
 
-| Achse | Werte | Warum sie entscheidet |
+A ranking ("which approach is the best?") would be dishonest — nobody knows
+which route carries. Approaches are meaningfully comparable only **axis by axis**, and
+exactly these axes otherwise get lost in conversation.
+
+| Axis | Values | Why it decides |
 |---|---|---|
-| `family` | spektral · analytisch · alg.-geometrisch · probabilistisch · physikalisch · Kriterium · rechnerisch | Bestimmt Werkzeugkasten und Fehlerprofil |
-| `equivalence` | `equivalent` · `conditional` · `partial` · `model` · `none` | **Die wichtigste Achse.** Nur `equivalent` und `conditional` haben überhaupt einen Implikationspfeil zur RH |
-| `euler_product` | `essential` · `partial` · `none` | `none` ⇒ Davenport–Heilbronn erledigt jeden Beweisanspruch (`docs/35`, `docs/60`, `docs/68`) |
-| `positivity` | `proves` · `assumes` · `must-prove` · `n/a` | `assumes` ⇒ zirkulär; `must-prove` markiert die lebenden Fronten (`docs/14`, `docs/71`) |
-| `rigor` | `theorem` · `program` · `model` · `heuristic` · `refuted` | Trennt Bewiesenes von Erhofftem |
-| `evidence` | Stärke der numerischen/strukturellen Evidenz | Evidenz ≠ Beweis — wie stark genau, sagt `docs/65` |
-| `testable` | Wie gut experimentell prüfbar? | Entscheidet, woran man *heute* arbeiten kann (`docs/51`, `docs/63`) |
-| `formalizable` | Lean/mathlib-Chance für Teilresultate | Der einzige halluzinationsfreie Fortschrittspfad (`docs/37`, `docs/54`) |
+| `family` | spectral · analytic · alg.-geometric · probabilistic · physical · criterion · computational | Determines toolbox and failure profile |
+| `equivalence` | `equivalent` · `conditional` · `partial` · `model` · `none` | **The most important axis.** Only `equivalent` and `conditional` have an implication arrow to the RH at all |
+| `euler_product` | `essential` · `partial` · `none` | `none` ⇒ Davenport–Heilbronn disposes of every proof claim (`docs/35`, `docs/60`, `docs/68`) |
+| `positivity` | `proves` · `assumes` · `must-prove` · `n/a` | `assumes` ⇒ circular; `must-prove` marks the living fronts (`docs/14`, `docs/71`) |
+| `rigor` | `theorem` · `program` · `model` · `heuristic` · `refuted` | Separates the proved from the hoped-for |
+| `evidence` | Strength of numerical/structural evidence | Evidence ≠ proof — how strong exactly is stated in `docs/65` |
+| `testable` | How well experimentally checkable? | Decides what one can work on *today* (`docs/51`, `docs/63`) |
+| `formalizable` | Lean/Mathlib chance for partial results | The only hallucination-free path of progress (`docs/37`, `docs/54`) |
 
-## Die Matrix
+## The matrix
 
 <!-- COMPARE-MATRIX:BEGIN (generiert von kb/compare.py --write) -->
 
@@ -87,107 +96,110 @@ genau diese Achsen gehen im Gespräch sonst unter.
 
 <!-- COMPARE-MATRIX:END -->
 
-## Sechs Lesarten
+## Six readings
 
-### 1. Wer hat überhaupt einen Implikationspfeil?
-Nur `equivalence ∈ {equivalent, conditional}`. Alles mit `model` oder `none` ist —
-wie gut auch immer — **kein Beweisweg** (`blk-model-circularity` / `F14`). Das
-betrifft GUE (`docs/06`), Keating–Snaith (`docs/07`), das Hybridprodukt
-(`docs/74`), FHK (`docs/75`), höhere Korrelationen (`docs/76`), Bost–Connes
-(`docs/34`), Lee–Yang (`docs/33`), Möbius-Zufälligkeit (`docs/69`), Langlands
+### 1. Who has an implication arrow at all?
+Only `equivalence ∈ {equivalent, conditional}`. Everything with `model` or `none` is —
+however good — **no route to a proof** (`blk-model-circularity` / `F14`). This
+concerns GUE (`docs/06`), Keating–Snaith (`docs/07`), the hybrid product
+(`docs/74`), FHK (`docs/75`), higher correlations (`docs/76`), Bost–Connes
+(`docs/34`), Lee–Yang (`docs/33`), Möbius randomness (`docs/69`), Langlands
 (`docs/70`), Tate (`docs/73`), Voronin (`docs/46`).
 
 ```bash
 python3 kb/compare.py list equivalence=conditional
 ```
 
-### 2. Wer benutzt das Euler-Produkt nicht?
+### 2. Who does not use the Euler product?
 `euler_product = none`: Berry–Keating (`docs/08`), Bender–Brody–Müller
 (`docs/09`), de Branges (`docs/20`), Turán (`docs/67`), Bagchi (`docs/77`).
-**Vier davon sind widerlegt oder selbstbezüglich** — die Achse ist damit
-empirisch die trennschärfste des ganzen Datensatzes. Genau das ist die These,
-die `docs/60` maschinell prüfbar macht.
+**Four of them are refuted or self-referential** — the axis is thereby
+empirically the most discriminating of the whole data set. This is exactly the thesis
+that `docs/60` makes machine-checkable.
 
-### 3. Wo sitzt die Positivität?
-- `proves` — Weil/Deligne (`docs/18`), Selberg (`docs/19`), Standardvermutungen
-  (`docs/71`), Arakelov (`docs/72`): **dort ist bekannt, woher das Vorzeichen
-  kommt** (Schnittform, Hodge-Index).
+### 3. Where does the positivity sit?
+- `proves` — Weil/Deligne (`docs/18`), Selberg (`docs/19`), standard conjectures
+  (`docs/71`), Arakelov (`docs/72`): **there it is known where the sign
+  comes from** (intersection form, Hodge index).
 - `must-prove` — Connes (`docs/10`, `docs/52`), Deninger (`docs/31`), 𝔽₁
   (`docs/30`), Li/Weil (`docs/14`), Jensen–Pólya (`docs/29`), Hilbert–Pólya
-  (`docs/05`): **die lebenden Fronten**.
-- `assumes` — de Branges (`docs/20`), BBM (`docs/09`): **zirkulär, deshalb
-  gescheitert** (Autopsien A1 und A4 in `docs/56`).
+  (`docs/05`): **the living fronts**.
+- `assumes` — de Branges (`docs/20`), BBM (`docs/09`): **circular, therefore
+  failed** (autopsies A1 and A4 in `docs/56`).
 
-### 4. Was ist heute tatsächlich bearbeitbar?
-`testable = high` **und** `equivalence ≠ none`: d_N (`docs/13`), Li-Koeffizienten
-(`docs/14`), Robin (`docs/15`), de-Bruijn–Newman (`docs/23`), Jensen–Pólya
-(`docs/29`), abgeschnittene Weil-Form (`docs/52`), Speiser (`docs/66`), Turáns
-Partialsummen als Lehrbeispiel (`docs/67`).
+### 4. What is actually workable today?
+`testable = high` **and** `equivalence ≠ none`: d_N (`docs/13`), Li coefficients
+(`docs/14`), Robin (`docs/15`), de Bruijn–Newman (`docs/23`), Jensen–Pólya
+(`docs/29`), truncated Weil form (`docs/52`), Speiser (`docs/66`), Turán's
+partial sums as a teaching example (`docs/67`).
 
-> **Einschränkung aus `docs/65`:** „bearbeitbar" heißt *rechenbar*, nicht
-> *aussagekräftig*. Für d_N, Robin und die Li-Koeffizienten ist inzwischen
-> gemessen, dass die Rechnung als RH-Evidenz nichts trägt. Diese Spalte ist
-> eine Projektliste, keine Erkenntnisliste — und `docs/63` sagt, welches
-> Projekt sich lohnt.
+> **Restriction from `docs/65`:** "workable" means *computable*, not
+> *meaningful*. For d_N, Robin and the Li coefficients it has meanwhile been
+> measured that the computation carries nothing as RH evidence. This column is
+> a project list, not a list of insights — and `docs/63` says which
+> project is worthwhile.
 
-### 5. Was ist formalisierbar?
+### 5. What is formalizable?
 `formalizable = high`: Hardy (`docs/03`), Robin (`docs/15`), Speiser
-(`docs/66`), Lean-Infrastruktur (`docs/37`). Kandidaten für verifizierte,
-publizierbare Teilergebnisse — und die einzige Achse, auf der sich `docs/64`
-(Trust-Tier T0) überhaupt bewegen lässt.
+(`docs/66`), Lean infrastructure (`docs/37`). Candidates for verified,
+publishable partial results — and the only axis on which `docs/64`
+(trust tier T0) can move at all.
 
-### 6. Wer scheitert am gleichen Punkt?
-Die Fehlermodus-Spalte ist der eigentliche Verknüpfungsschlüssel:
+### 6. Who fails at the same point?
+The failure-mode column is the actual linking key:
 
 ```bash
-python3 kb/compare.py bridge doc-52 doc-67   # F9  beide hängen am Grenzübergang
-python3 kb/compare.py bridge doc-10 doc-31   # F2+F10  beide brauchen dieselbe Geometrie
-python3 kb/compare.py bridge doc-13 doc-15   # F11 beide sind Äquivalenzen ohne neuen Zugriff
-python3 kb/compare.py bridge doc-06 doc-74   # F14 beide sind Modelle, nicht Beweiswege
+python3 kb/compare.py bridge doc-52 doc-67   # F9  both hang on the limit passage
+python3 kb/compare.py bridge doc-10 doc-31   # F2+F10  both need the same geometry
+python3 kb/compare.py bridge doc-13 doc-15   # F11 both are equivalences without new leverage
+python3 kb/compare.py bridge doc-06 doc-74   # F14 both are models, not routes to a proof
 ```
 
-Vollständige Auswertung: `docs/55`.
+Full evaluation: `docs/55`.
 
-## Drei Cluster
+## Three clusters
 
-1. **Positivitäts-Cluster** — `docs/10`, `14`, `20`, `29`, `30`, `31`, `52`,
-   `71`, `72`. Alle brauchen dieselbe Aussage, in verschiedenen Sprachen. Ein
-   Beweis der Weil-Positivität schlösse mehrere Programme gleichzeitig ab.
-   **Der größte Hebel im gesamten Feld.**
-2. **Modell-Cluster** — `docs/06`, `07`, `39`, `53`, `74`, `75`, `76`.
-   Hervorragende Vorhersagekraft, kein Implikationspfeil. Wert: Konsistenztests
-   und Falsifikationsversuche (`docs/61`).
-3. **Kriterien-Cluster** — `docs/13`, `14`, `15`, `16`, `29`, `44`, `45`, `66`,
-   `77`. Bewiesene Äquivalenzen. Wert: Numerik und Formalisierung. **Nur
-   Speiser (`docs/66`) hat historisch echten Fortschritt erzeugt** — er ist die
-   Maschine hinter Levinsons Anteilsresultat.
+1. **Positivity cluster** — `docs/10`, `14`, `20`, `29`, `30`, `31`, `52`,
+   `71`, `72`. All need the same statement, in different languages. A
+   proof of Weil positivity would close several programs at once.
+   **The greatest lever in the entire field.**
+2. **Model cluster** — `docs/06`, `07`, `39`, `53`, `74`, `75`, `76`.
+   Excellent predictive power, no implication arrow. Value: consistency tests
+   and falsification attempts (`docs/61`).
+3. **Criteria cluster** — `docs/13`, `14`, `15`, `16`, `29`, `44`, `45`, `66`,
+   `77`. Proved equivalences. Value: numerics and formalization. **Only
+   Speiser (`docs/66`) has historically produced real progress** — he is the
+   machine behind Levinson's proportion result.
 
-### Eine unabhängige Bestätigung
-Cluster 1 wurde hier aus den Achsenwerten von `approaches.json` abgelesen.
-`docs/55` kommt über einen völlig anderen Weg — die Blocker-Zuordnung — zu
-demselben Ergebnis: neun Ansätze hängen an `blk-positivity-circular`, und
-`docs/58` gibt der zugehörigen Lücke `gap-weil-positivity` den niedrigsten
-Near-Miss-Score bei zugleich größter Tragweite.
+### An independent confirmation
+Cluster 1 was read off here from the axis values of `approaches.json`.
+`docs/55` arrives at the same result by a completely different route — the blocker
+assignment: nine approaches hang on `blk-positivity-circular`, and
+`docs/58` gives the associated gap `gap-weil-positivity` the lowest
+near-miss score with at the same time the greatest significance.
 
-**Zwei unabhängig erstellte Datensätze, zwei verschiedene Methoden, dasselbe
-Ergebnis.** Das ist der stärkste Hinweis dieser Wissensbasis darauf, dass die
-Positivitätsfrage tatsächlich der Engpass ist — und kein Artefakt einer
-bestimmten Klassifikation.
+**Two independently created data sets, two different methods, the same
+result.** This is the strongest indication of this knowledge base that the
+positivity question really is the bottleneck — and not an artifact of a
+particular classification.
 
-## Grenzen
+## Limits
 
-Die Achsenwerte sind **kuratierte Einschätzungen, keine Sätze.** Sie fassen
-zusammen, wie die Literatur den jeweiligen Stand beschreibt. Wer einen Wert für
-falsch hält, ändert ihn in `kb/graph/approaches.json` und begründet es dort —
-die Dokumente aktualisieren sich dann automatisch.
+The axis values are **curated assessments, not theorems.** They summarize
+how the literature describes the respective state. Whoever considers a value
+wrong changes it in `kb/graph/approaches.json` and justifies it there —
+the documents then update automatically.
 
-Nach `docs/64` sind diese Einschätzungen als `T1`–`T3` einzustufen, je nach
-zugrunde liegender Arbeit — die Achsenwerte selbst tragen **keine** eigene
-Verifikationsstufe. Sie sind Navigation, nicht Aussage.
+According to `docs/64` these assessments are to be classified as `T1`–`T3`, depending on the
+underlying work — the axis values themselves carry **no** verification tier of
+their own. They are navigation, not statement.
 
-## Quellen
-Keine eigenen mathematischen Behauptungen. Alle Achsenwerte fassen die in
-`docs/01`–`docs/77` belegten Aussagen zusammen; Belege stehen jeweils dort.
+## Sources
+No mathematical claims of their own. All axis values summarize the statements documented in
+`docs/01`–`docs/77`; the evidence is cited there in each case.
+Proof status: [Alpöge (2026)](https://alpo.ge/remark.pdf) ·
+[Lean FRO & Mathlib Initiative (21 Nov 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) ·
+[Sernau (25 Nov 2026)](https://github.com/lsernau/grh-lean).
 
 ## Verknüpfungen (auto)
 
