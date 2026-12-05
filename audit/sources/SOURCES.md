@@ -83,3 +83,36 @@ All files fetched on 2026-12-05 (UTC) unless noted. SHA-256 of the file as store
 |---|---|
 | https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md | HTTP 404; no `verification/` path exists on `main` or at commit 40e56bab (checked via GitHub tree API) |
 | Alpöge's original 14 archives / 61 GB export | not downloaded on purpose (follow-up prompt §1) |
+
+## Added by Statement agent
+
+Fetched 2026-12-05 (UTC). Every URL below was linked from an existing source (noted in "linked from"); GitHub JSON via `gh api` (REST v3). `setup.sh` from the tarball was not executed (exec bit removed).
+
+| File | SHA-256 | URL | Linked from |
+|---|---|---|---|
+| `external/gh_community_issue_7560.json` | `e025930bccd0ae27a08e8fa2db61159feb50777be4e0539628600cbaeefe34a1` | https://github.com/leanprover-community/riemann-hypothesis/issues/7560 (API: repos/leanprover-community/riemann-hypothesis/issues/7560) | status_overview.html |
+| `external/gh_community_issue_7560_comments.json` | `918d5eff08b2591ff4926bc3300defa856a32931dfbe5e2d2e96eb6353d69d3c` | API: repos/leanprover-community/riemann-hypothesis/issues/7560/comments | status_overview.html |
+| `external/gh_community_pr_8358.json` | `da3179a8bf29333a9e465f2aa98d6202bb9c66e8dcb78b60939489f0bd7825df` | https://github.com/leanprover-community/riemann-hypothesis/pull/8358 (API: repos/leanprover-community/riemann-hypothesis/pulls/8358) | status_overview.html |
+| `external/gh_community_pr_8358_comments.json` | `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` | API: repos/leanprover-community/riemann-hypothesis/issues/8358/comments (empty list) | status_overview.html |
+| `external/gh_community_commit_40e56bab.json` | `70e0dbd67d7007c73e9db3e2ec2640222c9ecb7f7a98f6548b197a814f46f126` | API: repos/leanprover-community/riemann-hypothesis/commits/40e56bab026552e089d7afcfeff08d2defb9c005 | commit already in SOURCES.md URLs |
+| `external/community_lean-toolchain_main_2026-12-05` | `f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7` | API: repos/leanprover-community/riemann-hypothesis/contents/lean-toolchain (main, 2026-12-05) | community repo (SOURCES.md) |
+| `external/clay_riemann_hypothesis.html` | `37b33f5f61349b59a0b384f7e290fae5dfd2cbf4d3c60f7683f5c37e7383a5d4` | https://www.claymath.org/millennium/riemann-hypothesis/ | status_overview.html |
+| `external/clay_riemann_hypothesis.txt` | `1ed527566517e595723a2ff812202d4c218748e8838f57c3a6610bab27504e4c` | text extracted from the .html above (regex tag strip) | — |
+| `external/schoenfeld_0e52d7b1_Challenge.lean` | `95a6dfa6d556fb0ce295378e64ac1b925e451d911108ab9a9b433921ae164f29` | https://raw.githubusercontent.com/AndrewVSutherland/schoenfeld-rh-lean/0e52d7b1a83fb548f6395546828a923a2e3d9627/Challenge.lean | sutherland_shortgrh.html (repo link + commit 0e52d7b1) |
+| `external/schoenfeld_0e52d7b1_Solution.lean` | `2393847390cc2b367449033d7c2a141a3ea36654969ccf3531e16c691cf148a7` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/Solution.lean | same |
+| `external/schoenfeld_0e52d7b1_SchoenfeldRH_Main.lean` | `012f1d6a6ebb73652256303d811f756e940dc214da7ab47e7782125ab91d1a90` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/SchoenfeldRH/Main.lean | same |
+| `external/schoenfeld_0e52d7b1_comparator.json` | `aaa21cc4e092d0469a227bb10a8317d4cb40d3d50e421d4e58225d15acdcfe69` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/comparator.json | same |
+| `external/schoenfeld_0e52d7b1_README.md` | `81c1b0b0b0f9fa5e584eb170b5017ab1cedd670613000a33799a6e09c76b2f55` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/README.md | same |
+| `external/schoenfeld_0e52d7b1_lean-toolchain` | `ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/lean-toolchain | same |
+| `external/schoenfeld_0e52d7b1_lake-manifest.json` | `1a43a3f9f1d3ff06103ed5868bd7c61280e0ae87ec4f44a7aeb0af6d954602f1` | …/0e52d7b1a83fb548f6395546828a923a2e3d9627/lake-manifest.json | same |
+| `external/schoenfeld_bound_tar/schoenfeld-bound.tar.gz` | `0c1fcdea71d15fa40abfadda964e654eddb1961596f095335314a14cb1d62ee6` | https://math.mit.edu/~drew/shortgrh/schoenfeld-bound.tar.gz | sutherland_shortgrh.html (relative link) |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/BoundChallenge.lean` | `be7431d24510e0cb4140c385d2c348584af7d34d19b52a8d9db4b6c4402eb306` | extracted from the tarball | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/BoundSolution.lean` | `ace2b885a12bc4b37bbbdfc3bd6bb0979643203a47553867f057d97308eff5ed` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/README.md` | `28a24fc1fb827088067687d226bbe40287a990099b9412bd5fd16ac14e4b67e4` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/comparator.json` | `ef72e4a79bce9b77504f7b4642ff219313f498022cfd80118eb404360dcb9e26` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/lake-manifest.json` | `ecd7762260248099eee84c52305f7d75d60207242f8bef4af5c59e20f197f700` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/lakefile.toml` | `4326dfe2832b72ba75ef992f94f7c57832d7c1f9ce720e2686f8e5dc04f07832` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/lean-toolchain` | `ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c` | extracted | — |
+| `external/schoenfeld_bound_tar/schoenfeld-bound/setup.sh` | `3ac3deac4f61c6004be7a677a7b5c5ddfbb76bcf1dc1e9695d2dc99893519d9b` | extracted (not executed) | — |
+
+Not fetched: the Zulip thread linked from the joint statement (leanprover.zulipchat.com …/with/642477265), the Sutherland/Rubinstein log files, and Mathlib's RiemannZeta.lean at 56a00585 (no link to it appears in the sources).
