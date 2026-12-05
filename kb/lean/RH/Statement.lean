@@ -1,23 +1,23 @@
 /-
-Statement.lean — Formale Aussage der Riemann-Vermutung (benötigt mathlib).
-Baut erst nach `lake build` mit verfügbarem mathlib-Cache.
+Statement.lean — formal statement of the Riemann Hypothesis (needs Mathlib).
+Builds only after `lake build` with the Mathlib cache available.
 
-Strategie für echten Fortschritt (mit Professor):
-  1. Diese Aussage als `sorry` formalisieren (steht).
-  2. Ein ZUR RH ÄQUIVALENTES Kriterium formalisieren (z. B. Λ ≤ 0, docs/23;
-     oder Li-Positivität, docs/14) und die Äquivalenz beweisen.
-  3. Bewiesene Teilresultate (Hardy docs/03, de-Bruijn–Newman Λ≥0 docs/23) formal nachziehen.
+Status (December 2026): proven. The proof (Alpöge, with Claude, released 20 Nov 2026) is a
+separate Lean library; its main theorem is
+
+  theorem riemannHypothesis : RiemannHypothesis
+
+in leanprover-community/riemann-hypothesis, src/Main.lean at commit
+40e56bab026552e089d7afcfeff08d2defb9c005, certified by the Lean FRO and the Mathlib Initiative
+on 21 Nov 2026 (https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+It is not reproduced here; see audit/REPORT.md.
+
+This file only shows Mathlib's own definition, which that theorem proves. Mathlib commit
+0df444a360eaa60ab8c11dca51a86af692955474, Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185-186:
+
+  def RiemannHypothesis : Prop :=
+    ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2
 -/
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
-open Complex
-
-/-- Riemann-Vermutung: jede Nullstelle von ζ ist trivial (negative gerade ganze Zahl)
-    oder liegt auf der kritischen Geraden Re(s) = 1/2. -/
-theorem riemann_hypothesis :
-    ∀ s : ℂ, riemannZeta s = 0 →
-      s.re = 1 / 2 ∨ ∃ n : ℕ, s = -2 * (n + 1) := by
-  sorry  -- OFFEN (Millennium-Problem). Siehe docs/41 für die Beweis-Leitmotive.
-
-/-- Äquivalente Formulierung über die vervollständigte ξ-Funktion (Skizze/Platzhalter). -/
--- theorem rh_via_xi : (∀ s, riemannXi s = 0 → s.re = 1/2) ↔ riemann_hypothesis := …
+#print RiemannHypothesis
