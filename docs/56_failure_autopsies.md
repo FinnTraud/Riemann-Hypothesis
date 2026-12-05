@@ -1,282 +1,285 @@
 ---
 id: doc-56
 number: 56
-title: "Fehler-Autopsien: die exakte Bruchstelle je gescheitertem Ansatz"
+title: "Failure Autopsies: The Exact Break Point of Each Failed Approach"
 category: meta
 status: meta
 tags: [autopsy, failed-proofs, error-analysis, de-branges, atiyah, bbm, forensics]
 source_file: 56_failure_autopsies.md
-lang: de
+lang: en
 ---
 
-# Fehler-Autopsien: die exakte Bruchstelle je gescheitertem Ansatz
+# Failure Autopsies: The Exact Break Point of Each Failed Approach
 
-**Kategorie:** Meta / Forensik
-**Typ:** Schrittgenaue Fehleranalyse
-**Status:** Auswertung bestehender Dokumente; keine neuen mathematischen Behauptungen
-**Verwandt:** `docs/55` (Blocker-Taxonomie) · `docs/35` (Obstruktionen) · `docs/25`, `docs/26`, `docs/27`, `docs/20`, `docs/09`
+**Category:** Meta / forensics
+**Type:** Step-by-step error analysis
+**Status:** Evaluation of existing documents; no new mathematical claims
+**Related:** `docs/55` (blocker taxonomy) · `docs/35` (obstructions) · `docs/25`, `docs/26`, `docs/27`, `docs/20`, `docs/09`
 
-## Zweck
+> **Status note (December 2026):** Written before the proof of the RH (Alpöge, 20 Nov 2026,
+> https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement, 21 Nov 2026,
+> https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; Sernau's shorter
+> editions, 25 Nov 2026, https://github.com/lsernau/grh-lean). The proof is machine-checked;
+> no refereed human-readable proof exists yet. The autopsies below remain valid as analyses
+> of why these particular attempts failed.
 
-„Der Beweis war fehlerhaft" ist keine Information. Nützlich wird ein
-Fehlversuch erst, wenn man **die eine Zeile benennen kann, an der er bricht**,
-und daraus ableitet, welche Klasse künftiger Versuche an derselben Zeile
-brechen wird.
+## Purpose
 
-Dieses Dokument leistet das in einheitlichem Schema. Jede Autopsie hat fünf
-Felder:
+"The proof was flawed" is not information. A failed attempt only becomes useful
+when one can **name the one line at which it breaks**, and derive from it which class
+of future attempts will break at the same line.
 
-1. **Behauptung** — was sollte bewiesen werden
-2. **Der Beweisgang bis zur Bruchstelle** — was tatsächlich funktioniert
-3. **Die Bruchstelle** — der erste Schritt, der nicht trägt (so präzise wie möglich)
-4. **Was wahr sein müsste** — die Aussage, die den Beweis reparieren würde
-5. **Übertragbare Lehre** — welche künftigen Versuche derselbe Fehler trifft
+This document does that in a uniform schema. Each autopsy has five
+fields:
 
-## Drei Sorten von Misserfolg — nicht dieselbe Sache
+1. **Claim** — what was supposed to be proved
+2. **The proof path up to the break point** — what actually works
+3. **The break point** — the first step that does not hold (as precisely as possible)
+4. **What would have to be true** — the statement that would repair the proof
+5. **Transferable lesson** — which future attempts the same error hits
 
-Die Wissensbasis führt `status: refuted` als eine Kategorie. Forensisch sind
-es drei grundverschiedene Zustände:
+## Three kinds of failure — not the same thing
 
-| Zustand | Bedeutung | Beispiele |
+The knowledge base lists `status: refuted` as one category. Forensically there are
+three fundamentally different states:
+
+| State | Meaning | Examples |
 |---|---|---|
-| **Widerlegt** | Es existiert ein Gegenbeispiel oder ein Beweis der Negation des Kernschritts | de Branges (Conrey–Li), Atiyah (Liouville) |
-| **Nicht tragfähig** | Der Beweisgang enthält eine Lücke, die niemand schließen konnte; kein Gegenbeispiel | Bender–Brody–Müller, Berry–Keating |
-| **Nicht prüfbar** | Es gibt kein Artefakt, das man widerlegen *könnte* | Nash 1959 |
+| **Refuted** | A counterexample exists, or a proof of the negation of the core step | de Branges (Conrey–Li), Atiyah (Liouville) |
+| **Not viable** | The proof path contains a gap that nobody could close; no counterexample | Bender–Brody–Müller, Berry–Keating |
+| **Not checkable** | There is no artifact that one *could* refute | Nash 1959 |
 
-Nur der erste Zustand ist endgültig. Der zweite ist offene Forschung mit
-schlechter Presse. Der dritte ist gar keine mathematische Aussage. Diese
-Unterscheidung wird in der Rezeption fast durchgehend eingeebnet — und sie ist
-der Grund, warum `docs/58` Ansätze im Zustand „nicht tragfähig" ganz anders
-bewertet als solche im Zustand „widerlegt".
-
----
-
-## A1 · Louis de Branges — die vollständigste Autopsie
-
-**Blocker:** `blk-positivity-circular`, `blk-unverifiable` · **Quelle:** `docs/20` · **Zustand:** widerlegt (in der vorgeschlagenen Form)
-
-**Behauptung.** Die Theorie der Hilberträume ganzer Funktionen H(E) liefert
-für den zur ζ-Funktion gehörigen Raum eine Positivitätsbedingung, aus der die
-RH folgt.
-
-**Der Beweisgang bis zur Bruchstelle.** Bis weit hinein korrekt und
-eigenständig wertvoll: Hermite–Biehler-Funktionen E, der reproduzierende Kern
-K(w,z), die Strukturtheorie geschachtelter Räume H(E_a), die Phasenfunktion φ
-mit φ′ > 0. Das ist echte, akzeptierte Mathematik.
-
-**Die Bruchstelle.** Der Schritt von der *allgemeinen* Strukturtheorie zur
-*konkreten* Anwendung auf ζ. De Branges benötigt, dass eine bestimmte, dem
-ζ-Raum zugeordnete Funktion positiv definit ist. **Conrey–Li (2000) zeigten,
-dass sie es nicht ist** — sie nimmt negative Werte an. Damit ist die
-hinreichende Bedingung in der vorgeschlagenen Form für ζ nicht erfüllbar; der
-Beweis bricht nicht an einer Schlamperei, sondern an einer *falschen
-Tatsachenbehauptung über ζ*.
-
-**Was wahr sein müsste.** Eine Gewichtsfunktion W, die (a) in der größeren
-Halbebene nullstellenfrei ist und (b) den ζ-Raum erzeugt. Conrey–Li zeigen:
-beide Forderungen sind zusammen nicht erfüllbar in der vorgeschlagenen Form.
-
-**Übertragbare Lehre — die wichtigste des ganzen Dokuments.**
-De Branges hat den Fehler nach 2000 nicht korrigiert, sondern die Konstruktion
-wiederholt umgebaut (2004, 2009, 2014, 2017). Damit wanderte der Fall vom
-Zustand „widerlegt" in den Zustand „nicht prüfbar": die Community stellte die
-Nachprüfung ein. **Ein widerlegter Beweis, der revidiert statt zurückgezogen
-wird, verliert seinen Status als mathematisches Objekt.** Genau dieser
-Mechanismus — nicht der ursprüngliche Fehler — ist es, was den Fall
-aussichtslos macht.
+Only the first state is final. The second is open research with bad press. The
+third is not a mathematical statement at all. This distinction is almost
+consistently flattened in reception — and it is the reason why `docs/58` rates
+approaches in the state "not viable" quite differently from those in the state "refuted".
 
 ---
 
-## A2 · Michael Atiyah 2018 — Widerspruch zu einem Standardsatz
+## A1 · Louis de Branges — the most complete autopsy
 
-**Blocker:** `blk-euler-blindness`, `blk-unverifiable` · **Quelle:** `docs/25` · **Zustand:** widerlegt
+**Blocker:** `blk-positivity-circular`, `blk-unverifiable` · **Source:** `docs/20` · **State:** refuted (in the proposed form)
 
-**Behauptung.** Eine „Todd-Funktion" T, konstruiert als Limes von Polynomen,
-erlaubt einen Widerspruchsbeweis: eine Nullstelle abseits der Geraden führt
-über T auf F ≡ 0 und damit auf einen Widerspruch.
+**Claim.** The theory of Hilbert spaces of entire functions H(E) yields, for the
+space belonging to the ζ-function, a positivity condition from which the
+RH follows.
 
-**Die Bruchstelle — mit Namen.** T soll gleichzeitig (i) auf jedem konvexen
-Bereich polynomial, (ii) nicht-konstant und (iii) als Limes beschränkt sein.
-Eine solche Funktion existiert nicht: **Liouville/Identitätssatz** erzwingt
-Konstanz. Der Widerspruch entsteht also nicht aus der angenommenen Nullstelle,
-sondern aus den Eigenschaften, die T zugeschrieben werden. Der Beweis
-widerlegt seine eigene Hilfskonstruktion.
+**The proof path up to the break point.** Correct and of independent value up to a
+long way in: Hermite–Biehler functions E, the reproducing kernel
+K(w,z), the structure theory of nested spaces H(E_a), the phase function φ
+with φ′ > 0. This is real, accepted mathematics.
 
-**Warum das forensisch lehrreich ist.** Der Fehler sitzt **nicht** in der
-Zetafunktion. Er sitzt in einem Standardsatz der Funktionentheorie ersten
-Semesters. Das ist typisch: Fehlerhafte RH-Beweise scheitern fast nie an der
-Arithmetik, sondern an einem Schritt, der so elementar ist, dass ihn niemand
-mehr prüft.
+**The break point.** The step from the *general* structure theory to the
+*concrete* application to ζ. De Branges needs a certain function associated with the
+ζ-space to be positive definite. **Conrey–Li (2000) showed
+that it is not** — it takes negative values. Thus the
+sufficient condition in the proposed form cannot be satisfied for ζ; the
+proof does not break on sloppiness, but on a *false factual claim about ζ*.
 
-**Übertragbare Lehre.** Zwei Prüfregeln, die diesen Fall in Sekunden erledigt
-hätten:
-1. **Jedes neu eingeführte Objekt braucht einen Existenzbeweis**, bevor es
-   Eigenschaften bekommt. T wurde beschrieben, nicht konstruiert.
-2. **Elementare Sätze zuerst prüfen, nicht zuletzt.** Wenn ein Objekt
-   „polynomial und beschränkt und nicht-konstant" sein soll, ist die Prüfung
-   trivial und tödlich.
+**What would have to be true.** A weight function W that (a) is zero-free in the larger
+half-plane and (b) generates the ζ-space. Conrey–Li show:
+both requirements together cannot be satisfied in the proposed form.
 
-Beide Regeln sind maschinell durchsetzbar — dies ist der Fall, der am
-deutlichsten für Formalisierung spricht (`docs/37`).
-
----
-
-## A3 · John Nash 1959 — der Fall ohne Objekt
-
-**Blocker:** `blk-unverifiable` · **Quelle:** `docs/26` · **Zustand:** nicht prüfbar
-
-**Behauptung.** Angekündigt, nie ausgeführt.
-
-**Die Bruchstelle.** Es gibt keine. Es existiert kein Manuskript, keine
-Methode, kein prüfbarer Schritt — der Columbia-Vortrag war inkohärent, und
-Nashs erhaltenes Werk (Einbettungssatz, Nash–Moser, Nash-Gleichgewicht) hat
-keinen etablierten Bezug zur ζ-Funktion.
-
-**Warum der Fall trotzdem in dieser Sammlung steht.** Als **Kalibrierungspunkt
-für den Umgang mit Autorität**. Der Fall wird regelmäßig als „Nashs
-RH-Ansatz" zitiert, obwohl es keinen gibt. Eine Wissensbasis, die Prominenz
-mit Inhalt verwechselt, produziert genau solche Phantomeinträge. Die
-`status`-Felder dieser Wissensbasis und die Trust-Tiers in `docs/64` sind
-unter anderem dafür da, diesen Fehler strukturell auszuschließen.
-
-**Übertragbare Lehre.** *Kein Artefakt ist kein Ansatz.* Wo kein prüfbarer
-Text vorliegt, ist die korrekte Statusangabe nicht „gescheitert", sondern
-„keine Aussage vorhanden".
+**Transferable lesson — the most important in the whole document.**
+After 2000 de Branges did not correct the error but repeatedly rebuilt the construction
+(2004, 2009, 2014, 2017). The case thereby moved from the state "refuted" into the
+state "not checkable": the community stopped
+verifying. **A refuted proof that is revised instead of withdrawn
+loses its status as a mathematical object.** It is precisely this
+mechanism — not the original error — that makes the case
+hopeless.
 
 ---
 
-## A4 · Bender–Brody–Müller 2017 — nicht widerlegt, aber nicht tragfähig
+## A2 · Michael Atiyah 2018 — contradiction of a standard theorem
 
-**Blocker:** `blk-noncanonical-operator` · **Quelle:** `docs/09` · **Zustand:** nicht tragfähig
+**Blocker:** `blk-euler-blindness`, `blk-unverifiable` · **Source:** `docs/25` · **State:** refuted
 
-**Behauptung.** Ein PT-symmetrischer Hamiltonian, dessen Eigenwerte formal
-den Imaginärteilen der ζ-Nullstellen entsprechen.
+**Claim.** A "Todd function" T, constructed as a limit of polynomials,
+allows a proof by contradiction: a zero off the line leads via T to F ≡ 0 and thus to a
+contradiction.
 
-**Die Bruchstelle.** Der Operator wird so konstruiert, dass seine formale
-Eigenwertbedingung genau die Nullstellenbedingung reproduziert. Damit ist die
-Konstruktion **zirkulär in der entscheidenden Richtung**: Selbstadjungiertheit
-(bzw. die Realität des Spektrums über PT-Symmetrie) auf einem konkret
-angegebenen Definitionsbereich wird nicht bewiesen — sie ist äquivalent zu
-dem, was gezeigt werden soll. Hinzu kommt: zu jeder reellen Folge existiert
-ein selbstadjungierter Operator mit dieser Folge als Spektrum. Die bloße
-Existenz eines solchen Operators hat daher Informationsgehalt null.
+**The break point — by name.** T is supposed to be simultaneously (i) polynomial on every convex
+domain, (ii) non-constant and (iii) bounded as a limit.
+Such a function does not exist: **Liouville / identity theorem** forces
+constancy. The contradiction therefore does not arise from the assumed zero,
+but from the properties ascribed to T. The proof
+refutes its own auxiliary construction.
 
-**Was wahr sein müsste.** Eine unabhängig definierte Spurformel, deren
-geometrische Seite die Primzahlterme der expliziten Formel liefert — also
-genau das, was Selberg im bewiesenen Fall (`docs/19`) hat und was über ℤ fehlt.
+**Why this is forensically instructive.** The error is **not** in the
+zeta function. It is in a first-semester standard theorem of function theory.
+This is typical: flawed RH proofs almost never fail on arithmetic,
+but on a step so elementary that nobody checks it
+any more.
 
-**Übertragbare Lehre — der Zirkularitätstest für Spektralansätze.**
-> Streiche in der Konstruktion des Operators jeden Schritt, der auf die
-> Nullstellen von ζ Bezug nimmt. Ist der Operator danach noch definiert?
-> Wenn nein, ist die Konstruktion zirkulär.
+**Transferable lesson.** Two checking rules that would have dealt with this case in seconds:
+1. **Every newly introduced object needs an existence proof** before it gets
+   properties. T was described, not constructed.
+2. **Check elementary theorems first, not last.** If an object is supposed to be
+   "polynomial and bounded and non-constant", the check is
+   trivial and deadly.
 
-Dieser Test ist mechanisch anwendbar und erledigt einen Großteil der
-eingereichten Hilbert–Pólya-Vorschläge.
-
----
-
-## A5 · Berry–Keating xp — das Modell, das zu viel und zu wenig erklärt
-
-**Blocker:** `blk-noncanonical-operator` · **Quelle:** `docs/08` · **Zustand:** nicht tragfähig (als Beweis), erfolgreich (als Modell)
-
-**Die Bruchstelle.** H = xp ist klassisch elegant und reproduziert das
-Zählverhalten der Nullstellen erstaunlich gut. Was fehlt, ist eine
-Quantisierung: eine selbstadjungierte Realisierung auf einem konkreten
-Hilbertraum mit Randbedingungen, deren Spektrum diskret ist und die richtige
-Zählfunktion liefert. Der Operator xp ist auf natürlichen Definitionsbereichen
-**nicht** wesentlich selbstadjungiert mit diskretem Spektrum.
-
-**Warum dieser Fall die Kategorie „gescheitert" sprengt.** Berry–Keating ist
-als *Beweisansatz* blockiert, als *Modell* aber außerordentlich erfolgreich:
-es sagt Nullstellenstatistik, Formfaktoren und Momente korrekt vorher. Die
-Wissensbasis sollte diese beiden Rollen nie zusammenwerfen.
-
-**Übertragbare Lehre.** **Vorhersagekraft ist kein Beweisfortschritt.** Ein
-Modell, das die richtigen Zahlen liefert, kann trotzdem null Beweislast
-tragen. Das ist derselbe Punkt wie `blk-model-circularity` — nur hier von der
-Modellseite aus gesehen.
+Both rules can be enforced mechanically — this is the case that speaks most
+clearly for formalization (`docs/37`).
 
 ---
 
-## A6 · Die arXiv-Klasse — der Standardfehler
+## A3 · John Nash 1959 — the case without an object
 
-**Blocker:** `blk-euler-blindness`, `blk-softness`, `blk-unverifiable` · **Quelle:** `docs/27` · **Zustand:** widerlegt (als Klasse)
+**Blocker:** `blk-unverifiable` · **Source:** `docs/26` · **State:** not checkable
 
-Diese Autopsie gilt keinem Einzelfall, sondern dem statistischen Modalfall.
-Der typische eingereichte „elementare Beweis" hat folgende Struktur:
+**Claim.** Announced, never carried out.
 
-1. Er benutzt die Funktionalgleichung.
-2. Er benutzt analytische Fortsetzung und Wachstumsabschätzungen.
-3. Er benutzt eine Vertauschung von Limes und Nullstellensumme Σ_ρ.
-4. Er benutzt **nirgends** das Euler-Produkt.
+**The break point.** There is none. There is no manuscript, no
+method, no checkable step — the Columbia lecture was incoherent, and
+Nash's surviving work (embedding theorem, Nash–Moser, Nash equilibrium)
+has no established connection to the ζ-function.
 
-**Die Bruchstelle liegt bei Punkt 4 und ist unabhängig von den Details
-erkennbar.** Ein Argument aus 1.–3. gilt wortgleich für die
-Davenport–Heilbronn-Funktion, für die die RH nachweislich falsch ist. Der
-Beweis ist damit widerlegt, ohne dass man ihn lesen muss.
+**Why the case is nevertheless in this collection.** As a **calibration point
+for dealing with authority**. The case is regularly cited as "Nash's
+RH approach", although there is none. A knowledge base that confuses prominence
+with content produces exactly such phantom entries. The
+`status` fields of this knowledge base and the trust tiers in `docs/64` exist,
+among other things, to exclude this error structurally.
 
-Punkt 3 liefert den zweithäufigsten Fehler eigenständig: Σ_ρ konvergiert nur
-bedingt, gepaart nach ρ ↔ 1−ρ̄. Jede Umordnung ist ein Fehler.
-
-**Übertragbare Lehre.** Das ist der einzige Fehlermodus dieser Sammlung, der
-sich **automatisieren** lässt: `kb/counterexample.py` (siehe `docs/60`) führt
-genau diesen Test aus. Wer eine Beweisidee hat, sollte sie zuerst gegen die
-Davenport–Heilbronn-Funktion laufen lassen und erst danach aufschreiben.
+**Transferable lesson.** *No artifact is not an approach.* Where there is no checkable
+text, the correct status is not "failed" but
+"no statement present".
 
 ---
 
-## Querauswertung: was alle Autopsien gemeinsam haben
+## A4 · Bender–Brody–Müller 2017 — not refuted, but not viable
 
-**Beobachtung 1 — die Bruchstelle liegt nie in der Zahlentheorie.**
-Conrey–Li: Positivität einer konkreten Funktion. Atiyah: Liouville.
-Bender–Brody–Müller: Definitionsbereich eines Operators. arXiv-Klasse:
-bedingte Konvergenz. In keinem einzigen Fall liegt der Fehler dort, wo das
-Problem schwer ist. Die RH ist an ihrer arithmetischen Front so gut
-verteidigt, dass Angriffe an der *analytischen Flanke* zusammenbrechen, lange
-bevor sie die Arithmetik erreichen.
+**Blocker:** `blk-noncanonical-operator` · **Source:** `docs/09` · **State:** not viable
 
-**Beobachtung 2 — der Fehler ist fast immer elementar, aber tief versteckt.**
-Alle vier genannten Bruchstellen wären in einem Grundstudium prüfbar. Sie
-werden übersehen, weil sie in Schritt 40 eines 60-Schritte-Arguments stehen
-und niemand mehr auf Semester-1-Sätze prüft. Das ist exakt das Profil, für
-das maschinelle Verifikation gebaut ist.
+**Claim.** A PT-symmetric Hamiltonian whose eigenvalues formally
+correspond to the imaginary parts of the ζ zeros.
 
-**Beobachtung 3 — Reputation korreliert negativ mit Prüfintensität.**
-Atiyah (Fields-Medaille), de Branges (Bieberbach-Beweis), Nash (Nobel/Abel):
-in allen drei Fällen wurde der Ansatz *ernster genommen als sein Inhalt* und
-zugleich *weniger gründlich geprüft als nötig*. Die Community hat
-korrigiert — aber langsam.
+**The break point.** The operator is constructed so that its formal
+eigenvalue condition reproduces exactly the zero condition. The
+construction is thereby **circular in the decisive direction**: self-adjointness
+(or the reality of the spectrum via PT symmetry) on an explicitly
+specified domain is not proved — it is equivalent to
+what is to be shown. In addition: for every real sequence there is
+a self-adjoint operator with this sequence as its spectrum. The mere
+existence of such an operator therefore has information content zero.
 
-**Beobachtung 4 — was in keiner Autopsie vorkommt.** Kein einziger der
-dokumentierten Fehlversuche scheitert daran, dass er das Euler-Produkt
-*benutzt* und damit nicht durchkommt. Alle scheitern daran, dass sie es
-**nicht** benutzen oder an einer analytischen Vorstufe hängenbleiben.
-**Der Raum der Beweise, die ernsthaft am Euler-Produkt ansetzen und dann
-scheitern, ist praktisch leer.** Das ist entweder ein Hinweis, dass dort noch
-etwas zu holen ist, oder darauf, dass niemand so weit kommt. `docs/57` nimmt
-diese Beobachtung als Ausgangspunkt.
+**What would have to be true.** An independently defined trace formula whose
+geometric side supplies the prime terms of the explicit formula — i.e.
+exactly what Selberg has in the proved case (`docs/19`) and what is missing over ℤ.
 
-## Prüfprotokoll aus den Autopsien
+**Transferable lesson — the circularity test for spectral approaches.**
+> Strike from the construction of the operator every step that refers to the
+> zeros of ζ. Is the operator still defined afterwards?
+> If not, the construction is circular.
 
-Auf jede neue Beweisidee anzuwenden, in dieser Reihenfolge:
+This test can be applied mechanically and disposes of a large part of the
+submitted Hilbert–Pólya proposals.
 
-| # | Frage | Woher |
+---
+
+## A5 · Berry–Keating xp — the model that explains too much and too little
+
+**Blocker:** `blk-noncanonical-operator` · **Source:** `docs/08` · **State:** not viable (as a proof), successful (as a model)
+
+**The break point.** H = xp is classically elegant and reproduces the
+counting behaviour of the zeros astonishingly well. What is missing is a
+quantization: a self-adjoint realization on a concrete
+Hilbert space with boundary conditions whose spectrum is discrete and yields the correct
+counting function. The operator xp is **not** essentially self-adjoint with discrete
+spectrum on natural domains.
+
+**Why this case bursts the category "failed".** Berry–Keating is
+blocked as a *proof approach*, but extraordinarily successful as a *model*:
+it correctly predicts zero statistics, form factors and moments. The
+knowledge base should never throw these two roles together.
+
+**Transferable lesson.** **Predictive power is not proof progress.** A
+model that delivers the right numbers can nevertheless carry zero burden of proof. This is the
+same point as `blk-model-circularity` — only seen here from the
+model side.
+
+---
+
+## A6 · The arXiv class — the standard error
+
+**Blocker:** `blk-euler-blindness`, `blk-softness`, `blk-unverifiable` · **Source:** `docs/27` · **State:** refuted (as a class)
+
+This autopsy is not about a single case, but about the statistical modal case.
+The typical submitted "elementary proof" has the following structure:
+
+1. It uses the functional equation.
+2. It uses analytic continuation and growth estimates.
+3. It uses an interchange of limit and zero sum Σ_ρ.
+4. It **nowhere** uses the Euler product.
+
+**The break point lies at point 4 and is recognizable independently of the details.**
+An argument from 1.–3. holds verbatim for the
+Davenport–Heilbronn function, for which the RH is provably false. The
+proof is thereby refuted without having to be read.
+
+Point 3 independently yields the second most frequent error: Σ_ρ converges only
+conditionally, paired by ρ ↔ 1−ρ̄. Every rearrangement is an error.
+
+**Transferable lesson.** This is the only failure mode of this collection that can
+be **automated**: `kb/counterexample.py` (see `docs/60`) runs
+exactly this test. Whoever has a proof idea should first run it against the
+Davenport–Heilbronn function and only then write it down.
+
+---
+
+## Cross-evaluation: what all autopsies have in common
+
+**Observation 1 — the break point never lies in number theory.**
+Conrey–Li: positivity of a concrete function. Atiyah: Liouville.
+Bender–Brody–Müller: domain of an operator. arXiv class:
+conditional convergence. In not a single case does the error lie where the
+problem is hard. The RH is so well defended at its arithmetic front
+that attacks collapse at the *analytic flank* long
+before they reach the arithmetic.
+
+**Observation 2 — the error is almost always elementary, but deeply hidden.**
+All four break points mentioned could be checked in an undergraduate course. They are
+overlooked because they sit in step 40 of a 60-step argument
+and nobody checks first-semester theorems any more. This is exactly the profile
+machine verification is built for.
+
+**Observation 3 — reputation correlates negatively with checking intensity.**
+Atiyah (Fields medal), de Branges (Bieberbach proof), Nash (Nobel/Abel):
+in all three cases the approach was taken *more seriously than its content* and
+at the same time *checked less thoroughly than necessary*. The community
+corrected — but slowly.
+
+**Observation 4 — what appears in no autopsy.** Not a single one of the
+documented failed attempts fails because it *uses* the Euler product and
+does not get through with it. All fail because they do
+**not** use it or get stuck at an analytic preliminary stage.
+**The space of proofs that seriously start from the Euler product and then fail
+is practically empty.** This is either a hint that something is still to be had there,
+or that nobody gets that far. `docs/57` takes this observation as its starting point.
+
+## Checking protocol from the autopsies
+
+To be applied to every new proof idea, in this order:
+
+| # | Question | Source |
 |---|---|---|
-| 1 | Existiert jedes eingeführte Objekt (Existenzbeweis, nicht Beschreibung)? | A2 |
-| 2 | Gilt das Argument wortgleich für Davenport–Heilbronn? | A6, `docs/60` |
-| 3 | Bleibt der Operator definiert, wenn man alle Bezüge auf ζ-Nullstellen streicht? | A4 |
-| 4 | Wird eine Positivität angenommen statt bewiesen? | A1 |
-| 5 | Wird Σ_ρ umgeordnet oder mit einem Limes vertauscht? | A6 |
-| 6 | Sind die elementaren Sätze (Liouville, Identitätssatz, Konvergenz) an jedem Schritt geprüft? | A2 |
-| 7 | Liegt ein vollständiger, öffentlicher Text vor? | A3 |
+| 1 | Does every introduced object exist (existence proof, not description)? | A2 |
+| 2 | Does the argument hold verbatim for Davenport–Heilbronn? | A6, `docs/60` |
+| 3 | Does the operator stay defined if one strikes all references to ζ zeros? | A4 |
+| 4 | Is a positivity assumed instead of proved? | A1 |
+| 5 | Is Σ_ρ rearranged or interchanged with a limit? | A6 |
+| 6 | Are the elementary theorems (Liouville, identity theorem, convergence) checked at every step? | A2 |
+| 7 | Is there a complete, public text? | A3 |
 
-## Quellen
-Alle Sachaussagen stammen aus den Einzeldokumenten und sind dort belegt:
+## Sources
+All factual statements come from the individual documents and are cited there:
 `docs/08`, `docs/09`, `docs/20`, `docs/25`, `docs/26`, `docs/27`, `docs/35`.
-Zentrale Primärbelege:
+Central primary evidence:
 - [A note on some positivity conditions related to zeta and L-functions — Conrey & Li (arXiv math/9812166)](https://arxiv.org/abs/math/9812166)
 - [Skepticism surrounds renowned mathematician's attempted proof — Science/AAAS](https://www.science.org/content/article/skepticism-surrounds-renowned-mathematician-s-attempted-proof-160-year-old-hypothesis)
 - [Hamiltonian for the zeros of the Riemann zeta function — Bender, Brody, Müller (Phys. Rev. Lett. 118, 130201)](https://arxiv.org/abs/1608.03679)
+- Alpöge, L. (2026): remark — https://alpo.ge/remark.pdf
 
 ## Verknüpfungen (auto)
 

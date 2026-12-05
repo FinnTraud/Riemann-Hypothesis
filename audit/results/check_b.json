@@ -1,0 +1,267 @@
+{
+  "check": "B (approach audit)",
+  "script": "python3 audit/approach_audit.py",
+  "abbrev": {
+    "R": "audit/sources/primary/alpoge_remark.txt",
+    "S": "grh/src/<path> @72fead10 (Sernau readable edition, read only)",
+    "TI": "audit/sources/sernau_72fead10/grh_theorem_index.txt",
+    "G": "audit/sources/sernau_72fead10/grh_GUIDE.md",
+    "I": "audit/sources/sernau_72fead10/grh_INDEX.md",
+    "RM": "audit/sources/sernau_72fead10/grh_README.md"
+  },
+  "proxy_caveat": {
+    "status": "[UNCLEAR]",
+    "text": "Lean-structural evidence is from Sernau's edition, which follows Alpöge's method with many steps proved by other arguments (RM:10)."
+  },
+  "B1": {
+    "closest_by_output": "app-zero-free (doc-12)",
+    "closest_by_engine": [
+      "app-weil-deligne (doc-18, Stepanov variant)",
+      "app-arakelov (doc-72)",
+      "app-langlands (doc-70)"
+    ],
+    "answer": "Output form is a zero-free half-plane from an Euler-product prime sum (app-zero-free); the engine is a Stepanov-type size-vs-divisibility argument from the function-field RH (app-weil-deligne) using Arakelov heights and theta lifts; the KB has no entry for this method.",
+    "evidence": [
+      "check_b_profiles.txt:4-16",
+      "check_b_profiles.txt:210-233",
+      "check_b_kb_grep.txt",
+      "check_b_diagnose.txt",
+      "R:24-27",
+      "R:166",
+      "S:New/Reduction/MainInequality.lean:71-75",
+      "I:33-34"
+    ],
+    "kb_gap": {
+      "status": "[VERIFIED]",
+      "text": "grep for stepanov|gelfond|schnirelman|theta lift in docs and kb/graph: no match"
+    },
+    "status": "[EVIDENCE]"
+  },
+  "B2": [
+    {
+      "id": "F1",
+      "name": "Euler-Blindheit",
+      "verdict": "AVOIDED",
+      "reason": "The reduction rests on -L'/L = sum chi(n)Lambda(n)n^-s (Euler product), which DH provably lacks.",
+      "evidence": [
+        "S:New/Reduction/Zeros/PrimeError.lean:263",
+        "S:New/Reduction/Zeros/PrimeError.lean:281-282",
+        "S:Lib/Analytic/EntireLFunction.lean:152",
+        "R:121-122",
+        "check_b_logderiv_support.txt:14-17",
+        "check_b_counterexample.txt:117-135"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F2",
+      "name": "Zirkuläre Positivität",
+      "verdict": "AVOIDED",
+      "reason": "Signs come from lambda(n)=Lambda(n)(1-(n/d))>=0 and the product formula for heights, not from an assumed Weil/Li positivity.",
+      "evidence": [
+        "S:New/Reduction/Zeros/PrimeError.lean:70-77",
+        "S:New/Reduction/Zeros/Criterion.lean:65-74",
+        "G:42",
+        "I:17",
+        "RM:8"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F3",
+      "name": "Nicht-kanonischer Operator",
+      "verdict": "NOT ADDRESSED",
+      "reason": "No Hilbert-Polya operator for the zeros is constructed; Hecke operators are only tools.",
+      "evidence": [
+        "G:21-27",
+        "I:41"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F4",
+      "name": "Fehlende selbstadjungierte Realisierung",
+      "verdict": "NOT ADDRESSED",
+      "reason": "No spectral realization of the zeros is on the route.",
+      "evidence": [
+        "G:21-27"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F5",
+      "name": "Unerlaubte Vertauschung",
+      "verdict": "AVOIDED",
+      "reason": "No sum over zeros; residues of a Laplace transform plus Landau's lemma, all exchanges in kernel-checked Lean.",
+      "evidence": [
+        "S:New/Reduction/Zeros/Criterion.lean:43-46",
+        "S:New/Reduction/Zeros/Criterion.lean:78",
+        "S:Lib/Analytic/Landau.lean:6-9",
+        "RM:27-28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F6",
+      "name": "Numerische Extrapolation",
+      "verdict": "AVOIDED",
+      "reason": "Asymptotic argument (x -> infinity), no numerical zero table.",
+      "evidence": [
+        "G:108",
+        "S:New/Reduction/OneSidedBound.lean:200-202"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F7",
+      "name": "Weichheitsbarriere (Voronin)",
+      "verdict": "AVOIDED",
+      "reason": "Uses global arithmetic rigidity (Euler product via Lambda, CM Hecke characters, inert primes).",
+      "evidence": [
+        "S:New/Reduction/Zeros/PrimeError.lean:281-282",
+        "S:New/Derivatives/Divisibility/Count.lean:39-44",
+        "docs/fehlermodi/F7_soft-function-theory.md:28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F8",
+      "name": "Paritätsbarriere",
+      "verdict": "AVOIDED",
+      "reason": "One-sided bound on a Lambda-weighted (not mu) sum via an automorphic/spectral input, the KB's named escape.",
+      "evidence": [
+        "S:New/Reduction/PrimeSums.lean:13-14",
+        "R:28-32",
+        "G:23",
+        "docs/fehlermodi/F8_parity-barrier.md:28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F9",
+      "name": "Konvergenz-/Grenzübergangslücke",
+      "verdict": "AVOIDED",
+      "reason": "Finite-scale inequality yields one eventual bound x^(-1/2+eps) for all large x with explicit error budget.",
+      "evidence": [
+        "S:New/Reduction/OneSidedBound.lean:200-235",
+        "S:New/Reduction/MainInequality.lean:57-67",
+        "docs/fehlermodi/F9_truncation-limit-gap.md:28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F10",
+      "name": "Fehlende Geometrie über Spec(Z)",
+      "verdict": "AVOIDED",
+      "reason": "Transfers Stepanov's multiplicity method (theta-lift chains, Arakelov heights) rather than Weil's surface, so no surface/Frobenius over Spec Z is needed; KB escape not met literally.",
+      "evidence": [
+        "R:24-27",
+        "R:101-106",
+        "S:New/Reduction/MainInequality.lean:71-75",
+        "I:33-34",
+        "docs/fehlermodi/F10_analogy-transfer-gap.md:24-28"
+      ],
+      "status": "[UNCLEAR]"
+    },
+    {
+      "id": "F11",
+      "name": "Äquivalenz-Falle",
+      "verdict": "AVOIDED",
+      "reason": "GRH-strength one-sided criterion, but its new side is attacked by size-vs-divisibility and theta lifts, methods not applicable to zeta directly.",
+      "evidence": [
+        "S:New/Reduction/Zeros/Criterion.lean:20-26",
+        "S:New/Reduction/MainInequality.lean:71-75",
+        "docs/fehlermodi/F11_criterion-restates.md:28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F12",
+      "name": "Ineffektive/nicht gleichmäßige Konstanten",
+      "verdict": "NOT ADDRESSED",
+      "reason": "Constants ineffective (filters, choose/epsilon, existential d), but the qualitative per-modulus claim does not need uniformity.",
+      "evidence": [
+        "G:108",
+        "G:136",
+        "S:Lib/Analytic/QuadraticTwist.lean:29-31",
+        "S:New/Reduction/OneSidedBound.lean:240-241"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F13",
+      "name": "Anteils-Decke (Mollifier)",
+      "verdict": "AVOIDED",
+      "reason": "Not a proportion method; excludes all zeros in Re s > 1/2.",
+      "evidence": [
+        "TI:3315",
+        "S:Main.lean:13",
+        "docs/fehlermodi/F13_error-term-ceiling.md:28"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F14",
+      "name": "Zirkularität der Modellannahme",
+      "verdict": "NOT ADDRESSED",
+      "reason": "No random-matrix or probabilistic model is used.",
+      "evidence": [
+        "G:21-28",
+        "R:111-181"
+      ],
+      "status": "[EVIDENCE]"
+    },
+    {
+      "id": "F15",
+      "name": "Nicht-Verifizierbarkeit",
+      "verdict": "AVOIDED",
+      "reason": "Complete public machine-checkable Lean artifact exists (KB escape); no human-readable proof text yet.",
+      "evidence": [
+        "RM:27-28",
+        "docs/fehlermodi/F15_verification-collapse.md:28",
+        "R:41-45",
+        "R:68-72",
+        "audit/sources/external/toledo_audit.txt:13"
+      ],
+      "status": "[EVIDENCE]"
+    }
+  ],
+  "B3": {
+    "proves_too_much_for_DH": false,
+    "answer": "No: the reduction lemma LSeries_lambdaKResidueClass_eq_add_logDerivMean uses -L'/L = sum chi Lambda n^-s (Euler product); for DH the coefficients of -f'/f are not supported on prime powers, so the Landau criterion has no DH analogue.",
+    "step": "S:New/Reduction/Zeros/PrimeError.lean:263 (via :281-282 -> S:Lib/Analytic/EntireLFunction.lean:143-152, Mathlib LSeries_twist_vonMangoldt_eq); nonnegativity S:New/Reduction/Zeros/PrimeError.lean:76 used at S:New/Reduction/Zeros/Criterion.lean:66-78",
+    "verified": [
+      "check_b_logderiv_support.txt:14-17 (DH: 18 nonzero c(n) at non-prime-powers, n<=60; zeta, chi5: 0)",
+      "check_b_counterexample.txt:117-135 (DH not multiplicative)",
+      "check_b_counterexample.txt:140-176 (4 DH zeros off the line found by the tool, Im 85.7-176.7)"
+    ],
+    "other_overproof_tests": "Output is exactly GRH for Dirichlet L (RM:15-20); no stronger statement among the five theorems; test 11 triggered trivially (claim is GRH itself). check_b_invariants.txt:50-91",
+    "not_run": "Whether Theorems A-C alone would prove too much was not analysed.",
+    "status": "[EVIDENCE] (separating property [VERIFIED])"
+  },
+  "B4": {
+    "consistent": true,
+    "needed_properties": {
+      "euler_product": "S:New/Reduction/Zeros/PrimeError.lean:281-282; S:New/Reduction/OneSidedBound.lean:265-266",
+      "character_orthogonality": "S:New/Reduction/Zeros/PrimeError.lean:267",
+      "quadratic_twist_nonprincipal": "S:Lib/Analytic/EntireLFunction.lean:15-16; S:New/Reduction/Zeros/Criterion.lean:52-55",
+      "nonvanishing_Re_ge_1": "S:Lib/Analytic/EntireLFunction.lean:153; S:New/Reduction/OneSidedBound.lean:245",
+      "functional_equation": "S:New/Main.lean:36-37, 57-58; S:Lib/Analytic/ZeroSymmetry.lean:6-8 (last step only)"
+    },
+    "dirichlet_L_has_them": "check_b_invariants.txt:26-30; docs/59_invariants_test_vectors.md:46",
+    "zeta_as_special_case": "S:New/Main.lean:60-62",
+    "scope": "Dirichlet L-functions only, all moduli and characters (RM:8, RM:21-22); not Dedekind/automorphic (rubinstein_verification.txt:197-198; toledo_audit.txt:267); remark's GRH/ERH extension claim (R:6-8) not formalized.",
+    "status": "[EVIDENCE]"
+  },
+  "counts": {
+    "AVOIDED": 11,
+    "HIT": 0,
+    "NOT ADDRESSED": 4
+  },
+  "undecided": [
+    "F10 status [UNCLEAR]",
+    "proxy validity (Sernau vs Alpöge original) [UNCLEAR]",
+    "B3 for Theorems A-C [NOT RUN]",
+    "compare.py diagnose has no discriminating power (keyword heuristic)"
+  ]
+}

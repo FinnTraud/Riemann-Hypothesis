@@ -1,37 +1,37 @@
 ---
 id: blk-unverifiable
 f_mode: F15
-title: "F15 — Nicht-Verifizierbarkeit"
+title: "F15 — Non-verifiability"
 type: blocker
 tier: 3
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F15 — Nicht-Verifizierbarkeit
+# F15 — Non-verifiability
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 3** · Blocker-ID `blk-unverifiable`
+**Tier 3** · Blocker ID `blk-unverifiable`
 
-> Es existiert kein prüfbarer Beweistext — entweder gar keiner, oder einer, dessen Grundlage unpubliziert ist, oder einer, den niemand mehr nachprüft.
+> There is no checkable proof text — either none at all, or one whose foundation is unpublished, or one that nobody checks any more.
 
-Ein soziologisch-epistemischer Blocker, der mathematisch nichts über die RH sagt, aber die Fehlerlandschaft real prägt. Drei Ausprägungen: (a) kein Artefakt — Nash 1959 hinterließ keinen Beweistext; (b) unpublizierte Grundlage — Atiyahs RH-Argument sollte 'leicht' aus einem nie begutachteten Satz über die Todd-Funktion folgen; (c) Prüfungsermüdung — de Branges legte über drei Jahrzehnte wiederholt revidierte Fassungen vor, bis die Community die Nachprüfung faktisch einstellte. In allen drei Fällen ist der Status nicht 'falsch', sondern 'nicht entscheidbar mit vertretbarem Aufwand'. Genau hier setzen Formalisierung und maschinelle Verifikation an (doc-37, doc-54): sie machen Prüfaufwand von Reputation und Geduld unabhängig.
+A sociological-epistemic blocker that says nothing mathematically about the RH, but really shapes the landscape of errors. Three forms: (a) no artifact — Nash 1959 left no proof text; (b) unpublished foundation — Atiyah's RH argument was supposed to follow 'easily' from a never-refereed theorem about the Todd function; (c) verification fatigue — de Branges submitted repeatedly revised versions over three decades until the community effectively stopped checking. In all three cases the status is not 'wrong' but 'undecidable with reasonable effort'. This is exactly where formalization and machine verification come in (doc-37, doc-54): they make the verification effort independent of reputation and patience.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?**
+**Is every step machine- or expert-checkable? Is there a minimal example on which the argument would have to fail if it were wrong?**
 
-## Fluchtbedingung
+## Escape condition
 
-Ein vollständiger, öffentlicher, selbsttragender Beweistext — im Idealfall maschinengeprüft. Das ist die einzige Fluchtbedingung der Sammlung, die heute schon technisch erreichbar ist.
+A complete, public, self-contained proof text — ideally machine-checked. This was the only escape condition in the collection that was already technically attainable at the time of writing. Since November 2026 a machine-checked Lean proof of the RH exists (Alpöge, https://alpo.ge/remark.pdf; Lean FRO / Mathlib Initiative statement, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/); a refereed, human-readable proof is still missing.
 
-## Abweichende Einstufung
+## Divergent classification
 
-Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 1 ein, diese hier als Tier 3. Beide Lesarten sind vertretbar; siehe docs/55, Abschnitt 'Wie robust ist die Tier-Einstufung?'.
+The independent classification from PR#5 rates this mode as Tier 1, this one as Tier 3. Both readings are defensible; see docs/55, section 'Wie robust ist die Tier-Einstufung?'.
 
-## Betroffene Ansätze (6)
+## Affected approaches (6)
 
 - [[20_de_Branges_Hilbert_spaces]]
 - [[25_Atiyah_2018_failed_proof]]
@@ -40,8 +40,8 @@ Die unabhaengige Klassifikation aus PR#5 stuft diesen Modus als Tier 1 ein, dies
 - [[37_formalization_lean_proof_assistants]]
 - [[54_machine_assisted_number_theory_ANTEDB_Lean]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

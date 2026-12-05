@@ -1,0 +1,554 @@
+Has the Riemann hypothesis been solved? Proof status
+Skip to content
+ζ
+RH Lean
+Explorer
+Status
+Guides
+Timeline
+Learn
+Reactions
+/
+Lean proof ·
+certified 21 Nov
+Certified
+ζ
+Explore the proof
+×
+✦  Proof route
+›
+List view
+↗  Share
+❞  Cite
+Home
+/
+Status
+Status of the proof
+· updated 4 Dec
+Has the Riemann hypothesis been solved?
+Where the 2026 Lean proof stands, checked against its sources.
+By
+Soumya Sharma
+· Updated
+4 Dec 2026
+Short answer · verified
+As of 4 Dec 2026, Alpöge's Lean proof of the Riemann hypothesis has been
+machine-checked and independently re-checked
+(assuming the Lean kernel and checkers are free of bugs); no peer-reviewed paper has been announced, and Clay still lists the problem as
+"Active"
+.
+What changed ›
+Question
+Status
+Source
+Does the theorem state the Riemann hypothesis?
+Matched to Mathlib's statement, 21 Nov
+Joint statement
+Was the proof checked?
+Accepted by Lean's kernel and independent checkers (MIT, Waterloo)
+MIT
+·
+Waterloo
+Could a checker bug make it wrong?
+Not ruled out; independently written checkers agree
+How we know → What you have to trust
+Peer-reviewed paper?
+None announced (checked 4 Dec)
+Alpöge's note
+Clay Millennium Prize?
+Problem listed "Active" (checked 4 Dec)
+Clay problem page
+·
+Prize rules
+Sernau's shorter versions?
+Both accepted by MIT's checks
+MIT shortgrh
+Masullo's separate claim?
+Gaps recorded
+Formalization README
+·
+/press/#masullo-gaps
+“No paper announced” is our page’s search finding, not a claim established by Alpöge’s note alone. The prize row reports Clay’s problem label, not a prize decision. Masullo’s row concerns his separate manuscript, not Alpöge’s proof; see
+our account
+.
+What changed
+30 November 2026.
+Clay’s president Martin Bridson discussed the prize rules and AI-assisted solutions.
+Publication and the Clay prize
+28 November 2026.
+A kernel-replay failure on the community repository’s
+main
+branch (issue #7560, opened 26 Nov) was fixed by PR #8358, merged at 13:53 UTC. Contributors report that stock
+leanchecker
+, nanoda, con-leche and con-ron now accept
+main
+. It never affected the original archive or Sernau’s pinned
+72fead10
+.
+Dated details
+27 November 2026.
+Zoltán Gábor Molnár reports a sandboxed paranoid Comparator run on the compact edition.
+Shorter-edition checks
+27 November 2026.
+Sutherland reported that paranoid Comparator accepted a Lean equivalence between RH and Schoenfeld’s explicit bound, and the bound derived using the compact edition. The checks finished on 26 November.
+MIT report
+·
+Dated details
+26 November 2026.
+Andrew Sutherland reported full paranoid Comparator passes for both of Luke Sernau’s shorter editions.
+MIT results
+·
+Shorter-edition checks
+26 November 2026.
+Michael Rubinstein’s Waterloo team reported a paranoid Comparator pass for the compact edition. Sho Sonoda reported standard Comparator passes for both editions.
+Shorter-edition checks
+25 November 2026.
+Sutherland’s Comparator run on the original proof export passed the statement, axiom and kernel checks.
+MIT verification log
+See the
+timeline
+for the full dated record or
+follow updates via RSS
+.
+Check the evidence
+How the proof was checked
+explains the statement comparison and independent checks.
+Compare the shorter editions and their verification results
+.
+Is the proof a tautology?
+covers the objection and the verifiers’ response.
+Sutherland’s MIT verification guide
+and
+Rubinstein’s Waterloo verification guide
+collect the original-archive checks.
+Guides to reading the Lean proof
+cover the original and shorter editions.
+Rubinstein’s outline of the shortened proof
+is a 45-page study guide to Sernau’s shortened proof in fifteen steps, written with Claude, Codex and Gemini. It explains the proof and takes three theorems from the Lean development.
+What was released
+On 20 Nov 2026 Levent Alpöge posted a four-page note and a 14-part archive of Lean files on his personal website. (
+note
+)
+The archive holds 175,187 Lean files and about 17.4 million lines (17,374,215). (
+verification notes
+)
+Main.lean
+proves five theorems, two formulations of the classical Riemann hypothesis and three statements about Dirichlet L-functions. The two RH formulations use Mathlib's statement and an explicit statement about zeta zeros. For Dirichlet characters of every modulus, the L-functions have no zeros to the right of the critical line, with the pole at
+s = 1
+excluded for the trivial character, and all zeros in the critical strip lie on the critical line. A third statement gives the critical-strip result for primitive characters. (
+pinned
+Main.lean
+,
+Sutherland
+)
+Alpöge is a mathematician at Anthropic and a junior fellow of the Harvard Society of Fellows. (
+his site
+) His note says: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." (
+note
+)
+Axiom Math’s separate, conditional Lean proof for totally real and CM fields (29 Nov) is a different result and is not covered here.
+How does it compare?
+Liu and Richey report a separate conditional Lean development for Dedekind zeta functions of totally real and CM fields, using two unformalized literature axioms; it is a different result and is not covered here.
+Pinned README
+What was verified
+Independent checkers have verified both the original 20 November release and Luke Sernau’s two shorter editions of 25 November.
+Shorter editions (Sernau, 25 November)
+The readable (
+grh/
+, 803 modules) and compact (
+grh-compact/
+, 794 modules) editions prove the same five theorems as the original, on Lean v4.35.0 and Mathlib commit
+56a00585
+. Every check below used the pinned commit
+72fead10
+.
+Release and five-statement comparison
+·
+Pinned source
+Check
+Who
+Result
+Full compile (Lean v4.35.0, Mathlib
+56a00585
+)
+Andrew Sutherland (MIT), sandboxed; Michael Rubinstein (Waterloo), compact only; Sho Sonoda
+Both editions compile with no errors
+Kernel replay of every module (
+leanchecker
+)
+Sutherland; Rubinstein, compact only
+Readable 803 of 803, compact 794 of 794 accepted
+Axioms used
+Sutherland
+Only
+propext
+,
+Classical.choice
+,
+Quot.sound
+, in both editions
+Exports made on two machines, compared
+Sutherland
+Byte-identical, both editions
+Statement comparison (
+--compare
+), con-leche and con-ron
+Sutherland
+All five theorems accepted, both editions
+nanoda, con-leche and con-ron on the full export
+Sutherland
+All accept, both editions
+Sandboxed
+lake comparator --paranoid
+Sutherland
+“Your solution is okay!” for both editions on 26 November. Compact passed on two machines. Readable passed on one; on the other, the operator stopped lean4lean at a memory threshold, so that run has no verdict.
+lake comparator --paranoid
+, sandbox disabled
+Rubinstein, compact only
+Passed, 26 November, 05:34 UTC
+Sandboxed
+lake comparator --paranoid
+Zoltán Gábor Molnár, compact only
+Molnár reports a pass on an AArch64 DGX Spark, completed 27 November. His archived log records seven accepting checker invocations and exit code 0; nanoda ran twice. The whole Comparator run took 3 h 47 min 15 s.
+Paper
+·
+Archive
+Standard Comparator v4.35.0
+Sonoda
+Lean’s default kernel and nanoda accept both editions
+Sutherland and Rubinstein ran their checks with Claude Code. Waterloo’s cluster blocks the sandbox, so its run lacks the sandbox guarantee that MIT’s has. The joint certification below concerns the original release.
+Sutherland (MIT), updated 27 November at 17:27 UTC
+·
+Rubinstein (Waterloo)
+·
+Sonoda
+·
+Compact verification walkthrough
+Original release (20 November)
+Check
+Who
+Result
+Full compile (Lean v4.33.1, Mathlib v4.33.1)
+Andrew Sutherland (MIT); Michael Rubinstein (Waterloo)
+175,187 of 175,187 modules, zero errors
+Sandboxed rebuild, no network, separate machine
+Sutherland
+Passes; its export is identical to the published one
+Kernel replay of every module (
+leanchecker
+)
+Sutherland; Rubinstein
+175,187 of 175,187 accepted
+nanoda, an independent kernel in Rust, on the full export
+Sutherland; Rubinstein
+Accepted
+con-leche on the full export
+Sutherland
+1,468,418 declarations accepted
+Statement comparison (
+--compare
+), con-leche and con-ron
+Sutherland
+All five theorems accepted
+Lean default and paranoid kernels on the full export
+Sutherland
+Both accept
+Unmodified Comparator v4.33.0 on the original build files
+Sutherland
+Statement and axiom checks pass. Two kernels accept. The build step used a stub.
+lake comparator
+(Lean v4.36.0) on the submitted archive’s exports
+Sutherland
+Passes with the canonical challenge export. Statement and axiom checks pass. Lean’s paranoid kernel, nanoda and Lean’s default kernel accept.
+lean4lean, module by module
+Sutherland
+175,187 of 175,187 accepted
+Axioms used
+Sutherland
+Only
+propext
+,
+Classical.choice
+,
+Quot.sound
+Sutherland’s log was last updated on 25 November 2026 at 22:05 UTC. Sutherland and Rubinstein ran their checks with Claude Code. Elliot Arledge and Bartosz Naskręcki published their own results.
+Sutherland
+·
+Rubinstein
+·
+Arledge
+·
+Naskręcki
+·
+Timeline
+Is any of this one single-threaded run?
+A reader on the Lean Zulip asked on 26 Nov whether the whole solution compiled single-threaded, with hash verification and statement comparison. MIT’s pages record these as separate steps. For the original archive, a sandboxed rebuild on a separate machine reproduced the published export byte for byte and 175,186 of 175,187 compiled files; statement comparison was run by
+con-leche --compare
+,
+con-ron --compare
+and Comparator; and the kernel stages of the 122 h 45 min
+lake comparator
+run were single-threaded, as was the 48 h replay in Lean’s default kernel. For the shorter editions,
+lake comparator --paranoid
+builds the project in its own sandbox, compares the five statements, checks the axioms and then runs the kernels in sequence, and the exports made on two machines were byte-identical. MIT’s pages do not say that any build was single-threaded.
+MIT original archive
+·
+MIT shorter editions
+What was certified, and by whom
+On 21 Nov 2026 at 13:55 UTC the Lean community blog published a joint statement by the Lean FRO and the Mathlib Initiative; its byline took that form on 23 Nov. It says: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct." (
+statement
+) The Mathlib Initiative's home page carries a banner saying it "fully endorses" the communities' verification. (
+Mathlib Initiative
+)
+The statement certifies four things:
+The formal statement is the Riemann hypothesis as Mathlib states it.
+The library compiles without errors, and dozens of people reproduced the same proof export.
+Two independent tools confirmed that the theorem proved,
+riemannHypothesis
+, is exactly Mathlib's statement of the Riemann hypothesis.
+Several independent proof checkers accepted the exported proof.
+The joint statement covers the Riemann hypothesis. Sutherland's checks also cover all three Dirichlet L-function statements. See
+how we know
+for how the four certification criteria work. (
+joint statement
+,
+Sutherland
+)
+Publication and the Clay prize
+As of 24 Nov 2026 we have found no announcement of a refereed paper on the proof. Alpöge's four-page note is his only write-up so far; he says he intends "to write it properly". The Clay Millennium Prize rules require a solution to be published in a qualifying outlet, at least two years to pass after publication, and general acceptance in the mathematics community. (
+note
+,
+Clay rules
+,
+rules in full, §4 and §6
+)
+On 30 Nov 2026 Clay’s president Martin Bridson said in a
+Numberphile interview
+that Clay will follow its existing rules (publication, a two-year wait, general acceptance), that “a Lean certificate is not enough because the rules don’t talk about a Lean certificate”, but that a Lean certificate has something to say about correctness, and that how to credit an AI-assisted solution “hasn’t yet been decided”. He said two of the open problems are labelled “active” rather than settled; he did not name them.
+As of 29 Nov 2026, Clay’s
+Riemann Hypothesis problem page
+is labelled “Active”, and Clay’s
+news page
+has no item newer than 11 Sep 2026.
+What Alpöge has said since the release
+On 23 Nov Alpöge posted on X that "250,000+ pages was a joke guys!" and that "The Lean is full of garbage obviously, but compiles". (
+post
+) We do not use 250,000 pages as the length of the proof. On 24 Nov he added: "People seem to be reading this as me saying there’s something wrong with the proof. I’m pretty confused. No? It literally checked out days ago?" (
+post
+)
+The checks test the exported proof, not how tidy the source is, so these posts do not change them; they do confirm that a readable account of the argument is still to come. Times and his replies:
+timeline
+.
+Reactions
+Named reactions from 20 to 21 Nov. None reports a failed check; the doubts are about readability, the release and responsibility. More on
+press
+.
+Andrew Sutherland (MIT). Accepts the formal check.
+"Honestly the chance that anything is fishy here is approximately zero." (
+Scientific American
+)
+Scott Aaronson, blog. Accepts the check.
+On 21 Nov: "The proof is correct." On 20 Nov: mathematicians will be satisfied "when, and only when, they’re able to explain and distill and reconstruct the ideas for themselves." (
+Shtetl-Optimized
+)
+James Maynard (University of Oxford), 20 Nov. Expects it to hold.
+"I suspect that the proof will turn out to be correct," (
+Nature
+)
+Alex Kontorovich (Rutgers), 20 Nov. Accepts the check; still has to read it.
+"…if you can satisfy the computer, there's a very, very good chance you're going to satisfy me too," and "But I have to do the work." (
+AP via ABC News
+)
+Kevin Buzzard (Imperial College London), 21 Nov. Cautious about readability.
+"At the minute, we don’t even know why the theorem is true," (
+Al Jazeera
+)
+Maksym Radziwiłł (NYU), 20 Nov. Cautious about understanding.
+"The object of mathematics as the rest of science is really the question ‘why?’ and this doesn’t answer it at all." (
+Quanta
+)
+Andrew Granville (University of Montreal), 20 Nov. Objects to the write-up.
+"What he released is garbled," (
+Nature
+)
+Association for Human Mathematics, 20 Nov, before the joint statement. Objects to the process.
+"Neither can any mathematician confirm with full certainty that the proof is correct." (
+AHM
+)
+Objections and responses
+J. L. Nielsen's preprint grants that the code typechecks but argues that its geometric part is "a manufactured witness" (p. 1). (
+preprint
+) The verifiers answer that the theorem proved is stated with Mathlib's own definition of the Riemann hypothesis and was compared with it by two tools, so definitions inside the proof cannot make the checkers accept a wrong statement. (
+joint statement
+,
+Bailey on MathOverflow
+,
+Toledo
+,
+Bloom
+)
+Detailed FAQ
+·
+Controversies and responses
+Community work on the proof
+Three examples; the rest are on
+guides
+.
+Michael Rubinstein (Waterloo):
+a 265-page
+working guide
+to the proof for the zeta function (version 2, 22 Nov 2026).
+Jimmie Adriazola (Arizona State):
+a 297-page
+reconstruction
+in conventional mathematics. The author reports that the correspondence between the manuscript and the archive remains partial.
+verifytask.cn:
+a
+board
+(
+GitHub
+) tracking how far contributors can shorten parts of the proof while Lean still accepts them.
+Primary sources
+Alpöge's note (PDF)
+and
+home page
+Joint statement by the Lean FRO and the Mathlib Initiative
+Community repository
+and its
+verification notes
+. Its
+main
+branch is the community’s maintenance branch, based on Sernau’s readable edition. From PR #5768 it failed a stock kernel replay of its export (
+issue #7560
+). The fix,
+PR #8358
+, merged on 28 Nov at 13:53 UTC and the issue is closed. Contributors report that stock
+leanchecker
+, nanoda, con-leche and con-ron accept
+main
+since the fix; we have not rerun these checks. The failure never affected the original archive (
+40e56bab
+) or Sernau’s
+72fead10
+, which MIT and Waterloo checked.
+Sutherland's verification files (MIT)
+Rubinstein's check (Waterloo)
+and
+working guide
+Toledo's audit
+(independent, last updated 24 Nov 2026 at 10:27 UTC) and the
+MathOverflow thread on trust assumptions
+For coverage and expert reactions, see
+press
+. For guides by other authors that explain the proof, see
+guides
+.
+See it in the map
+The proof is a library of 175,187 Lean files (175,027 on our map), grouped into 2,647 clusters and 63 themes. The main theorem is in
+its own cluster
+.
+How the proof is structured
+shows the route from the main theorem outwards. You can also
+browse every cluster as a list
+or follow a
+reading path
+.
+About this site
+riemannhypothesissolved.com is free, and independent of Levent Alpöge, Anthropic, the Lean FRO, the Lean and Mathlib communities, and the Mathlib Initiative.
+Changelog
+29 Nov 2026.
+Added Rubinstein’s outline of the shortened proof to the reading links.
+28 Nov 2026.
+Put the shorter editions’ checks first under “What was verified”, in one Check, Who, Result table covering MIT, Waterloo and Sonoda.
+27 Nov 2026.
+Added Sutherland’s checked Schoenfeld bound and equivalence to the latest developments.
+27 Nov 2026.
+Moved the current answer, including Sernau's shorter editions, and the latest checks to the top; added links to the evidence pages.
+26 Nov 2026.
+Recorded the completed v4.36.0 Comparator run on the original archive’s exports.
+25 Nov 2026.
+Corrected the scope of the five theorems in
+Main.lean
+and clarified the scope of the verification runs on the
+timeline
+.
+24 Nov 2026, restructure.
+This page now gives the current answer only. The dated log "What changed when" moved to the
+timeline
+; repeated detail was shortened.
+24 Nov 2026, later.
+Added Alpöge's two clarifying posts (23 Nov, 22:03 UTC; 24 Nov, 03:01 UTC), a short list of named reactions, and a short entry on the objection that the proof is a tautology, with the full text in the
+FAQ
+.
+24 Nov 2026.
+Updated the checks to Sutherland's page as last updated 24 Nov 2026 at 05:25 UTC: Lean's default and paranoid kernels and the unmodified Comparator v4.33.0 accept; the
+lake comparator
+run on Lean v4.36.0 is still in progress. Corrected the date of Sutherland's con-leche runs to 20 Nov. Added a section on refereed publication and the Clay prize rules.
+23 Nov 2026.
+Updated the checks to Sutherland's page as last updated 22 Nov 2026 at 16:20 UTC. Added "Community work on the proof".
+22 Nov 2026.
+First version.
+More on this site
+The core of the proof: 16 clusters, names checked against the code
+The proof in numbers: files, lines, clusters and checks
+Timeline of the Riemann hypothesis, 1748 to the 2026 Lean proof
+Status
+What is the Riemann hypothesis?
+How we know
+Why it matters
+The core of the proof
+The proof in numbers
+Timeline
+FAQ
+Press
+Home
+Sernau map
+Alpöge map
+Alpöge cluster list
+Alpöge route
+Learning path
+Guides
+About
+Changelog
+API
+Data
+@RiemannMap on X
+· Feedback:
+@SomTheBuilder
++
+−
+Share
+×
+Share via device
+Copy link
+X
+Reddit
+Email
+LinkedIn
+Embed
+Download image
+PNG
+SVG
+Embed
+×
+Copy HTML
+Cite
+×
+Cite this page
+Copy
+Cite the dataset
+Sharma, S. (2026). RH Lean Explorer: a map of the Lean proof of the Riemann hypothesis (Version 2026-11-25) [Data set]. Zenodo.
+https://doi.org/10.5281/zenodo.24628409
+The dataset covers Alpöge's original archive; for the readable map, cite this page.
+Copy
+BibTeX
+@misc{sharma2026rhleanexplorer,
+author = {Sharma, Soumya},
+title = {{RH Lean Explorer}: a map of the {Lean} proof of the {Riemann} hypothesis},
+year = {2026},
+publisher = {Zenodo},
+version = {2026-11-25},
+doi = {10.5281/zenodo.24628409},
+url = {https://doi.org/10.5281/zenodo.24628409}
+}
+Copy

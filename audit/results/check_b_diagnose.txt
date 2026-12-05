@@ -1,0 +1,1531 @@
+### K1  source: audit/sources/primary/alpoge_remark.txt:24-27
+
+$ python3 kb/compare.py diagnose In Stepanov's argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov's, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers.
+[exit 0]
+{
+  "idea": "In Stepanov's argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov's, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K2  source: audit/sources/primary/alpoge_remark.txt:28-32
+
+$ python3 kb/compare.py diagnose The simple, new, Fourier-analytic ideas in the toy setting led us to examine chaining theta lifts if we were to have the same tricks recur but work in a natively automorphic manner. The line: for the von Mangoldt sum of length X, Claude's suggested length of chain of theta lifts, in view of each mimicking multiplicity, was sqrt X.
+[exit 0]
+{
+  "idea": "The simple, new, Fourier-analytic ideas in the toy setting led us to examine chaining theta lifts if we were to have the same tricks recur but work in a natively automorphic manner. The line: for the von Mangoldt sum of length X, Claude's suggested length of chain of theta lifts, in view of each mimicking multiplicity, was sqrt X.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K3  source: audit/sources/primary/alpoge_remark.txt:121-122
+
+$ python3 kb/compare.py diagnose definitively switch to Λ aka sum_{n<=X} Λ(n)·(X/n − 1)_+ − X log X + (1 + γ)·X; Guinand-Weil had the sign
+[exit 0]
+{
+  "idea": "definitively switch to Λ aka sum_{n<=X} Λ(n)·(X/n − 1)_+ − X log X + (1 + γ)·X; Guinand-Weil had the sign",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K4  source: audit/sources/primary/alpoge_remark.txt:154-157
+
+$ python3 kb/compare.py diagnose Iterated theta lifts U(X0) → U(X1) → ··· → U(Xm) between totally definite unitary groups, π ↦ π ⊞ µj[t], wins multiplicity m. Time to take m like sqrt X
+[exit 0]
+{
+  "idea": "Iterated theta lifts U(X0) → U(X1) → ··· → U(Xm) between totally definite unitary groups, π ↦ π ⊞ µj[t], wins multiplicity m. Time to take m like sqrt X",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K5  source: audit/sources/primary/alpoge_remark.txt:166
+
+$ python3 kb/compare.py diagnose Bost slope inequality.
+[exit 0]
+{
+  "idea": "Bost slope inequality.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K6  source: grh/src/New/Reduction/Zeros/Criterion.lean:8-10 @72fead10
+
+$ python3 kb/compare.py diagnose an eventual upper bound R_q(x) ≤ x^(β-1) for the remainder of a sum over prime powers ≡ 1 mod q with weights depending on a prime d, for all d of a suitable class, excludes zeros s ≠ 1 of the L(s, ψ), ψ mod q, in re s > β.
+[exit 0]
+{
+  "idea": "an eventual upper bound R_q(x) ≤ x^(β-1) for the remainder of a sum over prime powers ≡ 1 mod q with weights depending on a prime d, for all d of a suitable class, excludes zeros s ≠ 1 of the L(s, ψ), ψ mod q, in re s > β.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K7  source: grh/src/New/Reduction/MainInequality.lean:7-16 @72fead10
+
+$ python3 kb/compare.py diagnose One covolume, corrected by an index, is bounded from both sides. ... mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem, where the lower bound is Theorem C. The main amount cancels.
+[exit 0]
+{
+  "idea": "One covolume, corrected by an index, is bounded from both sides. ... mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem, where the lower bound is Theorem C. The main amount cancels.",
+  "triggered_modes": [
+    {
+      "id": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?"
+    }
+  ],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": true,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": "Es existiert kein prüfbarer Beweistext — entweder gar keiner, oder einer, dessen Grundlage unpubliziert ist, oder einer, den niemand mehr nachprüft."
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K8  source: grh/src/New/Reduction/MainInequality.lean:71-75 @72fead10
+
+$ python3 kb/compare.py diagnose Earlier bounds for sums over primes by size against divisibility: Pritsker, The Gelfond–Schnirelman method in prime number theory, 2005; Granville–Stark ...; Bombieri, Counting points on curves over finite fields ...; van Frankenhuijsen, The Riemann hypothesis for function fields over a finite field, 2008.
+[exit 0]
+{
+  "idea": "Earlier bounds for sums over primes by size against divisibility: Pritsker, The Gelfond–Schnirelman method in prime number theory, 2005; Granville–Stark ...; Bombieri, Counting points on curves over finite fields ...; van Frankenhuijsen, The Riemann hypothesis for function fields over a finite field, 2008.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K9  source: grh/src/New/Reduction/PrimeSums.lean:13-14 @72fead10
+
+$ python3 kb/compare.py diagnose lambdaKResidueClass d q n is Λ_K(n) = Λ(n) (1 - chiK d n) if n ≡ 1 modulo q, and 0 otherwise; Λ is the von Mangoldt function and chiK d is the Legendre symbol (·/d).
+[exit 0]
+{
+  "idea": "lambdaKResidueClass d q n is Λ_K(n) = Λ(n) (1 - chiK d n) if n ≡ 1 modulo q, and 0 otherwise; Λ is the von Mangoldt function and chiK d is the Legendre symbol (·/d).",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### K10  source: audit/sources/sernau_72fead10/grh_INDEX.md:17
+
+$ python3 kb/compare.py diagnose A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted.
+[exit 0]
+{
+  "idea": "A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted.",
+  "triggered_modes": [],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": null
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}
+
+### ALL (K1-K10 concatenated)
+
+$ python3 kb/compare.py diagnose In Stepanov's argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov's, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers. The simple, new, Fourier-analytic ideas in the toy setting led us to examine chaining theta lifts if we were to have the same tricks recur but work in a natively automorphic manner. The line: for the von Mangoldt sum of length X, Claude's suggested length of chain of theta lifts, in view of each mimicking multiplicity, was sqrt X. definitively switch to Λ aka sum_{n<=X} Λ(n)·(X/n − 1)_+ − X log X + (1 + γ)·X; Guinand-Weil had the sign Iterated theta lifts U(X0) → U(X1) → ··· → U(Xm) between totally definite unitary groups, π ↦ π ⊞ µj[t], wins multiplicity m. Time to take m like sqrt X Bost slope inequality. an eventual upper bound R_q(x) ≤ x^(β-1) for the remainder of a sum over prime powers ≡ 1 mod q with weights depending on a prime d, for all d of a suitable class, excludes zeros s ≠ 1 of the L(s, ψ), ψ mod q, in re s > β. One covolume, corrected by an index, is bounded from both sides. ... mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem, where the lower bound is Theorem C. The main amount cancels. Earlier bounds for sums over primes by size against divisibility: Pritsker, The Gelfond–Schnirelman method in prime number theory, 2005; Granville–Stark ...; Bombieri, Counting points on curves over finite fields ...; van Frankenhuijsen, The Riemann hypothesis for function fields over a finite field, 2008. lambdaKResidueClass d q n is Λ_K(n) = Λ(n) (1 - chiK d n) if n ≡ 1 modulo q, and 0 otherwise; Λ is the von Mangoldt function and chiK d is the Legendre symbol (·/d). A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted.
+[exit 0]
+{
+  "idea": "In Stepanov's argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov's, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers. The simple, new, Fourier-analytic ideas in the toy setting led us to examine chaining theta lifts if we were to have the same tricks recur but work in a natively automorphic manner. The line: for the von Mangoldt sum of length X, Claud",
+  "triggered_modes": [
+    {
+      "id": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?"
+    }
+  ],
+  "checks": [
+    {
+      "mode": "F1",
+      "label": "Euler-Blindheit",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde derselbe Beweis für die Davenport-Heilbronn-Funktion durchgehen?",
+      "why": null
+    },
+    {
+      "mode": "F5",
+      "label": "Unerlaubte Vertauschung",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Ist jede Vertauschung durch dominierte Konvergenz / gleichmäßige Konvergenz gerechtfertigt?",
+      "why": null
+    },
+    {
+      "mode": "F7",
+      "label": "Weichheitsbarriere (Voronin)",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?",
+      "why": null
+    },
+    {
+      "mode": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "triggered": false,
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen.",
+      "why": null
+    },
+    {
+      "mode": "F2",
+      "label": "Zirkuläre Positivität",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Woher genau kommt das Vorzeichen? Gibt es eine polarisierte Geometrie, die es erzwingt?",
+      "why": null
+    },
+    {
+      "mode": "F3",
+      "label": "Nicht-kanonischer Operator",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?",
+      "why": null
+    },
+    {
+      "mode": "F4",
+      "label": "Fehlende selbstadjungierte Realisierung",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Auf welchem Hilbertraum, mit welchem Definitionsbereich, ist der Operator wesentlich selbstadjungiert und hat diskretes Spektrum?",
+      "why": null
+    },
+    {
+      "mode": "F9",
+      "label": "Konvergenz- / Grenzübergangslücke",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Gibt es eine gleichmäßige, von N unabhängige Schranke - oder nur punktweise Resultate pro N?",
+      "why": null
+    },
+    {
+      "mode": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer.",
+      "why": null
+    },
+    {
+      "mode": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?",
+      "why": null
+    },
+    {
+      "mode": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?",
+      "why": null
+    },
+    {
+      "mode": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "triggered": false,
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?",
+      "why": null
+    },
+    {
+      "mode": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?",
+      "why": null
+    },
+    {
+      "mode": "F14",
+      "label": "Zirkularität der Modellannahme",
+      "tier": 3,
+      "triggered": false,
+      "diagnostic": "Was am Modell würde brechen, wenn eine Nullstelle abseits der Geraden läge? Wenn nichts: kein Beweisweg.",
+      "why": null
+    },
+    {
+      "mode": "F15",
+      "label": "Nicht-Verifizierbarkeit",
+      "tier": 3,
+      "triggered": true,
+      "diagnostic": "Ist jeder Schritt maschinen- oder fachprüfbar? Gibt es ein Minimalbeispiel, an dem das Argument scheitern müsste, wenn es falsch wäre?",
+      "why": "Es existiert kein prüfbarer Beweistext — entweder gar keiner, oder einer, dessen Grundlage unpubliziert ist, oder einer, den niemand mehr nachprüft."
+    }
+  ],
+  "must_answer": [],
+  "summary": "Keine Tier-1-Modi erkannt (Stichwort-Heuristik!). Trotzdem docs/35, 41, 43, 57, 68 durchgehen und core.evaluate_proof_idea ergänzend nutzen.",
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/35_obstructions_barriers.md",
+    "docs/57_Beurling_generalized_primes.md"
+  ]
+}

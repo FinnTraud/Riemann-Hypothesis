@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BoundChallenge",
+  "solution_module": "BoundSolution",
+  "theorem_names": ["schoenfeld_strict_bound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

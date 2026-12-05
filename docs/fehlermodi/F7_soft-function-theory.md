@@ -1,41 +1,41 @@
 ---
 id: blk-softness
 f_mode: F7
-title: "F7 — Weichheitsbarriere (Voronin)"
+title: "F7 — Softness barrier (Voronin)"
 type: blocker
 tier: 1
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F7 — Weichheitsbarriere (Voronin)
+# F7 — Softness barrier (Voronin)
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 1** · Blocker-ID `blk-softness`
+**Tier 1** · Blocker ID `blk-softness`
 
-> ζ approximiert im kritischen Streifen JEDE nullstellenfreie analytische Funktion — 'weiche' Argumente können deshalb nicht greifen.
+> In the critical strip ζ approximates EVERY zero-free analytic function — 'soft' arguments therefore cannot work.
 
-Voronins Universalitätssatz ist eine Meta-Obstruktion: im Streifen 1/2 < Re s < 1 kommt ζ jeder vorgegebenen nullstellenfreien holomorphen Funktion beliebig nahe. Ein Beweis, der nur allgemeine funktionentheoretische Eigenschaften (Wachstum, Normalität, Approximationsverhalten) benutzt, kann die kritische Gerade daher nicht auszeichnen — ζ verhält sich dort lokal wie 'alles Mögliche'. Nur RIGIDE, globale und arithmetische Eigenschaften können die Gerade erzwingen.
+Voronin's universality theorem is a meta-obstruction: in the strip 1/2 < Re s < 1, ζ comes arbitrarily close to any given zero-free holomorphic function. A proof that uses only general function-theoretic properties (growth, normality, approximation behaviour) therefore cannot single out the critical line — there ζ locally behaves like 'anything at all'. Only RIGID, global and arithmetic properties can enforce the line.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Würde das Argument auch für Hurwitz-ζ mit transzendentem Parameter gelten?**
+**Would the argument also hold for the Hurwitz ζ with a transcendental parameter?**
 
-## Fluchtbedingung
+## Escape condition
 
-Das Argument muss eine globale Rigiditätseigenschaft benutzen (Euler-Produkt, Grad in der Selberg-Klasse, Spurformel), die durch lokale Approximation nicht sichtbar ist.
+The argument must use a global rigidity property (Euler product, degree in the Selberg class, trace formula) that is not visible through local approximation.
 
-## Betroffene Ansätze (4)
+## Affected approaches (4)
 
 - [[27_other_disputed_claimed_proofs]]
 - [[43_Epstein_zeta_Selberg_class_rigidity]]
 - [[46_Voronin_universality]]
 - [[77_Bagchi_strong_recurrence]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]

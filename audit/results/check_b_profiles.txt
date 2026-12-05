@@ -1,0 +1,234 @@
+$ python3 kb/compare.py profile app-zero-free
+[exit 0]
+{
+  "id": "app-zero-free",
+  "doc": "doc-12",
+  "label": "Nullstellenfreie Regionen",
+  "family": "analytic",
+  "status": "proven",
+  "equivalence": "partial",
+  "euler_product": "essential",
+  "positivity": "n/a",
+  "rigor": "theorem",
+  "evidence": "n/a",
+  "testable": "high",
+  "formalizable": "medium",
+  "failure_modes": [
+    "F13",
+    "F12"
+  ],
+  "open_step": "Vinogradov-Korobov-Region ist seit 1958 nicht substanziell verbessert; jede Verbesserung Richtung fester Streifen wäre ein Durchbruch.",
+  "lever": "Einzige Methode, die Nullstellen wirklich ausschließt - nur eben nicht genug.",
+  "failure_modes_detail": [
+    {
+      "id": "F13",
+      "label": "Anteils-Decke der Mollifier-Methoden",
+      "tier": 2,
+      "short": "Levinson/Conrey-Technik liefert einen positiven Anteil, ist aber strukturell weit unter 100 % gedeckelt.",
+      "diagnostic": "Welcher Mittelwertsatz begrenzt die Methode, und was wäre nötig, um 100 Prozent zu erreichen?"
+    },
+    {
+      "id": "F12",
+      "label": "Ineffektive oder nicht gleichmaessige Konstanten",
+      "tier": 2,
+      "short": "Schranken sind nicht explizit oder nicht gleichmaessig in Hoehe und Fuehrer.",
+      "diagnostic": "Sind alle Konstanten explizit und gleichmäßig in T und im Führer q?"
+    }
+  ],
+  "blocking_tier": 2,
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/69_comparison_matrix.md",
+    "doc-12"
+  ]
+}
+
+$ python3 kb/compare.py profile app-weil-deligne
+[exit 0]
+{
+  "id": "app-weil-deligne",
+  "doc": "doc-18",
+  "label": "Weil-Vermutungen / RH über endlichen Körpern",
+  "family": "algebraic-geometric",
+  "status": "proven",
+  "equivalence": "partial",
+  "euler_product": "essential",
+  "positivity": "proves",
+  "rigor": "theorem",
+  "evidence": "n/a",
+  "testable": "low",
+  "formalizable": "low",
+  "failure_modes": [
+    "F10"
+  ],
+  "open_step": "Transfer nach Z: es fehlen Fläche, Frobenius und Polarisierung.",
+  "lever": "Der einzige vollständig bewiesene RH-Fall - Blaupause für alles Weitere.",
+  "failure_modes_detail": [
+    {
+      "id": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "short": "Der bewiesene Funktionenkörperfall braucht eine Fläche C×_𝔽 C; das Analogon Spec(ℤ)×_{𝔽₁}Spec(ℤ) existiert nicht.",
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer."
+    }
+  ],
+  "blocking_tier": 2,
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/69_comparison_matrix.md",
+    "doc-18"
+  ]
+}
+
+$ python3 kb/compare.py profile app-arakelov
+[exit 0]
+{
+  "id": "app-arakelov",
+  "doc": "doc-72",
+  "label": "Arakelov-Geometrie / Spec ℤ",
+  "family": "algebraic-geometric",
+  "status": "open",
+  "equivalence": "conditional",
+  "euler_product": "essential",
+  "positivity": "proves",
+  "rigor": "theorem",
+  "evidence": "medium",
+  "testable": "low",
+  "formalizable": "low",
+  "failure_modes": [
+    "F10"
+  ],
+  "open_step": "Spec ℤ ist eindimensional; das Produkt über einer absoluten Basis fehlt.",
+  "lever": "Arithmetischer Hodge-Index-Satz existiert bereits (Faltings-Hriljac).",
+  "failure_modes_detail": [
+    {
+      "id": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "short": "Der bewiesene Funktionenkörperfall braucht eine Fläche C×_𝔽 C; das Analogon Spec(ℤ)×_{𝔽₁}Spec(ℤ) existiert nicht.",
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer."
+    }
+  ],
+  "blocking_tier": 2,
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/69_comparison_matrix.md",
+    "doc-72"
+  ]
+}
+
+$ python3 kb/compare.py profile app-langlands
+[exit 0]
+{
+  "id": "app-langlands",
+  "doc": "doc-70",
+  "label": "Langlands-Funktorialität",
+  "family": "algebraic-geometric",
+  "status": "open",
+  "equivalence": "none",
+  "euler_product": "essential",
+  "positivity": "n/a",
+  "rigor": "program",
+  "evidence": "medium",
+  "testable": "low",
+  "formalizable": "low",
+  "failure_modes": [
+    "F10"
+  ],
+  "open_step": "Funktorialität organisiert die Familie, sagt aber nichts über Nullstellenlage.",
+  "lever": "Liefert Nichtverschwinden bei Re=1, Subkonvexität, Familien-Statistik.",
+  "failure_modes_detail": [
+    {
+      "id": "F10",
+      "label": "Fehlende Geometrie über Spec(ℤ)",
+      "tier": 2,
+      "short": "Der bewiesene Funktionenkörperfall braucht eine Fläche C×_𝔽 C; das Analogon Spec(ℤ)×_{𝔽₁}Spec(ℤ) existiert nicht.",
+      "diagnostic": "Welche Fläche, welcher Frobenius, welche Polarisierung? Wenn eines fehlt, ist das Argument leer."
+    }
+  ],
+  "blocking_tier": 2,
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/69_comparison_matrix.md",
+    "doc-70"
+  ]
+}
+
+$ python3 kb/compare.py profile app-mertens-riesz
+[exit 0]
+{
+  "id": "app-mertens-riesz",
+  "doc": "doc-16",
+  "label": "Mertens-Funktion / Riesz-Kriterium",
+  "family": "criterion",
+  "status": "open",
+  "equivalence": "equivalent",
+  "euler_product": "essential",
+  "positivity": "n/a",
+  "rigor": "theorem",
+  "evidence": "weak",
+  "testable": "high",
+  "formalizable": "medium",
+  "failure_modes": [
+    "F8",
+    "F11",
+    "F6"
+  ],
+  "open_step": "M(x) << x^(1/2+eps) - blockiert durch die Paritätsbarriere; Mertens-Vermutung ist widerlegt.",
+  "lever": "Direkteste Verbindung zwischen Möbius-Zufälligkeit und RH.",
+  "failure_modes_detail": [
+    {
+      "id": "F8",
+      "label": "Paritätsbarriere",
+      "tier": 1,
+      "short": "Siebmethoden können gerade und ungerade Primfaktorzahl prinzipiell nicht trennen — genau das misst μ(n).",
+      "diagnostic": "Beruht das Argument auf Sieben oder auf gemittelten Korrelationen? Dann kann es die Einzelsumme nicht erreichen."
+    },
+    {
+      "id": "F11",
+      "label": "Äquivalenz-Falle",
+      "tier": 2,
+      "short": "Ein Kriterium ist zur RH äquivalent und damit exakt gleich schwer — die Umformulierung erzeugt den Anschein von Fortschritt, ohne die Beweislast zu senken.",
+      "diagnostic": "Kann man die neue Seite der Äquivalenz mit Methoden angreifen, die auf ζ nicht anwendbar wären?"
+    },
+    {
+      "id": "F6",
+      "label": "Numerische Extrapolation",
+      "tier": 3,
+      "short": "Aus endlicher Rechnung wird auf asymptotisches Verhalten geschlossen — die RH-Landschaft hat dafür berüchtigte Gegenbeispiele.",
+      "diagnostic": "Existiert ein Argument, das ohne die numerische Tabelle auskommt?"
+    }
+  ],
+  "blocking_tier": 1,
+  "see": [
+    "docs/68_failure_anatomy.md",
+    "docs/69_comparison_matrix.md",
+    "doc-16"
+  ]
+}
+
+$ python3 kb/compare.py bridge app-zero-free app-weil-deligne
+[exit 0]
+{
+  "from": {
+    "id": "app-zero-free",
+    "doc": "doc-12",
+    "label": "Nullstellenfreie Regionen"
+  },
+  "to": {
+    "id": "app-weil-deligne",
+    "doc": "doc-18",
+    "label": "Weil-Vermutungen / RH über endlichen Körpern"
+  },
+  "shared_axes": {
+    "status": "proven",
+    "equivalence": "partial",
+    "euler_product": "essential",
+    "rigor": "theorem",
+    "evidence": "n/a"
+  },
+  "shared_failure_modes": [],
+  "graph_path": null,
+  "graph_note": "Graph-Ebene nicht verfügbar (RuntimeError); erst 'python3 kb/build_kb.py' ausführen.",
+  "verdict": "Komplementär: keine gemeinsamen Fehlermodi — der eine Ansatz kann als unabhängige Gegenprobe für den anderen dienen."
+}

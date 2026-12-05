@@ -1,33 +1,33 @@
 ---
 id: blk-noncanonical-operator
 f_mode: F3
-title: "F3 — Nicht-kanonischer Operator"
+title: "F3 — Non-canonical operator"
 type: blocker
 tier: 2
 tags: [blocker, fehlermodus, netzwerk]
-lang: de
+lang: en
 ---
 
-# F3 — Nicht-kanonischer Operator
+# F3 — Non-canonical operator
 
-> [!note] Generiert aus `kb/graph/blockers.json` durch `python3 kb/obsidian.py`.
-> Inhaltliche Änderungen dort vornehmen, nicht hier.
+> [!note] Generated from `kb/graph/blockers.json` by `python3 kb/obsidian.py`.
+> Make content changes there, not here.
 
-**Tier 2** · Blocker-ID `blk-noncanonical-operator`
+**Tier 2** · Blocker ID `blk-noncanonical-operator`
 
-> Ein Hilbert–Pólya-Operator wird konstruiert, um das richtige Spektrum zu haben, statt aus der Arithmetik zu entstehen.
+> A Hilbert–Pólya operator is constructed to have the right spectrum, instead of arising from arithmetic.
 
-Zu jeder reellen Folge existiert ein selbstadjungierter Operator mit genau dieser Folge als Spektrum. Wer also einen Operator angibt, dessen Eigenwerte die γ_n sind, hat nichts gezeigt — er hat die Realität der γ_n bereits vorausgesetzt. Der Blocker greift immer dann, wenn der Operator nicht mit einer unabhängig definierten Spurformel geliefert wird, die die Primzahlterme der expliziten Formel reproduziert.
+For every real sequence there is a self-adjoint operator with exactly this sequence as its spectrum. Whoever specifies an operator whose eigenvalues are the γ_n has therefore shown nothing — he has already presupposed the reality of the γ_n. The blocker applies whenever the operator is not supplied with an independently defined trace formula that reproduces the prime terms of the explicit formula.
 
-## Diagnosefrage
+## Diagnostic question
 
-**Wird die Realität des Spektrums benutzt, um die Selbstadjungiertheit zu begründen - oder umgekehrt?**
+**Is the reality of the spectrum used to justify self-adjointness — or the other way round?**
 
-## Fluchtbedingung
+## Escape condition
 
-Der Operator muss auf einem arithmetisch definierten Raum leben (Adele, arithmetic site, gefolierter Raum) UND eine Spurformel erfüllen, deren geometrische Seite die Primzahlterme der expliziten Formel liefert. Selbstadjungiertheit muss auf einem konkret angegebenen Definitionsbereich bewiesen sein, nicht behauptet.
+The operator must live on an arithmetically defined space (adele, arithmetic site, foliated space) AND satisfy a trace formula whose geometric side supplies the prime terms of the explicit formula. Self-adjointness must be proved on an explicitly specified domain, not asserted.
 
-## Betroffene Ansätze (6)
+## Affected approaches (6)
 
 - [[05_Hilbert_Polya_conjecture]]
 - [[08_Berry_Keating_xp_model]]
@@ -36,8 +36,8 @@ Der Operator muss auf einem arithmetisch definierten Raum leben (Adele, arithmet
 - [[35_obstructions_barriers]]
 - [[47_physics_layer_primon_gas_quantum_graphs]]
 
-## Einordnung
+## Context
 
-- Vollständige Matrix: [[55_failure_taxonomy]]
-- Autopsien konkreter Fälle: [[56_failure_autopsies]]
-- Achsenvergleich der Ansätze: [[78_approach_comparison_matrix]]
+- Full matrix: [[55_failure_taxonomy]]
+- Autopsies of concrete cases: [[56_failure_autopsies]]
+- Axis comparison of the approaches: [[78_approach_comparison_matrix]]
